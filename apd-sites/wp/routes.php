@@ -1232,6 +1232,12 @@ if (!function_exists('apd_sites_router')) {
             return;
         }
 
+        // A matching route is the only time the template/builder code, and the
+        // templates folder, are touched. Normal pages never reach this point.
+        if (function_exists('apd_sites_require_templates')) {
+            apd_sites_require_templates();
+        }
+
         if ('owner' === $route['route']) {
             apd_sites_handle_owner($route);
         } else {

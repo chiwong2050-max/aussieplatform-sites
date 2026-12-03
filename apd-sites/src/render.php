@@ -17,6 +17,66 @@ if (!function_exists('apd_site_templates_root')) {
     }
 }
 
+if (!function_exists('apd_sites_fs_tick')) {
+    /**
+     * File-check counter. The plugin loader normally defines this; the fallback
+     * keeps the pure-PHP tests (which load this file on its own) working. It
+     * only does anything when WP_DEBUG is on.
+     */
+    function apd_sites_fs_tick(int $n = 1): void
+    {
+        if (defined('WP_DEBUG') && WP_DEBUG) {
+            $GLOBALS['apd_sites_file_checks'] = (int) ($GLOBALS['apd_sites_file_checks'] ?? 0) + $n;
+        }
+    }
+}
+
+if (!function_exists('apd_site_templates_cache_key')) {
+    /**
+     * Cache key for a templates root. One key per root directory.
+     */
+    function apd_site_templates_cache_key(string $root): string
+    {
+        return 'apd_sites_tpl_' . md5($root);
+    }
+}
+
+if (!function_exists('apd_site_templates_cache_ttl')) {
+    /**
+     * How long the cached template list lives. Cleared earlier on import.
+     */
+    function apd_site_templates_cache_ttl(): int
+    {
+        return defined('HOUR_IN_SECONDS') ? 12 * HOUR_IN_SECONDS : 43200;
+    }
+}
+
+if (!function_exists('apd_site_clear_templates_cache')) {
+    /**
+     * Drop the cached template list. Called when a template is imported or
+     * added so the next scan picks it up. Also bumps a generation counter so
+     * the per-request static memo is discarded even without WordPress.
+     */
+    function apd_site_clear_templates_cache(string $root = ''): void
+    {
+        $GLOBALS['apd_sites_tpl_gen'] = (int) ($GLOBALS['apd_sites_tpl_gen'] ?? 0) + 1;
+
+        if (!function_exists('delete_transient')) {
+            return;
+        }
+        $roots = array();
+        if ('' !== $root) {
+            $roots[] = $root;
+        }
+        if (function_exists('apd_site_templates_root')) {
+            $roots[] = apd_site_templates_root();
+        }
+        foreach (array_unique($roots) as $r) {
+            delete_transient(apd_site_templates_cache_key($r));
+        }
+    }
+}
+
 if (!function_exists('apd_site_escape')) {
     function apd_site_escape($value): string
     {
@@ -34,6 +94,7 @@ if (!function_exists('apd_site_load_meta')) {
     {
         $id = basename($id);
         $file = rtrim($root, '/\\') . '/' . $id . '/meta.json';
+        apd_sites_fs_tick();
         if (!is_file($file)) {
             return null;
         }
@@ -51,6 +112,7 @@ if (!function_exists('apd_site_template_file')) {
     {
         $id = basename($id);
         $path = rtrim($root, '/\\') . '/' . $id . '/' . $file;
+        apd_sites_fs_tick();
         if (!is_file($path)) {
             return null;
         }
@@ -227,16 +289,21 @@ if (!function_exists('apd_site_render_document')) {
     }
 }
 
-if (!function_exists('apd_site_list_templates')) {
+if (!function_exists('apd_site_list_templates_raw')) {
     /**
-     * All templates found in a root directory. id => meta.
+     * Scan a root directory once and return id => meta. This is the only place
+     * that walks the templates folder (scandir + is_dir + reading each
+     * meta.json); callers should go through apd_site_list_templates() so the
+     * result is cached.
      */
-    function apd_site_list_templates(string $root): array
+    function apd_site_list_templates_raw(string $root): array
     {
         $out = array();
+        apd_sites_fs_tick();
         if (!is_dir($root)) {
             return $out;
         }
+        apd_sites_fs_tick();
         $entries = scandir($root);
         if (false === $entries) {
             return $out;
@@ -245,6 +312,7 @@ if (!function_exists('apd_site_list_templates')) {
             if ('.' === $entry || '..' === $entry) {
                 continue;
             }
+            apd_sites_fs_tick();
             if (!is_dir(rtrim($root, '/\\') . '/' . $entry)) {
                 continue;
             }
@@ -254,6 +322,46 @@ if (!function_exists('apd_site_list_templates')) {
             }
         }
         return $out;
+    }
+}
+
+if (!function_exists('apd_site_list_templates')) {
+    /**
+     * Cached template list: id => meta.
+     *
+     * The scan is done once and then kept in a WordPress transient (12 hours)
+     * plus a static memo for the rest of the request, so a page never walks the
+     * templates folder more than once. An import clears the cache.
+     *
+     * @return array
+     */
+    function apd_site_list_templates(string $root): array
+    {
+        static $memo = array();
+
+        $gen = (int) ($GLOBALS['apd_sites_tpl_gen'] ?? 0);
+        if (isset($memo[$root]) && $memo[$root]['gen'] === $gen) {
+            return $memo[$root]['data'];
+        }
+
+        $key    = apd_site_templates_cache_key($root);
+        $cached = null;
+        if (function_exists('get_transient')) {
+            $hit = get_transient($key);
+            if (is_array($hit)) {
+                $cached = $hit;
+            }
+        }
+
+        if (null === $cached) {
+            $cached = apd_site_list_templates_raw($root);
+            if (function_exists('set_transient')) {
+                set_transient($key, $cached, apd_site_templates_cache_ttl());
+            }
+        }
+
+        $memo[$root] = array('gen' => $gen, 'data' => $cached);
+        return $cached;
     }
 }
 

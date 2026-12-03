@@ -456,6 +456,11 @@ if (!function_exists('apd_site_import_nextjs')) {
             json_encode($meta, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . "\n"
         );
 
+        // A new template exists now: drop the cached template scan.
+        if (function_exists('apd_site_clear_templates_cache')) {
+            apd_site_clear_templates_cache(rtrim(dirname($dest_dir), '/\\'));
+        }
+
         $report['placeholders'] = apd_site_import_token_report($build['template_html']);
         $report['notes'][]      = 'Rebuilt from __NEXT_DATA__; rendered HTML used to detect sections.';
         $report['notes'][]      = 'Kept Google Fonts only: ' . ($build['fonts'] ? implode(', ', $build['fonts']) : 'none');
@@ -673,6 +678,11 @@ if (!function_exists('apd_site_import_clicksites')) {
             rtrim($dest_dir, '/\\') . '/meta.json',
             json_encode($meta, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . "\n"
         );
+
+        // A new template exists now: drop the cached template scan.
+        if (function_exists('apd_site_clear_templates_cache')) {
+            apd_site_clear_templates_cache(rtrim(dirname($dest_dir), '/\\'));
+        }
 
         return $report;
     }

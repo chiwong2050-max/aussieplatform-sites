@@ -37,25 +37,53 @@ if (!function_exists('apd_get')) {
 }
 
 $apd_sites_dir = __DIR__ . '/apd-sites';
+if (!defined('APD_SITES_DIR')) {
+    define('APD_SITES_DIR', $apd_sites_dir);
+}
 
-$apd_sites_includes = array(
+/*
+ * Tiny timing check. Every filesystem check the plugin makes is counted here so
+ * that, with WP_DEBUG on, the log shows how many file checks a request made and
+ * the number can be seen dropping once the template scan is cached.
+ */
+if (!function_exists('apd_sites_fs_tick')) {
+    function apd_sites_fs_tick(int $n = 1): void
+    {
+        if (defined('WP_DEBUG') && WP_DEBUG) {
+            $GLOBALS['apd_sites_file_checks'] = (int) ($GLOBALS['apd_sites_file_checks'] ?? 0) + $n;
+        }
+    }
+}
+
+if (!function_exists('apd_sites_fs_log')) {
+    function apd_sites_fs_log(): void
+    {
+        if (defined('WP_DEBUG') && WP_DEBUG) {
+            $count = (int) ($GLOBALS['apd_sites_file_checks'] ?? 0);
+            if (function_exists('error_log')) {
+                error_log('apd-sites: ' . $count . ' file check(s) this request');
+            }
+        }
+    }
+}
+
+/*
+ * Glue that must exist on every request: routing helpers, the database table,
+ * the router/admin/biz-link hook registrations. None of these touch the
+ * templates folder on their own.
+ */
+$apd_sites_core_includes = array(
     '/src/trade-families.php',
     '/src/sanitise.php',
-    '/src/validate.php',
-    '/src/writer.php',
-    '/src/render.php',
     '/src/routing.php',
-    '/src/trial.php',
-    '/src/clicksites.php',
-    '/src/importer.php',
     '/wp/table.php',
-    '/wp/uploads.php',
     '/wp/routes.php',
     '/wp/admin.php',
     '/wp/biz-link.php',
 );
 
-foreach ($apd_sites_includes as $apd_sites_include) {
+foreach ($apd_sites_core_includes as $apd_sites_include) {
+    apd_sites_fs_tick();
     $apd_sites_path = $apd_sites_dir . $apd_sites_include;
     if (is_file($apd_sites_path)) {
         require_once $apd_sites_path;
@@ -63,7 +91,43 @@ foreach ($apd_sites_includes as $apd_sites_include) {
 }
 unset($apd_sites_include, $apd_sites_path);
 
+/*
+ * Template and builder code. It is only pulled in when a request actually needs
+ * it: /site/<slug>/, /my-site/..., the admin "Tradie sites" screen and the
+ * importer. Normal pages (home, find, area, listing, claim, list) never load it
+ * and never scan the templates folder.
+ */
+if (!function_exists('apd_sites_require_templates')) {
+    function apd_sites_require_templates(): void
+    {
+        static $loaded = false;
+        if ($loaded) {
+            return;
+        }
+        $loaded = true;
+
+        $dir      = defined('APD_SITES_DIR') ? APD_SITES_DIR : dirname(__FILE__) . '/apd-sites';
+        $includes = array(
+            '/src/render.php',
+            '/src/validate.php',
+            '/src/writer.php',
+            '/src/trial.php',
+            '/src/clicksites.php',
+            '/src/importer.php',
+            '/wp/uploads.php',
+        );
+        foreach ($includes as $include) {
+            apd_sites_fs_tick();
+            $path = $dir . $include;
+            if (is_file($path)) {
+                require_once $path;
+            }
+        }
+    }
+}
+
 if (function_exists('add_action')) {
     add_action('init', 'apd_sites_maybe_install');
     add_action('admin_init', 'apd_sites_maybe_install');
+    add_action('shutdown', 'apd_sites_fs_log');
 }

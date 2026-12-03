@@ -179,6 +179,11 @@ if (!function_exists('apd_sites_admin_page')) {
             wp_die('You are not allowed to review sites.');
         }
 
+        // The admin screen needs the plan/trial and AI-writing helpers.
+        if (function_exists('apd_sites_require_templates')) {
+            apd_sites_require_templates();
+        }
+
         apd_sites_admin_handle_post();
 
         $rows = apd_sites_all_sites(200);

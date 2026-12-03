@@ -101,6 +101,11 @@ $report = apd_site_import_clicksites($source, $destination, array(
     'family' => $family,
 ));
 
+// A new template was just added: drop the cached template scan.
+if (function_exists('apd_site_clear_templates_cache')) {
+    apd_site_clear_templates_cache($root . '/templates');
+}
+
 echo "Imported ClickSites export\n";
 echo "  source:      {$source}\n";
 echo "  destination: {$destination}\n";
