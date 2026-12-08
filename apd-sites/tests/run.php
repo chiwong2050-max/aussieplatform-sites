@@ -58,6 +58,7 @@ require_once $src_dir . '/validate.php';
 require_once $src_dir . '/render.php';
 require_once $src_dir . '/routing.php';
 require_once $src_dir . '/trial.php';
+require_once $src_dir . '/emails.php';
 require_once $src_dir . '/clicksites.php';
 require_once $src_dir . '/writer.php';
 require_once $src_dir . '/importer.php';
@@ -475,7 +476,166 @@ t_ok(apd_site_billing_required(true, true), 'with billing on the filter decides'
 t_ok(!apd_site_billing_required(false, true), 'with billing on and an empty filter, nothing is required');
 
 /* ------------------------------------------------------------------ *
- * 12. php -l on every file
+ * 12. Plan states (free basic after the trial)
+ * ------------------------------------------------------------------ */
+echo "\nPlan states\n";
+$t1       = (int) strtotime('2026-01-01 09:00:00');
+$in_trial = $t1 + 2 * DAY_IN_SECONDS;
+$ended    = $t1 + 20 * DAY_IN_SECONDS;
+
+t_eq('draft', apd_site_plan_state(array('status' => 'draft'), $in_trial, true), 'a draft site is draft');
+t_eq('in_review', apd_site_plan_state(array('status' => 'pending'), $in_trial, true), 'a published site reads as in review');
+t_eq('rejected', apd_site_plan_state(array('status' => 'rejected'), $in_trial, true), 'a rejected site reads as rejected');
+
+$live_trial = array('status' => 'live', 'trial_start' => '2026-01-01 09:00:00', 'paid' => 0);
+t_eq('trial', apd_site_plan_state($live_trial, $in_trial, true), 'while the trial runs the full site is kept (trial)');
+t_eq('free_basic', apd_site_plan_state($live_trial, $ended, true), 'with billing on an ended trial drops to the free basic page');
+t_eq('trial_ended_live', apd_site_plan_state($live_trial, $ended, false), 'with billing off an ended trial stays live (current behaviour)');
+
+$paid_row = array('status' => 'live', 'trial_start' => '2026-01-01 09:00:00', 'paid' => 1);
+t_eq('paid', apd_site_plan_state($paid_row, $ended, true), 'a paid site keeps the full site after the trial');
+t_eq('paid', apd_site_plan_state($paid_row, $in_trial, true), 'a paid site reads as paid during the trial too');
+
+$no_trial = array('status' => 'live', 'trial_start' => '0000-00-00 00:00:00', 'paid' => 0);
+t_eq('trial', apd_site_plan_state($no_trial, $ended, true), 'a live site with no recorded trial is never dropped by accident');
+t_eq('trial', apd_site_plan_state($no_trial, $ended, false), 'a live site with no trial stays trial with billing off');
+
+/* ------------------------------------------------------------------ *
+ * 13. Free basic page after the trial
+ * ------------------------------------------------------------------ */
+echo "\nFree basic page\n";
+$basic_data = array(
+    'business_name' => 'Bob & Sons Plumbing',
+    'phone'         => '0400 000 000',
+    'suburb'        => 'Parramatta',
+    'about'         => 'Friendly & reliable since day one.',
+    'services'      => array(
+        array('title' => 'Blocked drains'),
+        array('title' => 'Leaking taps'),
+        array('title' => 'Hot water'),
+        array('title' => 'Gas fitting'),
+    ),
+    'photos'        => array('images/one.jpg', 'images/two.jpg'),
+);
+$basic_view = apd_site_basic_view($basic_data);
+t_eq('Bob & Sons Plumbing', $basic_view['name'], 'the basic view keeps the business name');
+t_eq('0400 000 000', $basic_view['phone'], 'the basic view keeps the phone');
+t_eq('Parramatta', $basic_view['suburb'], 'the basic view keeps the suburb');
+t_eq('Friendly & reliable since day one.', $basic_view['about'], 'the basic view keeps the about text');
+t_eq('images/one.jpg', $basic_view['photo'], 'the basic view keeps one photo');
+t_eq(3, count($basic_view['services']), 'the basic view shows at most 3 services');
+
+$basic_owner = apd_site_basic_html($basic_view, array('upgrade_url' => 'https://aussieplatform.app/my-site/7/'));
+t_ok(false !== strpos($basic_owner, 'Bob &amp; Sons Plumbing'), 'the basic page escapes and shows the business name');
+t_ok(false !== strpos($basic_owner, 'tel:0400000000'), 'the basic page keeps a tap-to-call link');
+t_ok(false !== strpos($basic_owner, 'Friendly &amp; reliable'), 'the basic page keeps the about text (escaped)');
+t_ok(false !== strpos($basic_owner, 'Website by aussieplatform.app'), 'the basic page shows the aussieplatform branding');
+t_ok(false !== strpos($basic_owner, 'apd-basic-upgrade'), 'the owning tradie sees an Upgrade link');
+t_ok(false === strpos($basic_owner, 'gallery'), 'the basic page hides the gallery');
+t_ok(false === strpos($basic_owner, 'apd-card'), 'the basic page hides the full service cards');
+t_ok(false === strpos($basic_owner, '<form'), 'the basic page has no quote form');
+
+$basic_visitor = apd_site_basic_html($basic_view);
+t_ok(false === strpos($basic_visitor, 'apd-basic-upgrade'), 'a visitor never sees the Upgrade link');
+t_ok(false !== strpos($basic_visitor, 'Website by aussieplatform.app'), 'a visitor still sees the branding line');
+
+/* ------------------------------------------------------------------ *
+ * 14. Reusable brand settings (defaults unchanged)
+ * ------------------------------------------------------------------ */
+echo "\nBrand settings\n";
+t_eq('aussieplatform', apd_sites_brand(), 'the default brand is aussieplatform');
+t_eq('aussieplatform.app', apd_sites_domain(), 'the default domain is aussieplatform.app');
+t_eq('A$', apd_sites_currency(), 'the default currency is A$');
+t_eq(9, apd_sites_price_month(), 'the default monthly price is 9');
+t_eq(49, apd_sites_price_year(), 'the default yearly price is 49');
+t_eq('Website by aussieplatform.app', apd_sites_footer_text(), 'the default footer text is unchanged');
+t_eq('Free 14-day trial, then A$9/month or A$49/year (GST included)', apd_site_plan_text(), 'the default plan text is unchanged');
+
+/* ------------------------------------------------------------------ *
+ * 15. Trial emails
+ * ------------------------------------------------------------------ */
+echo "\nTrial emails\n";
+$email_row = array(
+    'id'          => 42,
+    'user_id'     => 7,
+    'status'      => 'live',
+    'slug'        => 'bob-plumbing',
+    'trial_start' => '2026-01-01 09:00:00',
+);
+$es  = $t1 + 2 * DAY_IN_SECONDS;              // 12 days left
+$end = apd_site_trial_end('2026-01-01 09:00:00');
+
+t_eq('welcome', apd_site_email_should_send(true, $email_row, $es, false), 'the first email after publishing is the welcome');
+t_eq('', apd_site_email_should_send(false, $email_row, $es, false), 'with the email switch off nothing is due');
+t_eq('', apd_site_email_due(array_merge($email_row, array('is_test' => 1)), $es, false), 'a test site is never emailed');
+t_eq('', apd_site_email_due(array_merge($email_row, array('optout' => 1)), $es, false), 'an opted-out site is never emailed');
+t_eq('', apd_site_email_due(array_merge($email_row, array('user_id' => 0)), $es, false), 'a site with no owner is never emailed');
+
+$welcomed = array_merge($email_row, array('emails' => json_encode(array('welcome' => array('sent_at' => '2026-01-02 09:00:00')))));
+t_eq('', apd_site_email_due($welcomed, $es, false), 'the welcome email is never sent twice');
+
+t_eq('reminder_3d', apd_site_email_due($welcomed, $end - 3 * DAY_IN_SECONDS, false), 'three days before the end the reminder is due');
+t_eq('last_day', apd_site_email_due($welcomed, $end - 3600, false), 'on the last day the last-day email is due');
+
+$last_sent = array_merge($email_row, array('emails' => json_encode(array(
+    'welcome'  => array('sent_at' => '2026-01-02 09:00:00'),
+    'last_day' => array('sent_at' => '2026-01-15 09:00:00'),
+))));
+t_eq('', apd_site_email_due($last_sent, $end - 3600, false), 'the last-day email is never sent twice');
+
+$offer_at = $end + 31 * DAY_IN_SECONDS;
+t_eq('offer_30d', apd_site_email_due($welcomed, $offer_at, true), 'about a month after the drop the offer email is due');
+t_eq('', apd_site_email_due($welcomed, $offer_at, false), 'with billing off there is no offer email');
+
+$offer_sent = array_merge($email_row, array('emails' => json_encode(array(
+    'welcome'   => array('sent_at' => '2026-01-02 09:00:00'),
+    'offer_30d' => array('sent_at' => '2026-02-15 09:00:00'),
+))));
+t_eq('', apd_site_email_due($offer_sent, $offer_at, true), 'the offer email is never sent twice');
+
+$content = apd_site_email_content('welcome', $email_row, array('business_name' => 'Bob & Sons'), array(
+    'site_url'   => 'https://aussieplatform.app/site/bob-plumbing/',
+    'optout_url' => 'https://aussieplatform.app/site/bob-plumbing/?apd_sites_optout=abc',
+));
+t_ok(false !== strpos($content['subject'], 'Bob & Sons'), 'the email subject names the business');
+t_ok(false !== strpos($content['text'], 'bob-plumbing'), 'the plain text carries the site address');
+t_ok(false !== strpos($content['text'], 'aussieplatform'), 'the plain text is signed with the brand');
+t_ok(false !== strpos($content['text'], 'stop these reminders'), 'every email says how to stop the reminders');
+t_ok(false !== strpos($content['html'], '<!DOCTYPE html>'), 'the HTML part is a simple email document');
+
+/* ------------------------------------------------------------------ *
+ * 16. Daily job plan (dry run)
+ * ------------------------------------------------------------------ */
+echo "\nTrial email plan\n";
+$plan_sites = array(
+    $email_row,
+    array('id' => 43, 'user_id' => 8, 'status' => 'live', 'slug' => 'x', 'trial_start' => '2026-01-01 09:00:00', 'is_test' => 1),
+    array('id' => 44, 'user_id' => 0, 'status' => 'live', 'slug' => 'y', 'trial_start' => '2026-01-01 09:00:00'),
+);
+$plan = apd_sites_email_plan($plan_sites, $es, false, true, 50);
+t_eq(1, count($plan), 'the plan lists one email (the test and owner-less sites are skipped)');
+t_eq(42, $plan[0]['site_id'], 'the plan names the site id');
+t_eq('welcome', $plan[0]['type'], 'the plan names the email type');
+t_eq(array('site_id', 'type'), array_keys($plan[0]), 'the plan carries only the site id and the type');
+t_ok(false === strpos(json_encode($plan), '@'), 'no email address appears anywhere in the plan (safe for --dry-run)');
+
+t_eq(array(), apd_sites_email_plan($plan_sites, $es, false, false, 50), 'with the switch off the plan is empty');
+
+$capped = apd_sites_email_plan(
+    array(
+        array('id' => 1, 'user_id' => 1, 'status' => 'live', 'slug' => 'a', 'trial_start' => '2026-01-01 09:00:00'),
+        array('id' => 2, 'user_id' => 1, 'status' => 'live', 'slug' => 'b', 'trial_start' => '2026-01-01 09:00:00'),
+        array('id' => 3, 'user_id' => 1, 'status' => 'live', 'slug' => 'c', 'trial_start' => '2026-01-01 09:00:00'),
+    ),
+    $es,
+    false,
+    true,
+    2
+);
+t_eq(2, count($capped), 'the plan never exceeds the per-run cap');
+
+/* ------------------------------------------------------------------ *
+ * 17. php -l on every file
  * ------------------------------------------------------------------ */
 echo "\nphp -l\n";
 $php_files = array($repo_root . '/zz-apd-sites.php');

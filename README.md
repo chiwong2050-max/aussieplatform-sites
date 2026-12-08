@@ -45,8 +45,29 @@ Set these at the top of `zz-apd-sites.php` (the first three default to `false`):
 | `APD_SITES_AI` | `false` | `true` enables the optional OpenRouter writer. It stays off unless a readable key file exists. |
 | `APD_SITES_AI_KEY_FILE` | *(empty)* | Absolute path to a file holding the OpenRouter API key. The key is read on demand and never logged or stored. |
 | `APD_SITES_AI_MODEL` | `openai/gpt-4o-mini` | OpenRouter model id used for the one-off copy call. |
+| `APD_SITES_EMAILS` | `false` | `true` sends the trial emails (welcome, reminders, the one-off offer). With it `false` nothing is sent and nothing is logged as sent. |
 
 The daily AI cap is a WP option, `apd_sites_ai_daily_cap` (default `50`).
+
+### Brand and plan settings
+
+These let the same plugin run a second brand (for example atradesites.com).
+Every default reproduces the current aussieplatform.app output byte for byte, so
+nothing changes until a constant is set.
+
+| Constant | Default | Effect |
+| --- | --- | --- |
+| `APD_SITES_BRAND` | `aussieplatform` | Short brand name used in the email signature and as the `From` name. |
+| `APD_SITES_DOMAIN` | `aussieplatform.app` | Public domain shown in the footer ("Website by …") and in the emails. |
+| `APD_SITES_CURRENCY` | `A$` | Currency symbol used in the plan text and the emails. |
+| `APD_SITES_PRICE_MONTH` | `9` | Monthly price. |
+| `APD_SITES_PRICE_YEAR` | `49` | Yearly price. |
+| `APD_SITES_FROM_EMAIL` | *(empty)* | `From` address for the trial emails. Empty lets WordPress decide. |
+
+They are read through `src/brand.php` (`apd_sites_brand()`, `apd_sites_domain()`,
+`apd_sites_currency()`, `apd_sites_price_month()`, `apd_sites_price_year()`,
+`apd_sites_from_email()`, `apd_sites_footer_text()`), so no brand or price is
+hard-coded.
 
 ## Builder flow — `/my-site/<listing_id>/`
 
@@ -78,9 +99,69 @@ until they press **Publish**.
 
 Published pages live at **`https://aussieplatform.app/site/<slug>/`** and only
 render when `APD_SITES_ON` is `true` **and** an admin has approved the site.
-They carry a **"Website by aussieplatform.app"** footer link. After the trial
-ends with billing still off the site **stays live** and the owner only sees a
-friendly renewal banner — there is no lockout.
+They carry a **"Website by aussieplatform.app"** footer link. When the owner
+presses **Publish** the welcome email goes out (if `APD_SITES_EMAILS` is on).
+
+## Plan states
+
+`apd_site_plan_state(array $site, int $now)` (`src/trial.php`, pure PHP) returns
+one of:
+
+| State | When |
+| --- | --- |
+| `draft` | Not published yet. |
+| `in_review` | Published, waiting in the admin review queue. |
+| `trial` | Live and inside the 14-day trial (also a live site that never recorded a trial, so nothing is dropped by accident). |
+| `paid` | Live with the admin-set `paid` flag. |
+| `free_basic` | Trial over, no paid flag, and `APD_SITES_BILLING` is `true`. |
+| `trial_ended_live` | Trial over, no paid flag, and `APD_SITES_BILLING` is `false` — the current behaviour: the site **stays fully live** with the renewal banner. |
+| `rejected` | Rejected by an admin. |
+
+A site and its content are **never deleted** on any state change.
+
+### After the trial: the free basic page
+
+With `APD_SITES_BILLING` on, an ended trial drops `/site/<slug>/` to a reduced
+version of the same site: the business name, phone, suburb, up to 3 services,
+the about text, one photo, a visible **"Website by aussieplatform.app"** link and
+(owner only) an **Upgrade** link. There is no custom domain, no quote form and
+no gallery — but the **full content stays stored** and comes back the moment the
+site is paid for or put back on a trial. The page keeps the `noindex` rule while
+`APD_SITES_INDEXING` is `false`.
+
+## Trial emails
+
+Four plain-text + simple-HTML emails, friendly Australian wording, family-safe,
+signed with the brand name. They send with the directory's own `wp_mail()` — no
+new mail library — and only ever go to a person who **built the site
+themselves** (the listing owner who pressed Publish). Admin test sites
+(`is_test`) and sites without an owner address are never emailed.
+
+1. **Welcome** — as soon as the owner presses Publish: the site address and how
+   long the trial lasts.
+2. **Trial ends in 3 days** — the end date, the site address and an Upgrade link.
+3. **Last trial day** — the same idea.
+4. **Offer still here** — once, about 30 days after the site dropped to the free
+   basic page (billing on only).
+
+Every email carries a short footer saying why it was sent and a one-click
+opt-out link (a signed, login-free token) that sets a per-site flag and stops
+the reminders. A per-site log (`emails` column, JSON) records which email was
+sent and when, so **no email is ever sent twice** even if the job runs twice.
+
+- A daily WordPress cron event, `apd_sites_daily`, finds the due emails (at most
+  **50 per run**).
+- A CLI command does the same by hand:
+
+  ```
+  php bin/send-trial-emails.php --dry-run
+  php bin/send-trial-emails.php
+  ```
+
+  `--dry-run` prints who would get which email (**site id and email type only**,
+  never an address) and sends nothing. Both paths point at the WordPress install
+  by walking up for `wp-load.php` (override with `APD_SITES_WP_LOAD`).
+- With `APD_SITES_EMAILS` `false` nothing is sent and nothing is logged as sent.
 
 ## Writing copy
 
@@ -189,12 +270,14 @@ Templates are mobile-first and lazy-load their images.
 
 ## Admin
 
-**WP admin → Tradie sites** lists every site with its status (draft, in review,
-trial, live, expired), trial days left, an **approve** / **reject with a
-reason** action and a **Preview** link. The status shown is derived from the
-stored status and the trial date (`apd_site_trial_state()`); with billing off an
-ended trial reads as *expired* but the site stays live. The same screen shows the
-AI usage log (calls per day) and the current daily cap.
+**WP admin → Tradie sites** lists every site with its **plan state** (draft, in
+review, trial, free basic, paid, rejected, expired-but-live) and **trial days
+left**, an **approve** / **reject with a reason** action, a **Preview** link and
+a **Mark as paid** button (sets the `paid` flag and logs who and when). Each row
+also shows the **date and type of every trial email sent** and an **opt-out
+marker**. A **state filter** narrows the list. A note at the top says whether the
+trial emails are on (`APD_SITES_EMAILS`). The same screen shows the AI usage log
+(calls per day) and the current daily cap.
 
 ## Safety
 
@@ -222,7 +305,11 @@ It covers the importer (including a Next.js `__NEXT_DATA__` export and the four
 real templates), the trade family mapping, the gallery ordering, the renderer
 with missing fields, the validator, indexing and route gating, owner-only
 access, the no-AI writer for every family, the AI fallback, trial start on
-publish, and runs `php -l` on every file.
+publish, **every plan state**, the **free basic page** (keeps the content, hides
+the paid parts, owner-only Upgrade link), the **brand-setting defaults** (output
+stays byte-identical), the **trial email decisions** (never twice, opt-out,
+test and owner-less sites skipped, switch off sends nothing) and the **dry-run
+plan** (carries no address), and runs `php -l` on every file.
 
 ## Layout
 
@@ -231,10 +318,13 @@ zz-apd-sites.php            loader (constants + includes)
 apd-sites/
   src/                      pure PHP: renderer, sanitiser, validator, trade
                             mapper, router gate, importer, clicksites parser,
-                            writer (no-AI + AI), trial helpers
-  wp/                       routes, DB table, uploads, admin screen, biz link
+                            writer (no-AI + AI), trial helpers, brand settings,
+                            trial email decisions and wording
+  wp/                       routes, DB table, uploads, admin screen, biz link,
+                            trial email sending (wp_mail + cron)
   templates/                <id>/{template.html, style.css, meta.json, thumb}
-  bin/                      fetch-clicksites.php, import-clicksites.php
+  bin/                      fetch-clicksites.php, import-clicksites.php,
+                            send-trial-emails.php
   tests/                    run.php + fixtures
 reference/                  read-only copies of the directory's own mu-plugins
 import/                     raw ClickSites exports (gitignored)

@@ -48,6 +48,13 @@ if (!function_exists('apd_sites_indexing_on')) {
     }
 }
 
+if (!function_exists('apd_sites_emails_on')) {
+    function apd_sites_emails_on(): bool
+    {
+        return defined('APD_SITES_EMAILS') && APD_SITES_EMAILS;
+    }
+}
+
 if (!function_exists('apd_sites_owner_url')) {
     function apd_sites_owner_url(int $listing_id): string
     {
@@ -70,6 +77,29 @@ if (!function_exists('apd_sites_live_url')) {
     function apd_sites_live_url(string $slug): string
     {
         return home_url('/site/' . $slug . '/');
+    }
+}
+
+if (!function_exists('apd_sites_optout_token')) {
+    /**
+     * A signed token so a one-click opt-out link can only be built for a real
+     * site. No login needed, but the token cannot be guessed.
+     */
+    function apd_sites_optout_token(array $row): string
+    {
+        $secret = function_exists('wp_salt') ? (string) wp_salt('apd_sites') : 'apd-sites';
+        return substr(hash('sha256', (int) ($row['id'] ?? 0) . '|' . (string) ($row['slug'] ?? '') . '|' . $secret), 0, 32);
+    }
+}
+
+if (!function_exists('apd_sites_optout_url')) {
+    function apd_sites_optout_url(array $row): string
+    {
+        $slug = (string) ($row['slug'] ?? '');
+        if ('' === $slug) {
+            return '';
+        }
+        return add_query_arg('apd_sites_optout', apd_sites_optout_token($row), apd_sites_live_url($slug));
     }
 }
 
@@ -836,7 +866,7 @@ if (!function_exists('apd_sites_render_live')) {
         }
 
         $footer = '<footer class="apd-site-footer">' . $banner
-            . '<a href="' . esc_url(home_url('/')) . '">Website by aussieplatform.app</a></footer>';
+            . '<a href="' . esc_url(home_url('/')) . '">' . esc_html(apd_sites_footer_text()) . '</a></footer>';
 
         $render = apd_sites_render_data($meta, $data, (int) $listing->id);
         echo apd_site_render_document(apd_site_templates_root(), (string) $meta['id'], $render, array(
@@ -845,6 +875,57 @@ if (!function_exists('apd_sites_render_live')) {
             'indexing'    => $indexing,
             'footer'      => $footer,
         ));
+    }
+}
+
+if (!function_exists('apd_sites_render_basic')) {
+    /**
+     * The free basic page: a reduced version of the same site once the trial
+     * has ended and no paid flag is set. Business name, phone, suburb, up to 3
+     * services, the about text and one photo, plus the branding link (and the
+     * owner-only Upgrade link). No custom domain, no quote form, no gallery.
+     * The full content is untouched and comes straight back on the paid state.
+     */
+    function apd_sites_render_basic(object $listing, array $meta, array $data, array $row): void
+    {
+        $indexing = apd_sites_indexing_on();
+        if (!$indexing && function_exists('header')) {
+            header('X-Robots-Tag: noindex, follow');
+        }
+
+        $owner = apd_me() > 0 && apd_me() === (int) $listing->user_id;
+        $view  = apd_site_basic_view($data);
+
+        $links = array(
+            'footer_url'  => home_url('/'),
+            'footer_text' => apd_sites_footer_text(),
+            'upgrade_url' => $owner ? apd_sites_step_url((int) $listing->id, 7) : '',
+        );
+
+        $owner_note = '';
+        if ($owner) {
+            $owner_note = '<div class="apd-site-banner">Your free trial has ended. Your site is now a free basic page, '
+                . 'and nothing has been deleted. Upgrade any time to bring back your own domain, the quote form, '
+                . 'more pages and photos, and a featured spot in search.</div>';
+        }
+
+        $body = '<div class="apd-basic-wrap">' . $owner_note . apd_site_basic_html($view, $links) . '</div>';
+
+        $title = '' !== $view['name'] ? $view['name'] : (string) ($meta['name'] ?? 'Website');
+        $desc  = (string) ($view['about'] ?? '');
+
+        echo "<!DOCTYPE html>\n<html lang=\"en-AU\">\n<head>\n"
+            . '<meta charset="utf-8">' . "\n"
+            . '<meta name="viewport" content="width=device-width, initial-scale=1">' . "\n"
+            . '<meta name="robots" content="' . apd_site_escape(apd_site_robots($indexing)) . '">' . "\n"
+            . '<title>' . apd_site_escape($title) . '</title>' . "\n"
+            . ('' !== $desc ? '<meta name="description" content="' . apd_site_escape($desc) . '">' . "\n" : '')
+            . '<style>.apd-basic-wrap{max-width:720px;margin:0 auto;padding:24px}'
+            . '.apd-basic img.apd-basic-photo{max-width:100%;height:auto;border-radius:12px}'
+            . '.apd-site-banner{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:12px;margin:0 0 16px}'
+            . '.apd-site-footer{margin-top:24px;color:#6b7280;font-size:14px}'
+            . '.apd-basic-services{margin:0 0 12px;padding-left:20px}</style>' . "\n"
+            . "</head>\n<body>\n" . $body . "\n</body>\n</html>\n";
     }
 }
 
@@ -1087,6 +1168,13 @@ if (!function_exists('apd_sites_handle_owner_post')) {
                     'note'        => $billing_required ? 'billing required' : '',
                 ));
                 apd_sites_insert_report($listing_id, apd_me());
+
+                // Welcome email, only when the email switch is on and only to
+                // the owner who just pressed Publish. Silent when it is off.
+                if (function_exists('apd_sites_send_welcome')) {
+                    apd_sites_send_welcome($listing_id);
+                }
+
                 apd_flash('Your website is in review and your free trial has started.');
                 apd_go(apd_sites_step_url($listing_id, 7, $template));
                 return;
@@ -1187,6 +1275,23 @@ if (!function_exists('apd_sites_handle_live')) {
             return;
         }
 
+        // One-click opt-out from the trial reminder emails. The token keeps it
+        // to the site's own link; no login is needed.
+        if (isset($_GET['apd_sites_optout'])) {
+            $token = sanitize_text_field(wp_unslash((string) $_GET['apd_sites_optout']));
+            if (hash_equals(apd_sites_optout_token($row), $token)) {
+                apd_sites_set_optout((int) $row['id'], 1);
+                if (function_exists('header')) {
+                    header('Content-Type: text/html; charset=utf-8');
+                }
+                echo '<!DOCTYPE html><html lang="en-AU"><head><meta charset="utf-8">'
+                    . '<meta name="robots" content="noindex,follow"><title>Reminders stopped</title></head>'
+                    . '<body><h1>Reminders stopped</h1>'
+                    . '<p>You will not get any more trial reminder emails for this website.</p></body></html>';
+                exit;
+            }
+        }
+
         $listing = apd_get((int) $row['listing_id']);
         if (!is_object($listing)) {
             apd_sites_send_404();
@@ -1211,6 +1316,13 @@ if (!function_exists('apd_sites_handle_live')) {
         $data = json_decode((string) $row['data'], true);
         if (!is_array($data)) {
             $data = array();
+        }
+
+        // After the trial ends with billing on and no paid flag, the full site
+        // drops to the free basic page. The full content stays stored.
+        if ('free_basic' === apd_site_plan_state($row, apd_sites_now())) {
+            apd_sites_render_basic($listing, $meta, $data, $row);
+            return;
         }
 
         apd_sites_render_live($listing, $meta, $data, $row);

@@ -6,7 +6,7 @@
 if (!function_exists('apd_sites_db_version')) {
     function apd_sites_db_version(): string
     {
-        return '2';
+        return '3';
     }
 }
 
@@ -38,6 +38,12 @@ if (!function_exists('apd_sites_install')) {
             data longtext NOT NULL,
             status varchar(16) NOT NULL DEFAULT 'draft',
             trial_start datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
+            paid tinyint(1) NOT NULL DEFAULT 0,
+            paid_at datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
+            paid_by bigint(20) unsigned NOT NULL DEFAULT 0,
+            is_test tinyint(1) NOT NULL DEFAULT 0,
+            optout tinyint(1) NOT NULL DEFAULT 0,
+            emails longtext NOT NULL,
             note varchar(255) NOT NULL DEFAULT '',
             created datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
             updated datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
@@ -195,5 +201,69 @@ if (!function_exists('apd_sites_save_site')) {
 
         $wpdb->insert($table, $fields, $formats);
         return (int) $wpdb->insert_id;
+    }
+}
+
+if (!function_exists('apd_sites_update')) {
+    /**
+     * Update a site row by id. Integer values are written as %d, everything
+     * else as %s. The updated column is always refreshed.
+     */
+    function apd_sites_update(int $site_id, array $fields): bool
+    {
+        global $wpdb;
+        if (!isset($wpdb) || $site_id <= 0 || !$fields) {
+            return false;
+        }
+        $fields['updated'] = current_time('mysql');
+        $formats           = array();
+        foreach ($fields as $value) {
+            $formats[] = is_int($value) ? '%d' : '%s';
+        }
+        $wpdb->update(apd_sites_table(), $fields, array('id' => $site_id), $formats, array('%d'));
+        return true;
+    }
+}
+
+if (!function_exists('apd_sites_mark_paid')) {
+    /**
+     * Set a site's paid flag. Admin only for now; logs who and when.
+     */
+    function apd_sites_mark_paid(int $site_id, int $admin_id): bool
+    {
+        if ($site_id <= 0) {
+            return false;
+        }
+        return apd_sites_update($site_id, array(
+            'paid'    => 1,
+            'paid_at' => current_time('mysql'),
+            'paid_by' => max(0, $admin_id),
+        ));
+    }
+}
+
+if (!function_exists('apd_sites_set_optout')) {
+    /**
+     * Stop further trial reminders for a site.
+     */
+    function apd_sites_set_optout(int $site_id, int $flag = 1): bool
+    {
+        if ($site_id <= 0) {
+            return false;
+        }
+        return apd_sites_update($site_id, array('optout' => $flag > 0 ? 1 : 0));
+    }
+}
+
+if (!function_exists('apd_sites_set_email_log')) {
+    /**
+     * Store the per-site log of which emails were sent and when (JSON).
+     */
+    function apd_sites_set_email_log(int $site_id, string $json): bool
+    {
+        if ($site_id <= 0) {
+            return false;
+        }
+        return apd_sites_update($site_id, array('emails' => $json));
     }
 }

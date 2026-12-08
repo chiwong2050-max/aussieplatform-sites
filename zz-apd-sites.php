@@ -14,8 +14,13 @@
  * APD_SITES_ON=false        hides every entry point and returns 404 for the routes.
  *                           Admins can still use the routes for testing.
  * APD_SITES_BILLING=false   shows no price, no payment step and no payment keys.
+ *                           With billing on, a site with no paid flag drops to
+ *                           the free basic page after its trial ends.
  * APD_SITES_INDEXING=false  marks every /site/ page noindex,follow and keeps it
  *                           out of sitemaps. robots.txt is never touched.
+ * APD_SITES_EMAILS=false    sends nothing and logs nothing. When true the trial
+ *                           emails are sent by the daily apd_sites_daily job
+ *                           (and the CLI). No card details are ever involved.
  */
 if (!defined('APD_SITES_ON')) {
     define('APD_SITES_ON', false);
@@ -25,6 +30,34 @@ if (!defined('APD_SITES_BILLING')) {
 }
 if (!defined('APD_SITES_INDEXING')) {
     define('APD_SITES_INDEXING', false);
+}
+if (!defined('APD_SITES_EMAILS')) {
+    define('APD_SITES_EMAILS', false);
+}
+
+/*
+ * Brand and plan settings. The defaults reproduce the aussieplatform.app
+ * output exactly; a second brand (for example atradesites.com) only needs to
+ * define these before the plugin loads. Payment is connected later by the
+ * owner - there is no payment code here.
+ */
+if (!defined('APD_SITES_BRAND')) {
+    define('APD_SITES_BRAND', 'aussieplatform');
+}
+if (!defined('APD_SITES_DOMAIN')) {
+    define('APD_SITES_DOMAIN', 'aussieplatform.app');
+}
+if (!defined('APD_SITES_CURRENCY')) {
+    define('APD_SITES_CURRENCY', 'A$');
+}
+if (!defined('APD_SITES_PRICE_MONTH')) {
+    define('APD_SITES_PRICE_MONTH', 9);
+}
+if (!defined('APD_SITES_PRICE_YEAR')) {
+    define('APD_SITES_PRICE_YEAR', 49);
+}
+if (!defined('APD_SITES_FROM_EMAIL')) {
+    define('APD_SITES_FROM_EMAIL', '');
 }
 
 /*
@@ -78,6 +111,7 @@ $apd_sites_core_includes = array(
     '/src/routing.php',
     '/wp/table.php',
     '/wp/routes.php',
+    '/wp/emails.php',
     '/wp/admin.php',
     '/wp/biz-link.php',
 );
@@ -108,6 +142,8 @@ if (!function_exists('apd_sites_require_templates')) {
 
         $dir      = defined('APD_SITES_DIR') ? APD_SITES_DIR : dirname(__FILE__) . '/apd-sites';
         $includes = array(
+            '/src/brand.php',
+            '/src/emails.php',
             '/src/render.php',
             '/src/validate.php',
             '/src/writer.php',

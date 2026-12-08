@@ -499,3 +499,130 @@ if (!function_exists('apd_site_stock_merge')) {
         return $data;
     }
 }
+
+if (!function_exists('apd_site_basic_view')) {
+    /**
+     * The reduced field set shown on the free basic page after a trial ends:
+     * business name, phone, suburb, up to 3 services, the about text and one
+     * photo. Nothing is deleted - the full site stays stored and comes back
+     * the moment the site is paid for (or put back on a trial).
+     *
+     * @param array $data          Stored owner data.
+     * @param int   $service_limit Max services to show.
+     * @return array name, phone, suburb, services[], about, photo
+     */
+    function apd_site_basic_view(array $data, int $service_limit = 3): array
+    {
+        $name = trim((string) ($data['business_name'] ?? ($data['name'] ?? '')));
+
+        $services = array();
+        foreach ((array) ($data['services'] ?? array()) as $item) {
+            if (is_array($item)) {
+                $title = trim((string) ($item['title'] ?? ''));
+            } else {
+                $title = trim((string) $item);
+            }
+            if ('' === $title) {
+                continue;
+            }
+            $services[] = $title;
+            if (count($services) >= max(1, $service_limit)) {
+                break;
+            }
+        }
+
+        $photos = isset($data['photos']) && is_array($data['photos'])
+            ? array_values(array_filter($data['photos'], static function ($p) {
+                return '' !== trim((string) $p);
+            }))
+            : array();
+
+        $suburb = trim((string) ($data['suburb'] ?? ''));
+        if ('' === $suburb) {
+            $suburb = trim((string) ($data['service_area'] ?? ''));
+        }
+        $about = trim((string) ($data['about'] ?? ''));
+        if ('' === $about) {
+            $about = trim((string) ($data['description'] ?? ''));
+        }
+
+        return array(
+            'name'     => $name,
+            'phone'    => trim((string) ($data['phone'] ?? '')),
+            'suburb'   => $suburb,
+            'services' => $services,
+            'about'    => $about,
+            'photo'    => $photos ? (string) $photos[0] : '',
+        );
+    }
+}
+
+if (!function_exists('apd_site_basic_html')) {
+    /**
+     * The body of the free basic page. Deliberately simple: no gallery, no
+     * quote form, no custom domain. The branding link is always shown; the
+     * "Upgrade" link is only added when the caller passes an upgrade_url
+     * (which the router only does for the site's own owner).
+     *
+     * @param array $view  Output of apd_site_basic_view().
+     * @param array $links footer_url, footer_text, upgrade_url.
+     */
+    function apd_site_basic_html(array $view, array $links = array()): string
+    {
+        $e           = static function ($value): string {
+            return apd_site_escape($value);
+        };
+        $footer_url  = (string) ($links['footer_url'] ?? '');
+        $footer_text = (string) ($links['footer_text'] ?? '');
+        if ('' === $footer_text && function_exists('apd_sites_footer_text')) {
+            $footer_text = apd_sites_footer_text();
+        }
+        $upgrade_url = (string) ($links['upgrade_url'] ?? '');
+
+        $name     = (string) ($view['name'] ?? '');
+        $phone    = (string) ($view['phone'] ?? '');
+        $suburb   = (string) ($view['suburb'] ?? '');
+        $about    = (string) ($view['about'] ?? '');
+        $photo    = (string) ($view['photo'] ?? '');
+        $services = isset($view['services']) && is_array($view['services']) ? $view['services'] : array();
+
+        $html = '<section class="apd-basic">';
+        if ('' !== $name) {
+            $html .= '<h1>' . $e($name) . '</h1>';
+        }
+        if ('' !== $phone) {
+            $tel   = (string) preg_replace('/[^0-9+]/', '', $phone);
+            $html .= '<p class="apd-basic-phone">Call <a href="tel:' . $e($tel) . '">' . $e($phone) . '</a></p>';
+        }
+        if ('' !== $suburb) {
+            $html .= '<p class="apd-basic-suburb">' . $e($suburb) . '</p>';
+        }
+        if ('' !== $photo) {
+            $html .= '<img class="apd-basic-photo" loading="lazy" src="' . $e($photo) . '" alt="">';
+        }
+        if ('' !== $about) {
+            $html .= '<p class="apd-basic-about">' . $e($about) . '</p>';
+        }
+        if ($services) {
+            $html .= '<ul class="apd-basic-services">';
+            foreach ($services as $service) {
+                $html .= '<li>' . $e($service) . '</li>';
+            }
+            $html .= '</ul>';
+        }
+        $html .= '</section>';
+
+        $html .= '<footer class="apd-site-footer apd-basic-footer">';
+        if ('' !== $footer_url) {
+            $html .= '<a href="' . $e($footer_url) . '">' . $e($footer_text) . '</a>';
+        } else {
+            $html .= $e($footer_text);
+        }
+        if ('' !== $upgrade_url) {
+            $html .= ' <a class="apd-basic-upgrade" href="' . $e($upgrade_url) . '">Upgrade</a>';
+        }
+        $html .= '</footer>';
+
+        return $html;
+    }
+}
