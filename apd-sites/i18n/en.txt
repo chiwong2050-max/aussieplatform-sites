@@ -1,0 +1,153 @@
+Pick a design
+Your details
+Your services
+Words
+Photos
+Preview
+Publish
+Share
+Choose a design for your website.
+Pick the design closest to your business. You can change it any time.
+No designs are available yet.
+Good for your trade
+Current
+Use this design
+Preview {name}
+Preview: {name}
+We have filled in what we know from your listing. Check it and fix anything that is wrong.
+Your business details.
+Save and continue
+Back to designs
+Tick everything you do. Add your own services if they are not listed.
+Your own services (one per line)
+Choose the services you offer.
+Back
+Press "Write it for me" for a friendly first draft, then change any wording you like.
+Write it for me
+The words
+Your website wording.
+Add up to {n} photos of your work. Leave this empty to keep the design's stock images.
+Photos (jpg, png or webp, max 5 MB each)
+These are my own photos
+Add photos of your work.
+Here is your website on a phone and on a desktop. Nothing is public yet.
+Phone
+Desktop
+Phone preview
+Desktop preview
+Looks good, continue
+Preview your website.
+Publishing starts your free trial and sends the site to our team to check. No card needed.
+Your website is in review. We will email you when it is live.
+Your website is live.
+{n} days left in your free trial.
+View my website
+This website was not approved. You can edit it and publish again.
+Start my free trial and send for review
+Change design
+Publish your website.
+Preview:
+Sample text and photos so you can see the design. Your details will replace these when you use it.
+Preview — not public yet
+Your free trial is active — {n} days left.
+Your free trial has ended. Your website stays online and you can keep editing any time.
+Your website is still in review. Only you can see it for now.
+Your website is in review and your free trial has started.
+Free 14-day trial, then A$9/month or A$49/year (GST included)
+Here is a first draft. Change anything you like, then continue.
+Business name
+Email
+Suburb
+State
+Service area
+ABN (optional)
+Your 11-digit business number, if you have one.
+Licence number (optional)
+Your trade licence number, if you need one for your work.
+Your logo (optional)
+Opening hours (optional)
+For example: Mon–Fri 7am–5pm. Leave blank if you would rather say on the phone.
+Headline
+Sub-heading
+About your business
+Call to action
+No logo? Skip this. We'll show your business name in a clean font instead.
+Remove
+jpg, png or webp, up to 2 MB.
+Your logo
+This field is required.
+Please enter a valid email address.
+Please enter a valid 11-digit ABN.
+Please enter a valid Australian phone number.
+Please use {n} characters or fewer.
+Too many uploads. Please try again later.
+Please reword anything that is not family friendly.
+Too many requests. Please try again shortly.
+Please tick "These are my own photos".
+Only the first {n} photos were kept.
+Too many attempts. Please try again shortly.
+Your logo could not be uploaded. Please try a smaller jpg, png or webp file.
+Please choose a logo of 2 MB or smaller.
+Only jpg, png or webp logos are allowed.
+Your logo could not be saved.
+You can upload up to {n} photos.
+One of your photos could not be uploaded.
+Photos must be 5 MB or smaller.
+Only jpg, png or webp photos are allowed.
+One of your photos could not be saved.
+One of your photos could not be attached.
+Website plans
+Plans for your {trade} website
+Build a website for your {trade} on {brand}. Start with a 14-day free trial. No card is needed.
+Yearly plan
+A$49 a year (GST included)
+A$9 a month (GST included)
+Monthly plan
+14-day free trial
+You get 14 days of the full website. After the trial, if you do not continue with a paid plan, the site becomes a free basic page with {brand} branding that we keep. You can still edit your details any time and upgrade later.
+If you signed up yourself, we will email you near the end of the trial. We do not send those reminders for sites we set up for you.
+Connect your own domain
+If you already have a domain, or you buy one from any registrar, you can point it at your paid website at no extra charge. We issue a free SSL certificate. Trial and free sites stay on this site's address, for example {example}. Domain connection is set up on request: tell us the domain and we will send you the DNS records to add (a CNAME or A record). We do not register or sell domains.
+US pricing coming soon
+Early sign-ups pay A$39 for the first year, then A$49 a year after that.
+See plans
+Start a website
+Your free trial has ended. This site is now a free basic page with {brand} branding. You can upgrade any time to restore the full website.
+14-day free trial, then A$49 a year or A$9 a month (GST included)
+14-day free trial. US pricing coming soon.
+US$39 a year
+US$7 a month
+14-day free trial, then US$39 a year or US$7 a month
+Early sign-ups pay US$29 for the first year, then US$39 a year after that.
+Prices are in US dollars, plus any applicable sales tax.
+Paid plan includes
+Free trial (14 days) includes
+Free basic page after the trial
+Your own website at an address like {example}
+The design you choose
+Your photos, services, hours and contact details
+A short FAQ, written from what you enter
+Other language versions, if you turn them on (English plus 15 other languages)
+Other language versions, if you turn them on (English and Chinese)
+Works on phones
+Served over HTTPS
+Google-ready titles and business markup
+You can edit it any time
+Connect your own domain on request, at no extra charge, with a free SSL certificate
+The full website above, for 14 days
+No card is needed
+The site stays on this site's address (for example {example})
+Connecting your own domain is not included during the trial
+If you do not continue with a paid plan, the site becomes a simple page at the same address
+It shows your business name, area, phone, email, hours and a short about, with {brand} branding that we keep
+You can still edit your details and upgrade later to restore the full website
+The chosen design, photos, services list, FAQ, other languages and a custom domain are not included on the basic page
+Launch special: featured listing in the {brand} directory for your first 12 months
+Featured listing
+You can get a Featured listing in the {brand} directory without building a website. Featured listings appear first in area and category results, with a Featured badge. Near me results stay sorted by distance.
+A$19 a year (GST included)
+Launch special: A$9 for the first year, then A$19 a year after that.
+US$15 a year
+Launch special: US$7 for the first year, then US$15 a year after that.
+It is also included free for your first 12 months when you take the yearly website launch special.
+Featured

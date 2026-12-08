@@ -1,0 +1,188 @@
+{
+    "id": "cs-community-access-workers",
+    "name": "disability support services (ClickSites)",
+    "example": false,
+    "family": "",
+    "trades": [
+        "*"
+    ],
+    "thumbnail": "images/professional_community_support_fe29ad7bfb485634ec55ec8382b40.webp",
+    "fonts": [
+        "Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#c8a138",
+        "accent2": "#907428",
+        "muted": "#5a6b78",
+        "font": "Poppins, sans-serif, system-ui, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/professional_community_support_fe29ad7bfb485634ec55ec8382b40.webp",
+        "about_image": "images/diverse_team_of_community_supp_4797617bf285dfde0559b23854279.webp",
+        "gallery": [
+            {
+                "image": "images/ai-3A86k-editRvJJp05.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/ai-3DyrB-editYuuh5W8.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/ai-4643D-editBX7oTCS.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/friendly_customer_service_repr_d2d0751bc5a62a8444edd6f1f3f19.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/professional_support_worker_wi_7a1a71ef16d4f311c49f77bbf0fad.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/support_worker_and_participant_7addedef8d8c8198e9f317e08d24a.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Personalized Community Participation",
+                "text": "We create a tailored support plan based on your interests, goals, and abilities. Our workers accompany you to activities, events, and appointments, providing the right level of assistance to help you engage confidently and build independence.",
+                "image": "images/support_worker_and_participant_2c300c2be1a11bd7a591b16e528a5.webp"
+            },
+            {
+                "title": "Skill Development and Independence",
+                "text": "We focus on building practical life skills such as using public transport, handling money, and communicating with others. Step-by-step guidance helps you become more self-reliant and capable in everyday community settings.",
+                "image": "images/support_worker_teaching_partic_16fe721413b5f5b93c6908f2c5c4f.webp"
+            },
+            {
+                "title": "Social and Recreational Support",
+                "text": "From joining clubs to attending events, we help you pursue hobbies and make friends. Our workers provide gentle encouragement and practical support, ensuring you feel welcomed and included in social activities.",
+                "image": "images/group_of_friends_with_and_with_c22a6f6fca1f258d68c19b8177f52.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Personalized Community Participation",
+                "text": "We design each support plan around your unique interests, abilities, and goals. From visiting local libraries and parks to attending classes and social groups, our workers provide the encouragement and practical help you need to engage confidently. We focus on building skills, reducing barriers, and celebrating every achievement, ensuring you feel valued and included in your community.",
+                "image": "images/community_support_worker_assis_db0628cd2f65671809f06b130f717.webp"
+            },
+            {
+                "title": "Skill Building and Independence",
+                "text": "Our access workers help you develop essential life skills such as using public transport, managing money, shopping, and communicating with service providers. We break tasks into manageable steps, provide gentle guidance, and celebrate progress. Over time, you'll gain the confidence and ability to navigate your community more independently, reducing reliance on support and opening new opportunities.",
+                "image": "images/young_adult_with_down_syndrome_5c2c5e1a1056471ff763525a576cb.webp"
+            },
+            {
+                "title": "Social Connections and Inclusion",
+                "text": "We support you to build meaningful relationships and friendships by accompanying you to social groups, volunteering opportunities, and recreational activities that match your personality. Our workers act as friendly facilitators, helping you feel at ease in new settings and encouraging natural connections. We also work with community organisations to promote accessibility and inclusion for all.",
+                "image": "images/group_of_diverse_people_with_a_e9ce4c577fd07d53a2fde6f5d231e.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "community-access-workers",
+    "category": "disability support services",
+    "placed_app": "aussieplatform"
+}

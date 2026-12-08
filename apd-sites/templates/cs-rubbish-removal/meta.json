@@ -1,0 +1,182 @@
+{
+    "id": "cs-rubbish-removal",
+    "name": "rubbish removal",
+    "example": false,
+    "family": "",
+    "trades": [
+        "*"
+    ],
+    "thumbnail": "images/1795799470232_58a55d78.webp",
+    "fonts": [],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#121845",
+        "accent2": "#0d1132",
+        "muted": "#5a6b78",
+        "font": "system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/commercial_waste_bins_behind_a_714a84fbc92ef5f5337a0db2f9b76.webp",
+        "about_image": "images/friendly_rubbish_removal_team_a28fab20e6d695bc0bb6845e69ab32.webp",
+        "gallery": [
+            {
+                "image": "images/1795799470232_58a55d78.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795799470651_9c5c0342.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795799470342_b0e229ce.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795799470147_358b39e8.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795799471144_4049c604.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Residential Junk Removal",
+                "text": "From old furniture and appliances to yard waste and garage clutter, we'll haul it all away quickly and responsibly. Perfect for spring cleaning, moving, or decluttering.",
+                "image": "images/img-017.webp"
+            },
+            {
+                "title": "Commercial Waste Clearance",
+                "text": "Keep your business space clean and safe with scheduled pickups or one-time clearances. We handle office furniture, renovation debris, and retail waste with minimal disruption.",
+                "image": "images/crew_in_uniform_removing_old_o_549f60a24beb082056695b3efd939.webp"
+            },
+            {
+                "title": "Skip Bin Hire",
+                "text": "Choose from a range of bin sizes for your home or construction project. We deliver, place, and collect \u2014 you just fill it up. Flexible hire periods to suit your schedule.",
+                "image": "images/delivery_of_a_skip_bin_from_a_a5c78f292e3515621f834612d79692.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Same-Day Service",
+                "text": "Book before noon for same-day service. Our flexible scheduling and quick response times mean you're never stuck waiting around with unwanted junk.",
+                "image": ""
+            },
+            {
+                "title": "We Handle All Types of Waste",
+                "text": "From old appliances and furniture to garden waste and construction debris, we're equipped to haul it all. No job is too big or too small for our experienced crew.",
+                "image": "images/worker_carrying_an_old_washing_f72e5d7b17458a138d510003562c0.webp"
+            },
+            {
+                "title": "Eco-Friendly Disposal",
+                "text": "We sort and recycle  of what we collect, keeping reusable items out of landfill. Your rubbish is handled responsibly, so you can feel good about clearing out.",
+                "image": "images/workers_sorting_waste_at_a_rec_02ab6863415ea056c067992552d4e.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "rubbish-removal",
+    "category": "General",
+    "placed_app": "aussieplatform"
+}

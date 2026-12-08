@@ -18,7 +18,7 @@ if (!function_exists('apd_site_match_route')) {
     /**
      * Match a request path against the plugin's routes.
      *
-     * @return array|null array(route, listing_id, slug) or null.
+     * @return array|null array(route, listing_id, slug, lang, page) or null.
      */
     function apd_site_match_route(string $path)
     {
@@ -26,8 +26,39 @@ if (!function_exists('apd_site_match_route')) {
         if (preg_match('#^/my-site/(\d+)/?$#', $path, $m)) {
             return array('route' => 'owner', 'listing_id' => (int) $m[1], 'slug' => '');
         }
+        $langs = 'zh|vi|ar|es|hi|it|el|ko|ja|fil|pa|ne|th|id|fr';
+        if (preg_match('#^/website-builder/pricing/?$#', $path)) {
+            return array('route' => 'pricing', 'listing_id' => 0, 'slug' => '', 'lang' => '', 'page' => '');
+        }
+        if (preg_match('#^/website-builder/pricing/(' . $langs . ')/?$#', $path, $m)) {
+            return array('route' => 'pricing', 'listing_id' => 0, 'slug' => '', 'lang' => $m[1], 'page' => '');
+        }
+        if (preg_match('#^/website-designs/?$#', $path)) {
+            return array('route' => 'designs_hub', 'listing_id' => 0, 'slug' => '', 'lang' => '', 'page' => '');
+        }
+        if (preg_match('#^/website-designs/(' . $langs . ')/?$#', $path, $m)) {
+            return array('route' => 'designs_hub', 'listing_id' => 0, 'slug' => '', 'lang' => $m[1], 'page' => '');
+        }
+        if (preg_match('#^/website-designs/([a-z0-9-]+)/preview/?$#', $path, $m)) {
+            return array('route' => 'designs_preview', 'listing_id' => 0, 'slug' => $m[1], 'lang' => '', 'page' => 'preview');
+        }
+        if (preg_match('#^/website-designs/([a-z0-9-]+)/(' . $langs . ')/?$#', $path, $m)) {
+            return array('route' => 'designs_item', 'listing_id' => 0, 'slug' => $m[1], 'lang' => $m[2], 'page' => '');
+        }
+        if (preg_match('#^/website-designs/([a-z0-9-]+)/?$#', $path, $m)) {
+            return array('route' => 'designs_item', 'listing_id' => 0, 'slug' => $m[1], 'lang' => '', 'page' => '');
+        }
+        if (preg_match('#^/site/([a-z0-9-]+)/(' . $langs . ')/faq/?$#', $path, $m)) {
+            return array('route' => 'live', 'listing_id' => 0, 'slug' => $m[1], 'lang' => $m[2], 'page' => 'faq');
+        }
+        if (preg_match('#^/site/([a-z0-9-]+)/faq/?$#', $path, $m)) {
+            return array('route' => 'live', 'listing_id' => 0, 'slug' => $m[1], 'lang' => '', 'page' => 'faq');
+        }
+        if (preg_match('#^/site/([a-z0-9-]+)/(' . $langs . ')/?$#', $path, $m)) {
+            return array('route' => 'live', 'listing_id' => 0, 'slug' => $m[1], 'lang' => $m[2], 'page' => '');
+        }
         if (preg_match('#^/site/([a-z0-9-]+)/?$#', $path, $m)) {
-            return array('route' => 'live', 'listing_id' => 0, 'slug' => $m[1]);
+            return array('route' => 'live', 'listing_id' => 0, 'slug' => $m[1], 'lang' => '', 'page' => '');
         }
         return null;
     }
@@ -46,6 +77,12 @@ if (!function_exists('apd_site_route_gate')) {
     {
         if (!is_array($route)) {
             return 404;
+        }
+        $name = isset($route['route']) ? (string) $route['route'] : '';
+        // Design landing pages are public marketing pages and are not gated
+        // by APD_SITES_ON. Indexing is controlled separately.
+        if (in_array($name, array('designs_hub', 'designs_item', 'designs_preview'), true)) {
+            return 200;
         }
         if (!$sites_on && !$is_admin) {
             return 404;

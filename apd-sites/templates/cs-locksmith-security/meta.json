@@ -1,0 +1,180 @@
+{
+    "id": "cs-locksmith-security",
+    "name": "locksmith security",
+    "example": false,
+    "family": "",
+    "trades": [
+        "*"
+    ],
+    "thumbnail": "images/professional_locksmith_technic_d540f1917805e665edefeaa80ef48.webp",
+    "fonts": [
+        "Poppins:wght@400;600;700"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#fbcc7f",
+        "accent2": "#b5935b",
+        "muted": "#5a6b78",
+        "font": "Poppins, sans-serif, system-ui, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/professional_locksmith_technic_d540f1917805e665edefeaa80ef48.webp",
+        "about_image": "",
+        "gallery": [
+            {
+                "image": "images/1795789876910_df050b3a.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795789876823_c6f36bab.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795789877208_b27df7f5.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795789878682_bcd26f5c.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "24/7 Emergency Lockout Assistance",
+                "text": "Locked out of your home, car, or office? Our rapid-response team is available day and night, including holidays. We arrive fast, use non-destructive entry techniques, and get you back inside safely. Transparent pricing before we start, no hidden fees, and a satisfaction guarantee on every emergency call.",
+                "image": "images/friendly_locksmith_in_uniform_0222758928086b9969e3015401d18d.webp"
+            },
+            {
+                "title": "Advanced Security System Installation",
+                "text": "Protect your property with smart locks, HD cameras, and access control systems. We assess your vulnerabilities, design a custom security plan, and install top-rated equipment for homes and businesses. Enjoy remote monitoring, real-time alerts, and professional integration with your existing smart devices.",
+                "image": "images/close_up_of_precision_key_cutt_1ecf47f068200c64583310d057ada.webp"
+            },
+            {
+                "title": "Key Cutting and Rekeying Services",
+                "text": "Need spare keys or want to revoke access after a move or employee change? We provide precision key duplication for all lock types and expert rekeying that makes old keys obsolete. Fast, affordable, and far cheaper than replacing all your locks. We can also key multiple locks alike for your convenience.",
+                "image": "images/locksmith_at_workbench_cutting_fc278bbe7cae9eda451c515ba1a86.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Rapid Response When You Need It Most",
+                "text": "Locked out? Our dispatchers are available around the clock, and our mobile units typically arrive within 30 minutes anywhere in the city. We understand the stress and safety concerns, so we prioritize emergency calls and keep you informed with accurate ETAs. Call now and a uniformed, ID-badged professional will be on the way.",
+                "image": ""
+            },
+            {
+                "title": "Damage-Free Entry Techniques",
+                "text": "Our technicians use specialized tools and non-destructive methods to open locked doors without harming your locks or frames. We handle deadbolts, smart locks, high-security cylinders, and automotive locks. You'll be back inside quickly, and your hardware will remain fully functional, saving you the cost of repairs or replacements.",
+                "image": ""
+            },
+            {
+                "title": "Home, Auto, and Office Lockouts",
+                "text": "From your front door to your company's server room, we cover every type of lockout. Whether you've lost your car keys, a child locked themselves in, or an employee left without returning a master key, our versatile team has the training and equipment to resolve it safely and efficiently, 24/7.",
+                "image": "images/split_composition_showing_thre_a31b00ca076e51ed2f1d84a12b5d6.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "locksmith-security",
+    "category": "General",
+    "placed_app": "aussieplatform"
+}

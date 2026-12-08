@@ -1,0 +1,176 @@
+{
+    "id": "cs-bricklayer",
+    "name": "bricklaying (ClickSites)",
+    "example": false,
+    "family": "",
+    "trades": [
+        "*"
+    ],
+    "thumbnail": "images/1795793013501_4170d298.webp",
+    "fonts": [
+        "Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#ff6f45",
+        "accent2": "#b85032",
+        "muted": "#5a6b78",
+        "font": "Poppins, system-ui, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/beautiful_custom_brick_outdoor_7566ccaa581784481f61fafa8c1b1.webp",
+        "about_image": "",
+        "gallery": [
+            {
+                "image": "images/1795793013501_4170d298.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795793014225_779b91a4.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795793013815_f06c7bdc.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "New Brick Construction",
+                "text": "From foundations to complete walls and buildings, we build durable, code-compliant brick structures that look great and stand strong for decades. Perfect for additions, garages, and new builds.",
+                "image": "images/construction_site_with_new_bri_4a562e7b1be7be861c7fb6a476379.webp"
+            },
+            {
+                "title": "Brick and Stone Repair",
+                "text": "We fix cracks, replace damaged bricks, and repoint mortar to restore your masonry's strength and appearance. Ideal for older homes or weather-damaged walls.",
+                "image": "images/before_and_after_split_image_o_ce775c71b3649ff558fdc50506b3f.webp"
+            },
+            {
+                "title": "Custom Masonry Projects",
+                "text": "Dream patios, fireplaces, retaining walls, and decorative stonework built to your exact specifications. We combine artistry with engineering to bring your vision to life.",
+                "image": "images/custom_brick_and_stone_retaini_2ddb53acd0fce44bc7befc2530a5d.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Choose the Right Materials",
+                "text": "Selecting high-quality bricks, mortar, and flashing is critical for longevity. We source durable clay or concrete bricks suited to your climate and design, and we mix mortar to complement colour and strength, preventing cracks and water damage for decades.",
+                "image": "images/close_up_of_various_bricks_and_a7ff1a0ead87142628bcffc117dcf.webp"
+            },
+            {
+                "title": "Plan for Structural Integrity",
+                "text": "Proper layout, footing, and reinforcement ensure walls withstand load and weather. We inspect foundations, install steel lintels, and follow local building codes to guarantee safety and stability in every course of brickwork.",
+                "image": ""
+            },
+            {
+                "title": "Finish for Weather Resistance",
+                "text": "Sealing and pointing techniques protect against moisture and freeze-thaw cycles. We use breathable sealants and tooled joints to shed water while maintaining the natural beauty of the masonry, reducing maintenance needs long-term.",
+                "image": "images/mason_applying_sealant_to_a_fi_fd7442c67002b7c9f3e18ef7fc687.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "bricklayer",
+    "category": "bricklaying",
+    "placed_app": "aussieplatform"
+}

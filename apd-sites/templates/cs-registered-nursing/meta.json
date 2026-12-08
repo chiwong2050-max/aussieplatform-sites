@@ -1,0 +1,196 @@
+{
+    "id": "cs-registered-nursing",
+    "name": "registered nursing",
+    "example": false,
+    "family": "",
+    "trades": [
+        "*"
+    ],
+    "thumbnail": "images/professional_registered_nurse_a0ea10b4da119c270b3d3b18a1fa98.webp",
+    "fonts": [
+        "Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#c8a138",
+        "accent2": "#907428",
+        "muted": "#5a6b78",
+        "font": "Poppins, sans-serif, system-ui, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/professional_registered_nurse_a0ea10b4da119c270b3d3b18a1fa98.webp",
+        "about_image": "images/diverse_team_of_nursing_profes_4d5ceda5b0c268457c91818364f11.webp",
+        "gallery": [
+            {
+                "image": "images/ai-3A86k-editRvJJp05.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/ai-3DyrB-editYuuh5W8.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/ai-4643D-editBX7oTCS.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/ai-tX8fm.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/nurse_comforting_elderly_patie_2fd0e519213c0009d9fd72a3b704b.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/nurse_performing_cpr_training_82cfa283815f29340de94c6f16a730.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/nurse_using_tablet_with_electr_d48814088665458e839965f8c3c1a.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/nurses_networking_at_professio_1dd2afdd85931726848277729b41c.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Personalized Career Coaching",
+                "text": "One-on-one sessions to define your goals, enhance your resume, and prepare for interviews. We help you identify the right specialty and employer to match your lifestyle and aspirations.",
+                "image": "images/career_coach_and_nurse_reviewi_531eb71b8f6cba234bc1b297940b6.webp"
+            },
+            {
+                "title": "Job Placement Assistance",
+                "text": "Access exclusive job listings and direct connections to top healthcare employers. We streamline applications, negotiate offers, and provide ongoing support until you land your ideal role.",
+                "image": "images/nurse_shaking_hands_with_emplo_f4c260c57d4f459cef2684ee6d31d.webp"
+            },
+            {
+                "title": "Continuing Education Resources",
+                "text": "Curated online courses, certification prep, and CEU tracking to keep your credentials current. We partner with accredited providers to offer discounts and flexible learning paths.",
+                "image": "images/nurse_taking_online_certificat_ca17770f889314412c5d5f3ec7768.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Specialize in High-Demand Areas",
+                "text": "From critical care to pediatrics, choosing a specialty can boost job satisfaction and salary. Research market needs and align your interests; for instance, nurse practitioners and informatics roles are growing rapidly.",
+                "image": "images/nurse_practitioner_consulting_563900e1879081e41abd7cf5a6a7af.webp"
+            },
+            {
+                "title": "Consider Non-Traditional Roles",
+                "text": "Beyond hospital beds, RNs thrive in telehealth, education, legal consulting, and insurance. Explore settings that match your lifestyle and strengths; remote nursing roles have expanded by 30% in recent years.",
+                "image": "images/nurse_working_remotely_on_lapt_b6657cb7ec5156b8501edf0d3adc5.webp"
+            },
+            {
+                "title": "Advance with Higher Education",
+                "text": "Earning a BSN or MSN opens doors to leadership and advanced practice. Many employers offer tuition assistance; start by identifying programs with flexible online options to balance work and study.",
+                "image": "images/registered_nurse_studying_onli_1bfe989694f0cfec59d4fbb43c5dd.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "registered-nursing",
+    "category": "General",
+    "placed_app": "aussieplatform"
+}

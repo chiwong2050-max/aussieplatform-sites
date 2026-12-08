@@ -48,6 +48,52 @@ if (!function_exists('apd_site_families')) {
                 'label'  => 'Professional services',
                 'trades' => array('tutor', 'photographer', 'bookkeeper', 'web-designer', 'graphic-designer', 'other'),
             ),
+            'massage' => array(
+                'label'  => 'Massage & bodywork',
+                'trades' => array(
+                    'remedial', 'relaxation-swedish', 'deep-tissue', 'sports', 'pregnancy',
+                    'lymphatic-drainage', 'thai', 'shiatsu', 'hot-stone', 'reflexology',
+                    'myotherapy', 'aromatherapy', 'chinese-tui-na', 'balinese', 'lomi-lomi',
+                    'trigger-point', 'cupping', 'mobile-home-visits', 'corporate-chair', 'clinic-spa',
+                ),
+            ),
+            'care' => array(
+                'label'  => 'Care & support',
+                'trades' => array(
+                    'aged-care', 'in-home-help', 'disability-support', 'dementia-support',
+                    'respite-care', 'companionship', 'mental-health-support', 'nursing',
+                    'live-in-care', 'overnight-care',
+                ),
+            ),
+            'beauty' => array(
+                'label'  => 'Beauty & spa',
+                'trades' => array(
+                    'facials', 'nails-manicure', 'nails-pedicure', 'waxing', 'lash-extensions',
+                    'brows-shaping-tint', 'makeup', 'day-spa', 'skin-care', 'spray-tan',
+                    'threading', 'laser-ipl-hair-removal', 'hair-beauty-salon',
+                    'cosmetic-tattoo-microblading', 'aromatherapy',
+                ),
+            ),
+            'childcare' => array(
+                'label'  => 'Childcare',
+                'trades' => array(
+                    'long-day-care', 'kindergarten-preschool', 'childcare-centre',
+                    'family-day-care', 'before-school-care', 'after-school-care',
+                    'out-of-school-day-care', 'sessional-day-care', 'vacation-care',
+                    'nursery', 'playcentre',
+                ),
+            ),
+            'church' => array(
+                'label'  => 'Places of worship',
+                'trades' => array('church', 'chapel', 'mosque', 'synagogue', 'temple', 'place-of-worship'),
+            ),
+            'restaurant' => array(
+                'label'  => 'Food & drink',
+                'trades' => array(
+                    'restaurant', 'cafe', 'fast-food', 'bakery', 'cafe-tea', 'grocery',
+                    'bar', 'takeaway', 'catering',
+                ),
+            ),
         );
     }
 }
@@ -74,6 +120,15 @@ if (!function_exists('apd_site_design_families')) {
             'plumbing'   => array(
                 'label'  => 'Plumbing & gas',
                 'trades' => array('plumber', 'gasfitter'),
+            ),
+            'massage'    => array(
+                'label'  => 'Massage & bodywork',
+                'trades' => array(
+                    'remedial', 'relaxation-swedish', 'deep-tissue', 'sports', 'pregnancy',
+                    'lymphatic-drainage', 'thai', 'shiatsu', 'hot-stone', 'reflexology',
+                    'myotherapy', 'aromatherapy', 'chinese-tui-na', 'balinese', 'lomi-lomi',
+                    'trigger-point', 'cupping', 'mobile-home-visits', 'corporate-chair', 'clinic-spa',
+                ),
             ),
         );
     }

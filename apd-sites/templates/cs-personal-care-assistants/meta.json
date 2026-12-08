@@ -1,0 +1,189 @@
+{
+    "id": "cs-personal-care-assistants",
+    "name": "Home care (ClickSites)",
+    "example": false,
+    "family": "",
+    "trades": [
+        "carer"
+    ],
+    "thumbnail": "images/warm_professional_caregiver_as_87a9d158ce046ab700c46a31490f5.webp",
+    "fonts": [
+        "Poppins:wght@400;600;700"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#0b6bcb",
+        "accent2": "#084d92",
+        "muted": "#5a6b78",
+        "font": "Poppins, system-ui, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/warm_professional_caregiver_as_87a9d158ce046ab700c46a31490f5.webp",
+        "about_image": "",
+        "gallery": [
+            {
+                "image": "images/1795953860354_6e56206a.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795953860216_98efa2d9.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795953859663_00776084.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795953860140_59ce1589.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795953860478_3563424d.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795953859876_ac6915b0.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Personal Care Assistance",
+                "text": "Bathing, dressing, toileting, and mobility support provided with dignity and respect, helping your loved one maintain independence at home safely.",
+                "image": "images/caregiver_assisting_senior_wom_56fb4534b0554bb2f5e527b02eaaf.webp"
+            },
+            {
+                "title": "Respite Care for Family Caregivers",
+                "text": "Take a well-deserved break while we step in. Our caregivers provide experienced, loving care so you can recharge, run errands, or go on vacation with confidence.",
+                "image": "images/family_caregiver_handing_over_0289925492b366637664e4e98bc765.webp"
+            },
+            {
+                "title": "Specialized Dementia and Alzheimer's Care",
+                "text": "Our trained caregivers use proven techniques to manage challenging behaviours, reduce anxiety, and create a safe, structured environment for those with memory loss.",
+                "image": "images/caregiver_engaging_with_elderl_e3730bf45d1e204e9fbd89516d77e.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Daily Living Assistance",
+                "text": "Our caregivers provide discreet help with bathing, dressing, grooming, and mobility, ensuring safety and dignity while promoting independence in the comfort of home.",
+                "image": "images/caregiver_helping_senior_man_w_aaea2997fc1613e8ebe988bf3eb2f.webp"
+            },
+            {
+                "title": "Medication Reminders and Monitoring",
+                "text": "We ensure medications are taken on time and monitor vital signs, alerting families to any changes. This reduces hospital readmissions and provides daily peace of mind.",
+                "image": "images/caregiver_helping_senior_woman_ca0ae4c1bcbec4e4d0015a2552a97.webp"
+            },
+            {
+                "title": "Companionship and Emotional Support",
+                "text": "Loneliness affects health. Our caregivers engage clients in conversations, games, and hobbies, building meaningful relationships that improve mental and emotional well-being.",
+                "image": "images/caregiver_and_elderly_woman_pl_cbd6035cf0235bd31936578610f8e.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "personal-care-assistants",
+    "category": "Home care",
+    "placed_app": "aussieplatform",
+    "fc_type": "personal-care-assistants"
+}

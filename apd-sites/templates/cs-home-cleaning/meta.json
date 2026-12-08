@@ -1,0 +1,184 @@
+{
+    "id": "cs-home-cleaning",
+    "name": "Cleaning (ClickSites)",
+    "example": false,
+    "family": "",
+    "trades": [
+        "cleaner"
+    ],
+    "thumbnail": "images/bright_airy_living_room_with_0f3b109ff387fed9e2081a9f8107ee3.webp",
+    "fonts": [
+        "Poppins:wght@400;600;700"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#05a3ff",
+        "accent2": "#0475b8",
+        "muted": "#5a6b78",
+        "font": "'Open Sans', sans-serif, system-ui, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/bright_airy_living_room_with_0f3b109ff387fed9e2081a9f8107ee3.webp",
+        "about_image": "images/friendly_diverse_team_of_prof_2e19ccb8ac38bf57e8a82ca78e040e.webp",
+        "gallery": [
+            {
+                "image": "images/1795844061629_2f76665e.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795844062389_bbbacc22.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795844062079_2f4496eb.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795844061894_7eff5215.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795844062510_206dbd3d.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Regular House Cleaning",
+                "text": "Recurring cleaning that keeps your home consistently fresh. Includes kitchen and bathroom sanitization, dusting, vacuuming, and floor care. Perfect for busy families who want a tidy home without lifting a finger.",
+                "image": "images/cleaner_vacuuming_a_plush_carp_84ad3c4dc741bbb3c21ee97411a77.webp"
+            },
+            {
+                "title": "Deep Cleaning",
+                "text": "A thorough top-to-bottom clean that tackles neglected areas like baseboards, inside ovens, window tracks, and tile grout. Ideal for seasonal refreshes or before special events. Restores that just-moved-in feeling.",
+                "image": "images/professional_deep_cleaning_in_2062de075bb218628312bd69493327.webp"
+            },
+            {
+                "title": "Move-In/Move-Out Cleaning",
+                "text": "Ensure a smooth transition with our comprehensive move cleaning. We scrub every corner, including cabinets, closets, and appliances, so you get your deposit back or start fresh in your new home.",
+                "image": "images/empty_room_being_cleaned_by_a_0b2f11617c7ba87588c05ccb1cafc7.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Regular Home Cleaning",
+                "text": "Keep your home consistently fresh with weekly, biweekly, or monthly visits. Our detailed checklist covers kitchens, bathrooms, bedrooms, and living areas, including dusting, vacuuming, mopping, and surface sanitization, so you come home to order every time.",
+                "image": "images/professional_cleaner_in_bright_8d7cfb92a6e4913efa86a4d16312d.webp"
+            },
+            {
+                "title": "Deep Cleaning Specials",
+                "text": "Perfect for spring cleaning, move-in/move-out, or post-renovation. We tackle built-up grime, baseboards, inside appliances, and hard-to-reach areas with specialized tools and techniques, restoring your home to like-new condition.",
+                "image": ""
+            },
+            {
+                "title": "Eco-Friendly Products",
+                "text": "We use plant-based, non-toxic cleaning solutions that are tough on dirt but gentle on your family and the environment. No harsh fumes or chemical residues\u2014just a safe, healthy home for kids, pets, and allergy sufferers.",
+                "image": "images/assortment_of_eco_friendly_cle_7e49171d665d12c27e1b8f604ff6d.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "home-cleaning",
+    "category": "Cleaning",
+    "placed_app": "aussieplatform"
+}

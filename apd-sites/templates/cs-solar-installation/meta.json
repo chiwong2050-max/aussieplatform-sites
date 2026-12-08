@@ -1,0 +1,180 @@
+{
+    "id": "cs-solar-installation",
+    "name": "Solar Installation (ClickSites)",
+    "example": false,
+    "family": "",
+    "trades": [
+        "*"
+    ],
+    "thumbnail": "images/modern_residential_rooftop_wit_7d981cbad3fe80470b2d9b5574b61.webp",
+    "fonts": [
+        "Oswald:wght@400;600;700"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#0b6bcb",
+        "accent2": "#084d92",
+        "muted": "#5a6b78",
+        "font": "Oswald, sans-serif, system-ui, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/modern_residential_rooftop_wit_7d981cbad3fe80470b2d9b5574b61.webp",
+        "about_image": "images/diverse_team_of_solar_technici_29ee93214f588baccae584cb092d6.webp",
+        "gallery": [
+            {
+                "image": "images/1795790307052_f0be9d23.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795790306319_f6be8e34.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795790307176_848c4636.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795790306455_95c2c96a.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Residential Solar Installation",
+                "text": "Custom rooftop systems sized to your home's energy needs. Premium panels, 25-year warranty, and monitoring included\u2014start saving from day one.",
+                "image": "images/beautiful_suburban_home_with_s_1fc7d00ebc180d0a63b4d77c20650.webp"
+            },
+            {
+                "title": "Commercial Solar Solutions",
+                "text": "Reduce operating costs and meet sustainability goals with scalable solar arrays for businesses. We handle design, installation, and ROI analysis.",
+                "image": "images/close_up_of_electricity_meter_60124e66954e838eca997a1366632c.webp"
+            },
+            {
+                "title": "Solar Battery Storage",
+                "text": "Store excess solar energy for nighttime or outages. Pair your panels with a home battery for true energy security and even greater savings.",
+                "image": "images/financial_advisor_and_homeowne_85010a4b4ebddd428cfe2bb58ddfc.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Free Site Assessment",
+                "text": "We evaluate your roof's orientation, shade, and energy usage to design the optimal system. You'll receive a detailed proposal with expected production and savings\u2014no obligation.",
+                "image": "images/solar_consultant_using_tablet_b78635dbbdd8e8bb90f9e15a640c0c.webp"
+            },
+            {
+                "title": "Professional Panel Installation",
+                "text": "Our crew installs your panels in one to two days, using top-tier mounting hardware and electrical wiring. We handle all permits and inspections for a hassle-free experience.",
+                "image": "images/technicians_in_hard_hats_secur_8f89684673a7ead056f3b283015b2.webp"
+            },
+            {
+                "title": "System Activation and Monitoring",
+                "text": "After local utility approval, we flip the switch and walk you through your monitoring app. You'll see real-time production and savings from day one.",
+                "image": "images/homeowner_viewing_solar_monito_afd39bff8da65284a20bb591b83ea.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "solar-installation",
+    "category": "Solar Installation",
+    "placed_app": "aussieplatform"
+}

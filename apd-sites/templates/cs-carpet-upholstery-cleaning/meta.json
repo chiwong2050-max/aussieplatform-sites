@@ -1,0 +1,184 @@
+{
+    "id": "cs-carpet-upholstery-cleaning",
+    "name": "Cleaning (ClickSites)",
+    "example": false,
+    "family": "",
+    "trades": [
+        "cleaner"
+    ],
+    "thumbnail": "images/ai-3A86k-editRvJJp05.webp",
+    "fonts": [
+        "Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#c8a138",
+        "accent2": "#907428",
+        "muted": "#5a6b78",
+        "font": "Poppins, sans-serif, system-ui, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/ai-3A86k-editRvJJp05.webp",
+        "about_image": "",
+        "gallery": [
+            {
+                "image": "images/ai-4643D-editBX7oTCS.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/ai-tX8fm.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/before_and_after_split_image_o_196f83b84edb9e9b8bbce311a76b4.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/close_up_of_professional_clean_df0dd9cf8d113c4817b03f61622c1.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/stylish_living_room_with_fresh_bf3d57cb45e48e8d5108ada66dffa.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Residential Carpet Cleaning",
+                "text": "Revitalize every room with our deep-cleaning process. We remove dirt, allergens, and stubborn stains, leaving your carpets soft, fresh, and healthier for your family\u2014ideal for homes with kids and pets.",
+                "image": "images/professional_cleaning_a_carpet_5133114c59829d48f7e2cda9e6d82.webp"
+            },
+            {
+                "title": "Upholstery & Sofa Cleaning",
+                "text": "Bring your furniture back to life. Our specialized upholstery care lifts embedded grime and eliminates odors from sofas, chairs, and mattresses, extending their life and enhancing comfort.",
+                "image": "images/technician_cleaning_a_modern_s_d88c89cf92c226257d44da0aa8018.webp"
+            },
+            {
+                "title": "Pet Stain & Odor Treatment",
+                "text": "Target tough pet accidents with enzyme-based treatments that break down urine and odor molecules at the source. We restore your carpets and upholstery, making your home fresh and clean again.",
+                "image": "images/ai-3DyrB-editYuuh5W8.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "High-Powered Steam Extraction",
+                "text": "Our truck-mounted steam cleaning reaches deep into carpet fibres to extract embedded dirt, dust mites, and bacteria. This method removes up to 99% of common allergens, leaving your carpets truly clean and hygienic.",
+                "image": "images/close_up_of_professional_carpe_15cc47e47fd6b80e72d07d8987ff2.webp"
+            },
+            {
+                "title": "Stain Removal Specialists",
+                "text": "From red wine to pet accidents, our targeted stain treatments break down tough spots without damaging fibres. We identify the stain type and apply the safest, most effective solution for a spotless finish.",
+                "image": ""
+            },
+            {
+                "title": "Allergen & Odor Elimination",
+                "text": "We neutralize odors at the source and reduce allergens like pet dander and pollen. Our deodorizing and sanitizing treatments leave your home smelling fresh and improve indoor air quality.",
+                "image": "images/microscopic_view_of_clean_carp_06682d514606704538077e2b395b3.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "carpet-upholstery-cleaning",
+    "category": "Cleaning",
+    "placed_app": "aussieplatform"
+}

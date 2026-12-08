@@ -144,6 +144,8 @@ if (!function_exists('apd_sites_send_trial_email')) {
         if ('' !== $from) {
             $headers[] = 'From: ' . apd_sites_brand() . ' <' . $from . '>';
         }
+        // Replies go to the site's own support address, never a personal mailbox.
+        $headers[] = 'Reply-To: ' . apd_sites_brand() . ' <' . ('' !== $from ? $from : 'support@' . apd_sites_domain()) . '>';
 
         // The plain-text version goes out as the alternative body (see the
         // phpmailer_init hook below), giving a simple HTML email with a

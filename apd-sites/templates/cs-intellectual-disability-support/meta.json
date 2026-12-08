@@ -1,0 +1,188 @@
+{
+    "id": "cs-intellectual-disability-support",
+    "name": "intellectual-disability-support (ClickSites)",
+    "example": false,
+    "family": "",
+    "trades": [
+        "*"
+    ],
+    "thumbnail": "images/warm_and_inclusive_support_gro_3ea827c87b193b9731fba37f21e4e.webp",
+    "fonts": [
+        "Montserrat:wght@400;600;700"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#0b6bcb",
+        "accent2": "#084d92",
+        "muted": "#5a6b78",
+        "font": "Montserrat, system-ui, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/warm_and_inclusive_support_gro_3ea827c87b193b9731fba37f21e4e.webp",
+        "about_image": "images/professional_team_of_diverse_s_0aa22fe00c5c37d4130553167a8c2.webp",
+        "gallery": [
+            {
+                "image": "images/adult_with_intellectual_disabi_57dc6e72f2480cc59152a48a0dee9.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/img-010.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/img-055.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/img-075.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/support_group_circle_with_dive_bab53b9af8afe7109097ef400e360.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/support_worker_and_family_memb_2d1b910a6cdcfc0b3014f2f80bee9.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Personalized In-Home Support",
+                "text": "Compassionate caregivers assist with daily living activities, medication management, and personal care in the comfort of home, promoting independence and dignity.",
+                "image": "images/support_worker_assisting_an_ad_f256dea46ccb541e6f17c95420aeb.webp"
+            },
+            {
+                "title": "Day Programs & Community Access",
+                "text": "Engaging day programs offer social, recreational, and educational activities while fostering community connections and building life skills.",
+                "image": "images/bright_day_program_center_with_2667e5c08bedd79acda9a80d0373d.webp"
+            },
+            {
+                "title": "Respite Care for Families",
+                "text": "We provide reliable short-term care, giving families a much-needed break while ensuring their loved one is safe, engaged, and well-cared for.",
+                "image": "images/respite_care_setting_with_a_su_9d4517fcb2d3b5e02cf08b4b7c963.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Individualized Care Plans",
+                "text": "Every person is unique, so we create personalized plans that address specific goals, preferences, and needs, ensuring the right support at every step.",
+                "image": "images/care_coordinator_meeting_with_5bda4ff16f2387135c43215a4ec30a.webp"
+            },
+            {
+                "title": "Skill Development Programs",
+                "text": "From daily living skills to vocational training, our programs build confidence and independence, helping individuals achieve their full potential in a safe environment.",
+                "image": "images/young_adult_with_intellectual_b1ef5ae693b633cbeff1f09fa25491.webp"
+            },
+            {
+                "title": "Community Integration Activities",
+                "text": "We facilitate participation in local events, volunteer opportunities, and social groups, fostering meaningful connections and a sense of belonging.",
+                "image": "images/group_of_adults_with_intellect_4e54bd7c294afc6ef06f56a5481d4.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "intellectual-disability-support",
+    "category": "intellectual-disability-support",
+    "placed_app": "aussieplatform"
+}

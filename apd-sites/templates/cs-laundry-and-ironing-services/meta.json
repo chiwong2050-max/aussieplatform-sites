@@ -1,0 +1,184 @@
+{
+    "id": "cs-laundry-and-ironing-services",
+    "name": "laundry and ironing services",
+    "example": false,
+    "family": "",
+    "trades": [
+        "*"
+    ],
+    "thumbnail": "images/modern_laundry_service_with_ne_55356ac13493d63c74f5057010ee9.webp",
+    "fonts": [
+        "Oswald:wght@400;600;700"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#0b6bcb",
+        "accent2": "#084d92",
+        "muted": "#5a6b78",
+        "font": "Oswald, sans-serif, system-ui, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/modern_laundry_service_with_ne_55356ac13493d63c74f5057010ee9.webp",
+        "about_image": "images/professional_laundry_team_memb_2544bcc96f9a9e113318f0d6d994d.webp",
+        "gallery": [
+            {
+                "image": "images/1795955279806_11e7a998.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795955280426_fd22aa01.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795955279496_7320d83a.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795955279743_0d6a2775.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795955280019_c64436cd.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Wash & Fold Service",
+                "text": "We wash, dry, and neatly fold your everyday clothes using premium detergents. Perfect for busy families and professionals who need clean laundry without the chore.",
+                "image": "images/neatly_folded_stacks_of_colorf_537024d54f264c2c126f24566be16.webp"
+            },
+            {
+                "title": "Premium Ironing and Pressing",
+                "text": "Professional steam ironing for shirts, trousers, dresses, and linens. Get crisp, wrinkle-free garments ready to wear for work or special occasions.",
+                "image": "images/steam_iron_pressing_a_white_dr_d2405e98b2bdc3b5319e90fbc7afb.webp"
+            },
+            {
+                "title": "Pickup and Delivery Laundry",
+                "text": "Free scheduled pickup and delivery at your home or office. We provide laundry bags, track your order online, and return fresh clothes within 24 hours.",
+                "image": "images/delivery_van_with_laundry_serv_f534da0a9f7a660544ac93d103ff9.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Gentle Handling for Silk and Wool",
+                "text": "We use cool water cycles, mild detergents, and air drying to preserve the texture and colour of delicate fabrics. Your silk blouses and wool sweaters remain soft, vibrant, and perfectly shaped.",
+                "image": "images/close_up_of_hands_gently_washi_ac93bf728fcbdd4fcf864d3ea5dd1.webp"
+            },
+            {
+                "title": "Stain Removal Without Damage",
+                "text": "Our trained specialists identify stain type and fabric tolerance before treatment, using safe solvents that lift stains without weakening fibres or fading dyes.",
+                "image": "images/professional_stain_removal_pro_b8794dce3c17aa79399778bb04f09.webp"
+            },
+            {
+                "title": "Eco-Friendly Detergents and Softeners",
+                "text": "We use biodegradable, hypoallergenic products that are tough on dirt but gentle on skin and the environment, leaving clothes fresh without harsh chemical residues.",
+                "image": "images/assortment_of_eco_friendly_lau_73f20d5f411fc5c101a3d50af267a.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "laundry-and-ironing-services",
+    "category": "General",
+    "placed_app": "aussieplatform"
+}

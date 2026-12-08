@@ -1,0 +1,182 @@
+{
+    "id": "cs-window-cleaning",
+    "name": "Cleaning (ClickSites)",
+    "example": false,
+    "family": "",
+    "trades": [
+        "cleaner"
+    ],
+    "thumbnail": "images/1795798943607_c3c9f11e.webp",
+    "fonts": [],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#0b6bcb",
+        "accent2": "#084d92",
+        "muted": "#5a6b78",
+        "font": "system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/beautiful_suburban_home_with_g_4c298213d33d396ae2ec8dcdf2e2c.webp",
+        "about_image": "images/professional_window_cleaning_t_9dbf6c0a56b713054921f7c78791e.webp",
+        "gallery": [
+            {
+                "image": "images/1795798943607_c3c9f11e.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795798943659_af5f6726.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795798944245_b2476e84.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795798944509_e1a458aa.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795798944111_7bbad60c.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Streak-Free Home Window Cleaning",
+                "text": "Complete interior and exterior cleaning for homes of all sizes. Includes frames, sills, tracks, and screens. We use eco-friendly, purified water for a flawless finish that lasts longer and resists dust. Perfect for busy families and homeowners who want bright, beautiful views without the hassle.",
+                "image": "images/close_up_of_a_professional_glo_85b24717a711f53df6cdfc45813b1.webp"
+            },
+            {
+                "title": "Commercial & Storefront Window Cleaning",
+                "text": "Keep your business looking professional with scheduled cleaning plans tailored to your traffic and location. We handle storefronts, offices, medical facilities, and restaurants, ensuring streak-free glass that attracts customers and impresses clients. After-hours service available.",
+                "image": "images/img-054.webp"
+            },
+            {
+                "title": "High-Rise & Post-Construction Cleaning",
+                "text": "Safely clean multi-story buildings using water-fed poles and rope access. We also remove construction debris, paint overspray, and labels from new or renovated properties. Fully insured and OSHA-compliant for your peace of mind.",
+                "image": "images/technician_using_long_water_fe_69cd10efea4afc5f7d8fa73b507f5.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Streak-Free Interior & Exterior",
+                "text": "We clean both inside and out, including frames, tracks, and screens, using purified water and professional squeegees. No drips, no smears\u2014just a flawless finish that lets natural light pour in. Perfect for busy homeowners who want their views unobstructed and their glass protected from hard water stains and mineral buildup.",
+                "image": ""
+            },
+            {
+                "title": "Safe, Ladder-Free Second Story Cleaning",
+                "text": "Our technicians use water-fed poles and safety harnesses to reach high windows without damaging landscaping or siding. We handle hard-to-reach areas with precision, so you never have to climb a ladder again. Ideal for multi-level homes and properties with delicate gardens.",
+                "image": "images/technician_in_safety_harness_c_a990050bd9827adfe678d21359a3c.webp"
+            },
+            {
+                "title": "Flexible Scheduling & Satisfaction Guarantee",
+                "text": "We work around your lifestyle with online booking, weekend appointments, and reminder notifications. If you're not thrilled with the shine, we'll re-clean for free. That's our promise. Join hundreds of happy homeowners who trust us to keep their glass spotless year-round.",
+                "image": "images/happy_homeowner_looking_out_a_5ebf477ab95f1582354d2ef19ac68b.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "window-cleaning",
+    "category": "Cleaning",
+    "placed_app": "aussieplatform"
+}

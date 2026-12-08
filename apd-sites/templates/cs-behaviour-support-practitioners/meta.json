@@ -1,0 +1,180 @@
+{
+    "id": "cs-behaviour-support-practitioners",
+    "name": "Behaviour Support Services (ClickSites)",
+    "example": false,
+    "family": "",
+    "trades": [
+        "*"
+    ],
+    "thumbnail": "images/professional_behaviour_support_b9b787897ec232277041a8b46fc84.webp",
+    "fonts": [
+        "Poppins:wght@400;600;700"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#0b6bcb",
+        "accent2": "#084d92",
+        "muted": "#5a6b78",
+        "font": "Poppins, system-ui, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/professional_behaviour_support_b9b787897ec232277041a8b46fc84.webp",
+        "about_image": "",
+        "gallery": [
+            {
+                "image": "images/1795842405180_af3072a9.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795842405315_674a68a7.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795842405129_e545535c.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795842405090_8de18f92.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Functional Behaviour Assessments",
+                "text": "Our in-depth assessments identify the root causes of challenging behaviours, providing clear, actionable insights. We use evidence-based tools and collaborative interviews to understand the individual's needs, strengths, and environmental factors, setting the stage for effective intervention.",
+                "image": "images/practitioner_conducting_a_func_7638aef5400e16d1b1f63bd152044.webp"
+            },
+            {
+                "title": "Positive Behaviour Support Plans",
+                "text": "We develop practical, person-centred support plans that include proactive strategies, skill building, and environmental modifications. Each plan is tailored to the individual's goals and NDIS plan, ensuring measurable progress and improved quality of life.",
+                "image": "images/img-128.webp"
+            },
+            {
+                "title": "Training and Coaching",
+                "text": "We empower families, carers, and support workers with the skills and confidence to implement behaviour support strategies effectively. Our hands-on training and ongoing coaching ensure consistency and long-term success in real-world settings.",
+                "image": "images/practitioner_coaching_a_suppor_aca6fe1b3513830e1600770d84e6f.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Defining Positive Behaviour Support",
+                "text": "Positive Behaviour Support (PBS) is a person-centred framework that focuses on understanding why challenging behaviours occur and teaching alternative, functional skills. It prioritises quality of life, dignity, and inclusion, moving away from punishment and towards proactive, skill-building strategies.",
+                "image": ""
+            },
+            {
+                "title": "The Role of a Behaviour Support Practitioner",
+                "text": "Our practitioners conduct comprehensive functional assessments to identify triggers and functions of behaviour. We then design individualised support plans that include proactive strategies, environmental modifications, and skill development, ensuring all interventions are evidence-based and tailored to the person's unique needs and goals.",
+                "image": ""
+            },
+            {
+                "title": "Who Can Benefit?",
+                "text": "Behaviour support is beneficial for individuals of all ages with intellectual disabilities, autism spectrum disorder, acquired brain injury, or mental health conditions. Families, educators, and support workers also gain valuable strategies to create consistent, supportive environments that promote positive behaviour change.",
+                "image": "images/diverse_group_of_individuals_a_8461f12ec04a797898656439c036b.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "behaviour-support-practitioners",
+    "category": "Behaviour Support Services",
+    "placed_app": "aussieplatform"
+}

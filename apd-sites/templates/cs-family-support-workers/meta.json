@@ -1,0 +1,189 @@
+{
+    "id": "cs-family-support-workers",
+    "name": "family support workers",
+    "example": false,
+    "family": "",
+    "trades": [
+        "*"
+    ],
+    "thumbnail": "images/warm_professional_family_suppo_712dae83c77dd0cee5583dfdd1aaf.webp",
+    "fonts": [
+        "Poppins:wght@400;600;700"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#0b6bcb",
+        "accent2": "#084d92",
+        "muted": "#5a6b78",
+        "font": "Poppins, system-ui, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/warm_professional_family_suppo_712dae83c77dd0cee5583dfdd1aaf.webp",
+        "about_image": "",
+        "gallery": [
+            {
+                "image": "images/1796107427039_1c78886c.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796107427818_64590aa4.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796107427241_b6514777.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796107427513_30f72f72.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796107427403_b5c889ad.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796107427325_1d9f1845.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Crisis Intervention and Stabilization",
+                "text": "Immediate, compassionate support during emergencies such as domestic conflict, mental health crises, or sudden loss. Our team provides on-site or virtual de-escalation, safety planning, and rapid connection to emergency housing, food, and counseling services so your family can regain stability fast.",
+                "image": "images/family_support_worker_comforti_5b54f7ec381cfac035f15b262ed59.webp"
+            },
+            {
+                "title": "Parenting Coaching and Education",
+                "text": "Personalized coaching that equips parents with positive discipline techniques, effective communication skills, and age-appropriate developmental knowledge. Through weekly sessions, you'll gain confidence and practical tools to reduce behavioral issues and build stronger, more loving relationships with your children.",
+                "image": "images/support_worker_and_parent_revi_3d651f05d69d0bebfd725cdd04c4e.webp"
+            },
+            {
+                "title": "Resource Navigation and Advocacy",
+                "text": "We guide you through complex systems to access healthcare, education, housing, and financial assistance. Our advocates attend meetings with you, complete paperwork, and follow up to ensure you receive every benefit and service your family qualifies for, removing barriers and reducing stress.",
+                "image": "images/support_worker_on_phone_with_a_4b868fa327830d4faa5448547cfd2.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Crisis Intervention and Stabilization",
+                "text": "Family support workers provide immediate emotional support and practical assistance during crises such as job loss, illness, or family conflict. We help de-escalate situations, create safety plans, and connect you with emergency resources like food banks, shelters, and counseling services within 24 hours.",
+                "image": "images/support_worker_calmly_talking_2c9e04ce6cf6beb0bc026a24159ef9.webp"
+            },
+            {
+                "title": "Parenting Education and Skill Building",
+                "text": "Learn effective communication, positive discipline, and developmental guidance through one-on-one coaching. Our evidence-based curriculum helps parents understand child behaviour, set healthy boundaries, and foster emotional connection, reducing household stress and improving family dynamics.",
+                "image": "images/family_support_worker_showing_d9c2fe08dc16d06dc6df3a6230527f.webp"
+            },
+            {
+                "title": "Resource Navigation and Advocacy",
+                "text": "Navigating social services, healthcare, and school systems can be overwhelming. We act as your advocate, helping you access benefits, schedule appointments, and understand your rights, ensuring no family falls through the cracks and you receive the support you're entitled to.",
+                "image": "images/support_worker_helping_family_26d45dfdfc534111f1407b10cdce6f.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "family-support-workers",
+    "category": "General",
+    "placed_app": "aussieplatform",
+    "fc_type": "family-support-workers"
+}

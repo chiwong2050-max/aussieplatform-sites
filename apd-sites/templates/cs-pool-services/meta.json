@@ -1,0 +1,176 @@
+{
+    "id": "cs-pool-services",
+    "name": "pool services",
+    "example": false,
+    "family": "",
+    "trades": [
+        "*"
+    ],
+    "thumbnail": "images/sparkling_clean_backyard_swimm_91a1f8ee7afd40faf8b477f1c634f.webp",
+    "fonts": [
+        "Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#c8a138",
+        "accent2": "#907428",
+        "muted": "#5a6b78",
+        "font": "Poppins, sans-serif, system-ui, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/sparkling_clean_backyard_swimm_91a1f8ee7afd40faf8b477f1c634f.webp",
+        "about_image": "",
+        "gallery": [
+            {
+                "image": "images/ai-3DyrB-editYuuh5W8.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/ai-4643D-editBX7oTCS.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/ai-tX8fm.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Weekly Pool Cleaning & Chemical Balancing",
+                "text": "Full-service maintenance including surface brushing, debris removal, filter checks, and precise chemical balancing. Perfect for busy homeowners who want a swim-ready pool without lifting a finger. Includes a detailed service report after every visit.",
+                "image": "images/professional_pool_service_tech_33aed909fd65f457479bfc1f9e61c.webp"
+            },
+            {
+                "title": "Equipment Repair & Upgrades",
+                "text": "Diagnose and repair pumps, filters, heaters, and automation systems from all major brands. We recommend energy-efficient upgrades that lower your utility bills and extend equipment life. Fast, reliable service with upfront pricing.",
+                "image": "images/pool_pump_and_filter_system_be_3af99b4aea61dae6ed73c706852c4.webp"
+            },
+            {
+                "title": "Seasonal Opening & Closing",
+                "text": "Complete seasonal transition services to protect your pool and equipment. Opening includes cover removal, system start-up, and shock treatment. Closing includes winterizing plumbing, adding antifreeze, and installing a safety cover. Schedule early to secure your preferred date.",
+                "image": "images/ai-3A86k-editRvJJp05.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Thorough Surface and Tile Scrubbing",
+                "text": "Our technicians brush walls, steps, and tile lines to prevent algae buildup and calcium deposits that can stain your pool. This manual scrubbing, combined with automated vacuuming, removes debris that hidden corners often trap. Regular brushing extends the life of your pool finish and keeps water crystal clear between visits.",
+                "image": "images/close_up_of_a_pool_brush_scrub_c5b20f84719e032971c2f9b9278f3.webp"
+            },
+            {
+                "title": "Precision Chemical Testing and Balancing",
+                "text": "We test pH, chlorine, alkalinity, and calcium hardness using digital equipment and adjust levels with precise dosing. Balanced water prevents eye irritation, equipment corrosion, and cloudy water. You receive a detailed post-service report with exact readings and any recommendations, so you always know your pool is safe and swim-ready.",
+                "image": "images/pool_technician_holding_a_digi_cc827aee019d1d47e4e8fa3db6c72.webp"
+            },
+            {
+                "title": "Skimmer and Filter Basket Maintenance",
+                "text": "Clogged skimmers reduce circulation and force your pump to work harder, shortening its lifespan. We empty all baskets, inspect for cracks, and backwash or rinse filters as needed. This simple but critical step maintains proper flow, reduces energy costs, and prevents equipment breakdowns before they happen.",
+                "image": "images/pool_service_professional_remo_d414b7ae2f5b9f87e12ad3597fa5d.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "pool-services",
+    "category": "General",
+    "placed_app": "aussieplatform"
+}

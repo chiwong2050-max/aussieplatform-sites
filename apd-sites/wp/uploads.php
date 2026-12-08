@@ -47,7 +47,7 @@ if (!function_exists('apd_sites_process_photo')) {
      *
      * @return string Path to the final file (may differ in extension).
      */
-    function apd_sites_process_photo(string $path): string
+    function apd_sites_process_photo(string $path, int $max_width = 0): string
     {
         if (!function_exists('wp_get_image_editor')) {
             return $path;
@@ -57,9 +57,10 @@ if (!function_exists('apd_sites_process_photo')) {
             return $path;
         }
 
+        $max_width = $max_width > 0 ? $max_width : apd_sites_photo_max_width();
         $size = $editor->get_size();
-        if (is_array($size) && !empty($size['width']) && (int) $size['width'] > apd_sites_photo_max_width()) {
-            $editor->resize(apd_sites_photo_max_width(), null, false);
+        if (is_array($size) && !empty($size['width']) && (int) $size['width'] > $max_width) {
+            $editor->resize($max_width, null, false);
         }
         $editor->set_quality(82);
 
@@ -182,5 +183,93 @@ if (!function_exists('apd_sites_handle_photos')) {
         }
 
         return $urls;
+    }
+}
+
+if (!function_exists('apd_sites_max_logo_bytes')) {
+    function apd_sites_max_logo_bytes(): int
+    {
+        return 2 * 1024 * 1024;
+    }
+}
+
+if (!function_exists('apd_sites_logo_max_width')) {
+    function apd_sites_logo_max_width(): int
+    {
+        return 800;
+    }
+}
+
+if (!function_exists('apd_sites_handle_logo')) {
+    /**
+     * Process a single logo upload from the apd_logo file input.
+     * Same checks as photo uploads, with a 2 MB cap, then resize and store as WebP.
+     *
+     * @return string Attachment URL, or empty on failure / no file.
+     */
+    function apd_sites_handle_logo(int $listing_id, array &$errors): string
+    {
+        if (empty($_FILES['apd_logo']) || '' === (string) ($_FILES['apd_logo']['name'] ?? '')) {
+            return '';
+        }
+        if (!function_exists('wp_handle_upload')) {
+            require_once ABSPATH . 'wp-admin/includes/file.php';
+        }
+        if (!function_exists('wp_insert_attachment')) {
+            require_once ABSPATH . 'wp-admin/includes/media.php';
+        }
+        if (!function_exists('wp_generate_attachment_metadata')) {
+            require_once ABSPATH . 'wp-admin/includes/image.php';
+        }
+
+        $single  = $_FILES['apd_logo'];
+        $allowed = apd_sites_allowed_mimes();
+
+        if (!empty($single['error'])) {
+            $errors[] = 'Your logo could not be uploaded. Please try a smaller jpg, png or webp file.';
+            return '';
+        }
+        if ((int) $single['size'] > apd_sites_max_logo_bytes()) {
+            $errors[] = 'Please choose a logo of 2 MB or smaller.';
+            return '';
+        }
+
+        $check = wp_check_filetype((string) $single['name'], $allowed);
+        if (empty($check['type']) || !in_array($check['type'], $allowed, true)) {
+            $errors[] = 'Only jpg, png or webp logos are allowed.';
+            return '';
+        }
+
+        $moved = wp_handle_upload($single, array('test_form' => false, 'mimes' => $allowed));
+        if (!is_array($moved) || isset($moved['error'])) {
+            $errors[] = 'Your logo could not be saved.';
+            return '';
+        }
+
+        $final = apd_sites_process_photo($moved['file'], apd_sites_logo_max_width());
+        $final_check = wp_check_filetype($final, $allowed);
+        $mime = !empty($final_check['type']) ? $final_check['type'] : $check['type'];
+
+        $attachment_id = wp_insert_attachment(
+            array(
+                'post_mime_type' => $mime,
+                'post_title'     => preg_replace('/\.[^.]+$/', '', basename($final)),
+                'post_content'   => '',
+                'post_status'    => 'inherit',
+                'post_parent'    => $listing_id,
+            ),
+            $final,
+            $listing_id
+        );
+        if (is_wp_error($attachment_id) || !$attachment_id) {
+            $errors[] = 'Your logo could not be saved.';
+            return '';
+        }
+
+        $meta = wp_generate_attachment_metadata($attachment_id, $final);
+        wp_update_attachment_metadata($attachment_id, $meta);
+
+        $url = wp_get_attachment_url($attachment_id);
+        return $url ? (string) $url : '';
     }
 }

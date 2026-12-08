@@ -1,0 +1,180 @@
+{
+    "id": "cs-special-needs-care-providers",
+    "name": "Special Needs Care Providers (ClickSites)",
+    "example": false,
+    "family": "",
+    "trades": [
+        "*"
+    ],
+    "thumbnail": "images/warm_caring_special_needs_car_ab412b81560d490b64925b23b8f791.webp",
+    "fonts": [
+        "Literata:wght@400;600;700"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#c2f96e",
+        "accent2": "#8cb34f",
+        "muted": "#5a6b78",
+        "font": "Literata, serif, system-ui, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/warm_caring_special_needs_car_ab412b81560d490b64925b23b8f791.webp",
+        "about_image": "images/diverse_team_of_special_needs_5c352c54c8d93d6787a0b31942b543.webp",
+        "gallery": [
+            {
+                "image": "images/1795843511857_a70b71f0.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795843511328_eb492089.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795843511285_06a078b1.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795843511196_0b146442.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "In-Home Special Needs Care",
+                "text": "One-on-one support in the comfort of your home. Our caregivers assist with daily living skills, therapy exercises, and companionship, tailored to your schedule and needs.",
+                "image": "images/caregiver_and_family_members_h_9322b7809ac4e5024cd99ea919577.webp"
+            },
+            {
+                "title": "Day Program & Social Skills",
+                "text": "Structured daytime activities that build social, communication, and life skills in a group setting. Includes community outings, arts, and recreational therapy.",
+                "image": "images/small_group_of_adults_with_spe_7b3f841392f734453d1b985b62139.webp"
+            },
+            {
+                "title": "Behavioral Support & Therapy",
+                "text": "Individualised behaviour intervention plans developed by our specialists, focusing on positive reinforcement and skill-building to reduce challenging behaviours and improve quality of life.",
+                "image": "images/behavioral_therapist_working_o_be351b9ca82693b6d0676bfd2d286.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Personalized Care Plans",
+                "text": "Every individual receives a tailored plan based on their strengths, challenges, and goals. We involve families in every step, ensuring continuity between home and our programs, and adjust as needs evolve.",
+                "image": ""
+            },
+            {
+                "title": "Therapeutic Activities",
+                "text": "From sensory play to music therapy, art, and social skills groups, our activities are designed to improve communication, motor skills, and emotional regulation in a fun, engaging way.",
+                "image": "images/children_with_special_needs_en_0e1f2e59ee58f9aa22d0fa258392c.webp"
+            },
+            {
+                "title": "Respite for Families",
+                "text": "We provide reliable, short-term care so family caregivers can rest and recharge. Flexible scheduling and trained staff give you peace of mind knowing your loved one is in good hands.",
+                "image": "images/caregiver_gently_guiding_an_ad_d067dc0a89e3bc1ee0c2bbfd45463.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "special-needs-care-providers",
+    "category": "Special Needs Care Providers",
+    "placed_app": "aussieplatform"
+}

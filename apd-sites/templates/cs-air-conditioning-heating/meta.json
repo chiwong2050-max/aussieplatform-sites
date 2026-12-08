@@ -1,0 +1,182 @@
+{
+    "id": "cs-air-conditioning-heating",
+    "name": "air conditioning heating",
+    "example": false,
+    "family": "",
+    "trades": [
+        "*"
+    ],
+    "thumbnail": "images/1795765463054_d7d513db.webp",
+    "fonts": [],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#121845",
+        "accent2": "#0d1132",
+        "muted": "#5a6b78",
+        "font": "system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/architectural_blueprint_with_h_83bf6ff59f5635cd61a6a95ce963d.webp",
+        "about_image": "images/friendly_team_of_hvac_professi_91d58bd5fc33e59cd5d0ae7e28677.webp",
+        "gallery": [
+            {
+                "image": "images/1795765463054_d7d513db.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795765463287_509c25de.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795765463016_56d10fc3.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795765463583_b94ca2e9.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795765462789_6440b29a.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Fast AC Installation",
+                "text": "Get a perfectly sized, energy-efficient air conditioner installed quickly with minimal disruption. ",
+                "image": "images/certified_hvac_technician_care_9b77a5780312235cdec956d4a940a.webp"
+            },
+            {
+                "title": "Reliable Heating Installation",
+                "text": "From high-efficiency furnaces to quiet heat pumps, we install heating systems that keep you warm through the harshest winters while lowering your energy bills.",
+                "image": "images/digital_zoning_control_panel_w_32cefc8a22d33264c380184b6ca25.webp"
+            },
+            {
+                "title": "Complete HVAC Replacement",
+                "text": "Upgrade your entire heating and cooling system with a coordinated, energy-saving package. We handle removal of old equipment, ductwork inspection, and full system commissioning.",
+                "image": "images/old_hvac_equipment_being_remov_9bb49a2d5f51b5d42233e177e7259.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Choose the Right System Size",
+                "text": "An oversized unit short-cycles and fails to dehumidify, while an undersized one runs constantly. ",
+                "image": ""
+            },
+            {
+                "title": "Optimize Ductwork and Airflow",
+                "text": "Even the best AC underperforms with leaky or poorly designed ducts. ",
+                "image": "images/technician_sealing_exposed_duc_b4f3a202052e46a7f349ff5d664be.webp"
+            },
+            {
+                "title": "Schedule Smart Thermostat Setup",
+                "text": "",
+                "image": "images/close_up_of_hands_installing_a_77955d0655fcaf2f2f6582137388d.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "air-conditioning-heating",
+    "category": "General",
+    "placed_app": "aussieplatform"
+}

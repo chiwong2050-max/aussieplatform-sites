@@ -6,7 +6,7 @@
 if (!function_exists('apd_sites_db_version')) {
     function apd_sites_db_version(): string
     {
-        return '3';
+        return '5';
     }
 }
 
@@ -21,10 +21,10 @@ if (!function_exists('apd_sites_install')) {
     function apd_sites_install(): void
     {
         global $wpdb;
+        require_once ABSPATH . 'wp-admin/includes/upgrade.php';
         if (!isset($wpdb) || !function_exists('dbDelta')) {
             return;
         }
-        require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 
         $table   = apd_sites_table();
         $charset = $wpdb->get_charset_collate();
@@ -43,14 +43,20 @@ if (!function_exists('apd_sites_install')) {
             paid_by bigint(20) unsigned NOT NULL DEFAULT 0,
             is_test tinyint(1) NOT NULL DEFAULT 0,
             optout tinyint(1) NOT NULL DEFAULT 0,
-            emails longtext NOT NULL,
+            emails longtext NULL,
+            custom_domain varchar(253) NOT NULL DEFAULT '',
+            custom_domain_status varchar(16) NOT NULL DEFAULT '',
+            plan varchar(16) NOT NULL DEFAULT '',
             note varchar(255) NOT NULL DEFAULT '',
+            multilang tinyint(1) NOT NULL DEFAULT 0,
+            translations longtext NULL,
             created datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
             updated datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
             PRIMARY KEY  (id),
             KEY listing_id (listing_id),
             KEY user_id (user_id),
-            KEY status (status)
+            KEY status (status),
+            KEY custom_domain (custom_domain)
         ) {$charset};";
 
         dbDelta($sql);
@@ -99,6 +105,29 @@ if (!function_exists('apd_sites_get_site_by_slug')) {
         $table = apd_sites_table();
         $row   = $wpdb->get_row(
             $wpdb->prepare("SELECT * FROM {$table} WHERE slug = %s ORDER BY id DESC LIMIT 1", $slug),
+            ARRAY_A
+        );
+        return $row ?: null;
+    }
+}
+
+
+if (!function_exists('apd_sites_get_site_by_domain')) {
+    /**
+     * Site row for a custom domain, or null.
+     */
+    function apd_sites_get_site_by_domain(string $domain)
+    {
+        global $wpdb;
+        $domain = function_exists('apd_sites_domain_normalise')
+            ? apd_sites_domain_normalise($domain)
+            : strtolower(trim($domain));
+        if (!isset($wpdb) || '' === $domain) {
+            return null;
+        }
+        $table = apd_sites_table();
+        $row   = $wpdb->get_row(
+            $wpdb->prepare("SELECT * FROM {$table} WHERE custom_domain = %s ORDER BY id DESC LIMIT 1", $domain),
             ARRAY_A
         );
         return $row ?: null;
@@ -161,7 +190,7 @@ if (!function_exists('apd_sites_save_site')) {
     /**
      * Insert or update the site row for a listing.
      *
-     * @param array $extra Optional slug, trial_start, note columns.
+     * @param array $extra Optional slug, trial_start, note, multilang, translations columns.
      */
     function apd_sites_save_site(int $listing_id, int $user_id, string $template, array $data, string $status, array $extra = array()): int
     {
@@ -182,11 +211,15 @@ if (!function_exists('apd_sites_save_site')) {
             'updated'  => $now,
         );
         $formats = array('%d', '%s', '%s', '%s', '%s');
-        foreach (array('slug', 'trial_start', 'note') as $column) {
+        foreach (array('slug', 'trial_start', 'note', 'translations', 'custom_domain', 'custom_domain_status', 'plan') as $column) {
             if (array_key_exists($column, $extra)) {
                 $fields[$column]  = (string) $extra[$column];
                 $formats[]        = '%s';
             }
+        }
+        if (array_key_exists('multilang', $extra)) {
+            $fields['multilang'] = (int) $extra['multilang'] ? 1 : 0;
+            $formats[]           = '%d';
         }
 
         if ($existing) {

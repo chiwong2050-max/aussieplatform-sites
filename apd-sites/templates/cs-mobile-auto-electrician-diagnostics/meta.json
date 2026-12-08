@@ -1,0 +1,176 @@
+{
+    "id": "cs-mobile-auto-electrician-diagnostics",
+    "name": "Electrical (ClickSites)",
+    "example": false,
+    "family": "",
+    "trades": [
+        "electrician"
+    ],
+    "thumbnail": "images/professional_mobile_auto_elect_2b1a7f061f474eb778cfb423f15d8.webp",
+    "fonts": [
+        "Literata:wght@400;600;700"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#c2f96e",
+        "accent2": "#8cb34f",
+        "muted": "#5a6b78",
+        "font": "Literata, serif, system-ui, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/professional_mobile_auto_elect_2b1a7f061f474eb778cfb423f15d8.webp",
+        "about_image": "images/professional_mobile_auto_elect_40103ad67f6003475030a37edbeea.webp",
+        "gallery": [
+            {
+                "image": "images/1795799854667_caf37e40.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795799854512_f63d549e.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795799855131_2b1481fe.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Mobile Battery Replacement",
+                "text": "We test your battery's health, recommend the right replacement for your vehicle and climate, and install it on the spot\u2014.",
+                "image": "images/technician_installing_new_car_f706bd60539a894005dade375ba313.webp"
+            },
+            {
+                "title": "Full System Diagnostics",
+                "text": "Using professional-grade scan tools, we read fault codes from all control modules, interpret live sensor data, and provide a precise repair plan\u2014.",
+                "image": "images/advanced_diagnostic_scanner_co_da3f106746785ba8643f3726cd74b.webp"
+            },
+            {
+                "title": "Wiring Repair & Accessory Installation",
+                "text": "From dashboard warning lights to aftermarket accessories like dashcams, alarms, and towbar electrics, we safely wire, integrate, and protect your electrical system for long-term reliability.",
+                "image": "images/digital_multimeter_measuring_b_307990aca6b9a1adb73c5167fbbc5.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Battery Testing & Replacement",
+                "text": "A failing battery often mimics other problems. We test cranking amps and charging output on-site, then install a quality replacement if needed\u2014.",
+                "image": "images/technician_using_digital_batte_bc481ca3eb65b726b40f1dcadf50d.webp"
+            },
+            {
+                "title": "Starter & Alternator Repairs",
+                "text": "Slow starts or dim lights usually point to charging system faults. We diagnose starter motors and alternators with professional equipment, .",
+                "image": "images/mechanic_replacing_alternator_bccee09d2569114a31e0211edb5c12.webp"
+            },
+            {
+                "title": "Wiring & Fuse Fault Finding",
+                "text": "Intermittent electrical issues like blown fuses or short circuits can be tricky. Using advanced circuit testing and wiring diagrams, we trace faults precisely without guesswork, .",
+                "image": "images/close_up_of_hands_tracing_wiri_fa21616e81852b1e65923db5eaca1.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "mobile-auto-electrician-diagnostics",
+    "category": "Electrical",
+    "placed_app": "aussieplatform"
+}

@@ -1,0 +1,184 @@
+{
+    "id": "construction-a",
+    "name": "Custom Home Construction",
+    "example": false,
+    "family": "",
+    "trades": [
+        "builder"
+    ],
+    "thumbnail": "images/modern_custom_luxury_home_exte_cdf3d40d7989189336ceea0349e13.webp",
+    "fonts": [
+        "Poppins:wght@400;600;700"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#0b6bcb",
+        "accent2": "#084d92",
+        "muted": "#5a6b78",
+        "font": "Poppins, system-ui, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/modern_custom_luxury_home_exte_cdf3d40d7989189336ceea0349e13.webp",
+        "about_image": "images/1795706099755_fb1e14e8.webp",
+        "gallery": [
+            {
+                "image": "images/1795706100259_d5b20b62.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795706100056_0b2164f9.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795706100694_bf46bad6.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795706100375_565ade05.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795706099755_fb1e14e8.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795706100189_82bfe6d8.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Custom Home Design & Build",
+                "text": "Full-service design-build solution: we manage architecture, engineering, permits, and construction under one roof, saving you time and ensuring seamless communication from first sketch to final coat of paint.",
+                "image": "images/architect_and_builder_reviewin_593ddc43b23871634f78dc7b2adb3.webp"
+            },
+            {
+                "title": "Home Renovations & Additions",
+                "text": "Transform your current house into your dream home with major renovations, second-story additions, or kitchen and bath remodels. We deliver stunning results while minimizing disruption to your daily life.",
+                "image": "images/modern_home_renovation_in_prog_98c4762ea3ae584e826660e7b1ed2.webp"
+            },
+            {
+                "title": "Project Management & Consulting",
+                "text": "Already have plans? Our experienced project managers can oversee your custom build, coordinate subcontractors, manage budgets, and ensure quality control, giving you peace of mind without the stress.",
+                "image": "images/architect_presenting_3d_home_d_e407089aed5901d127cb44ce17e96.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Architectural Design & Planning",
+                "text": "Collaborate with our in-house architects to create a bespoke floor plan that maximizes space, natural light, and energy efficiency. We handle zoning, permits, and 3D renderings so you can visualize every room before construction begins.",
+                "image": "images/architect_presenting_3d_home_d_e407089aed5901d127cb44ce17e96.webp"
+            },
+            {
+                "title": "Luxury Interior Finishes",
+                "text": "Choose from premium flooring, custom cabinetry, smart home technology, and designer lighting. Our interior specialists guide you through selections to achieve a cohesive look that reflects your taste.",
+                "image": "images/elegant_custom_home_interior_w_349f04ce0334167a1f781298bb13a.webp"
+            },
+            {
+                "title": "Energy-Efficient Construction",
+                "text": "Build sustainably with advanced insulation, solar-ready wiring, and energy-efficient windows. Reduce long-term utility costs while minimizing your environmental footprint without compromising on comfort or style.",
+                "image": "images/solar_panels_on_modern_custom_ef3f4a97e55dddf651e3e7a268c78e.webp"
+            }
+        ]
+    }
+}

@@ -1,0 +1,184 @@
+{
+    "id": "cs-auto-repair",
+    "name": "auto repair",
+    "example": false,
+    "family": "",
+    "trades": [
+        "*"
+    ],
+    "thumbnail": "images/1795789512102_7c3a9c83.webp",
+    "fonts": [
+        "Literata:wght@400;600;700"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#c2f96e",
+        "accent2": "#8cb34f",
+        "muted": "#5a6b78",
+        "font": "Literata, serif, system-ui, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/close_up_of_a_diagnostic_scann_c6791de6112821053e2e756174f4b.webp",
+        "about_image": "images/professional_team_of_diverse_a_2a85bd35ca5bb57d50f68a0c9fdcf.webp",
+        "gallery": [
+            {
+                "image": "images/1795789512102_7c3a9c83.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795789512164_32d5a549.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795789511657_ec076cbd.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795789511921_1b1da608.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795789512816_225b734f.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Full-Service Oil Change",
+                "text": "Premium oil and filter change, tire pressure check, fluid top-off, and a 21-point inspection. Keeps your engine clean and reveals potential problems early, all in about 30 minutes.",
+                "image": "images/mechanic_pouring_fresh_engine_c0b6ad2c22d1e12a6de622a04fb8b8.webp"
+            },
+            {
+                "title": "Brake Repair and Replacement",
+                "text": "Complete brake inspection, pad and rotor replacement, caliper service, and brake fluid flush. Restores stopping power and prevents noise and vibration for safer driving.",
+                "image": "images/close_up_of_a_mechanic_install_4061c2fd7d0504d0563d7e85a4eee.webp"
+            },
+            {
+                "title": "Engine Diagnostics and Tune-Up",
+                "text": "Computerized engine analysis, spark plug replacement, fuel system cleaning, and performance tuning. Resolves check engine lights and improves fuel economy and reliability.",
+                "image": "images/mechanic_using_a_laptop_to_dia_f8cf69416cdafb64fddb23c532da6.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Transparent Diagnostics",
+                "text": "We start every repair with a digital inspection and show you photos and measurements before any work begins. No hidden fees, no surprises\u2014just clear explanations and a written estimate you can approve with confidence.",
+                "image": ""
+            },
+            {
+                "title": "",
+                "text": "Our ASE-certified mechanics undergo continuous training on the latest vehicle technologies. From hybrid systems to advanced driver-assistance features, we have the expertise to diagnose and fix it right the first time.",
+                "image": "images/close_up_of_a_certified_mechan_b7f3531ccfae07ff37b98916d55f4.webp"
+            },
+            {
+                "title": "Warranty-Backed Repairs",
+                "text": "Every repair comes with a 24-month/24,000-mile nationwide warranty. We stand behind our work because we use quality parts and follow manufacturer specifications, giving you peace of mind on every drive.",
+                "image": "images/mechanic_handing_car_keys_to_a_1482b1171233253655707e181f99c.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "auto-repair",
+    "category": "General",
+    "placed_app": "aussieplatform"
+}

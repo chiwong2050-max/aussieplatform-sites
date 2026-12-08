@@ -1,0 +1,184 @@
+{
+    "id": "cs-home-cleaners",
+    "name": "Cleaning (ClickSites)",
+    "example": false,
+    "family": "",
+    "trades": [
+        "cleaner"
+    ],
+    "thumbnail": "images/bright_modern_living_room_wit_d529263b0f5bdd5296388fe561b15b.webp",
+    "fonts": [
+        "Poppins:wght@400;600;700"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#0b6bcb",
+        "accent2": "#084d92",
+        "muted": "#5a6b78",
+        "font": "Poppins, system-ui, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/bright_modern_living_room_wit_d529263b0f5bdd5296388fe561b15b.webp",
+        "about_image": "",
+        "gallery": [
+            {
+                "image": "images/1795843886724_33a84f5c.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795843886604_acfaf4a1.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795843887040_abd15ecf.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795843886761_37ebdf48.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795843886905_19fd7fea.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Standard Home Cleaning",
+                "text": "Thorough cleaning of all living spaces including dusting, vacuuming, mopping, and surface sanitization. Perfect for maintaining a fresh, tidy home on a regular schedule.",
+                "image": "images/professional_cleaner_in_bright_fe2c5c11f27fbdde9811bc42309f8.webp"
+            },
+            {
+                "title": "Deep Cleaning Service",
+                "text": "Intensive top-to-bottom cleaning that tackles built-up grime, limescale, and hidden dirt. Ideal for spring cleaning, move-in/move-out, or refreshing neglected areas.",
+                "image": "images/close_up_of_gloved_hands_scrub_41c648dde920077f9cff2b92ad9d8.webp"
+            },
+            {
+                "title": "Eco-Friendly Cleaning",
+                "text": "Our green cleaning package uses non-toxic, biodegradable products safe for kids, pets, and the planet while delivering exceptional results.",
+                "image": "images/basket_of_eco_friendly_cleanin_c18db1e9954ef9ec825a36cfee34b.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Kitchen Deep Cleaning",
+                "text": "Our kitchen cleaning tackles grease, grime, and food residue. We degrease stovetops, sanitize countertops, clean appliance exteriors, and polish sinks and fixtures, leaving your kitchen spotless and hygienic.",
+                "image": ""
+            },
+            {
+                "title": "Bathroom Sanitization",
+                "text": "We disinfect toilets, showers, bathtubs, and vanities using effective cleaners. We remove soap scum, limescale, and mold, ensuring a fresh, germ-free bathroom for your family.",
+                "image": "images/clean_bright_bathroom_with_whi_225bb830bd9853287fe61545b1488.webp"
+            },
+            {
+                "title": "Living Areas & Bedrooms",
+                "text": "We dust all surfaces, vacuum carpets and upholstery, mop hard floors, and straighten up common areas. Your living spaces will feel fresh, organised, and inviting every time.",
+                "image": "images/tidy_living_room_with_plush_so_55e55aaac03297ffcf4c3ce09c0a9.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "home-cleaners",
+    "category": "Cleaning",
+    "placed_app": "aussieplatform"
+}

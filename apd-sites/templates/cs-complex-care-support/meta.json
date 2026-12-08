@@ -1,0 +1,188 @@
+{
+    "id": "cs-complex-care-support",
+    "name": "complex care support (ClickSites)",
+    "example": false,
+    "family": "",
+    "trades": [
+        "*"
+    ],
+    "thumbnail": "images/professional_caregiver_assisti_a91f983c774de58c417c625052dc5.webp",
+    "fonts": [
+        "Montserrat:wght@400;600;700"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#0b6bcb",
+        "accent2": "#084d92",
+        "muted": "#5a6b78",
+        "font": "system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/professional_caregiver_assisti_a91f983c774de58c417c625052dc5.webp",
+        "about_image": "images/diverse_team_of_healthcare_pro_a6ae7aab4b50b7eaf7b913fc521f5.webp",
+        "gallery": [
+            {
+                "image": "images/1795842927174_ebc96017.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795842926660_c80591c4.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795842927348_998a6a7a.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795842927269_c00e64a9.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795842926878_76cec0f9.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795842926761_0ca4e903.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "In-Home Nursing Care",
+                "text": "Skilled nurses provide clinical care including wound management, PEG feeding, catheter care, and ventilator support\u2014all in the comfort of home. Ideal for clients with high acuity needs who want to avoid hospitalisation.",
+                "image": "images/caregiver_accompanying_a_young_9de6bec902eff85216ffe3f93bd50.webp"
+            },
+            {
+                "title": "Support Worker Placement",
+                "text": "We match you with experienced,  support workers who fit your family's personality and medical requirements. Flexible hours from a few hours a week to 24/7 live-in care.",
+                "image": "images/support_worker_and_client_smil_86b7e65e1deb1669bef45f01de2c7.webp"
+            },
+            {
+                "title": "Care Coordination & Advocacy",
+                "text": "Our care coordinators manage appointments, liaise with specialists, and advocate for your needs with funding bodies like {{funding_body}}. We take the admin burden off your shoulders so you can focus on wellbeing.",
+                "image": "images/certified_nursing_assistant_ch_847a9f9f83023ea83adc2add6e1fd.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Highly Trained Clinical Staff",
+                "text": "Our support workers hold certifications in complex care, medication management, and emergency response. We match each client with a worker skilled in their specific condition, ensuring expert care from day one.",
+                "image": ""
+            },
+            {
+                "title": "Personalised Care Plans",
+                "text": "Every client receives a detailed care plan developed with their GP, specialists, and family. We adapt as needs change, providing flexible support for tracheostomy, PEG feeding, epilepsy, and more.",
+                "image": "images/care_coordinator_reviewing_a_p_5386f47b44f4a3e6e29bf56581f4c.webp"
+            },
+            {
+                "title": "Continuity and Trust",
+                "text": "You get the same core team of carers, building trust and familiarity. This consistency reduces anxiety and improves health outcomes for clients with complex needs.",
+                "image": "images/friendly_caregiver_and_elderly_4db388995c659992f60dfea647292.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "complex-care-support",
+    "category": "complex care support",
+    "placed_app": "aussieplatform"
+}

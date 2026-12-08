@@ -1,0 +1,188 @@
+{
+    "id": "cs-professional-landscaping",
+    "name": "landscaping (ClickSites)",
+    "example": false,
+    "family": "",
+    "trades": [
+        "*"
+    ],
+    "thumbnail": "images/professional_landscaper_in_bra_54e5a81dcf26bab7dbf60643add92.webp",
+    "fonts": [
+        "Oswald:wght@400;600;700"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#0b6bcb",
+        "accent2": "#084d92",
+        "muted": "#5a6b78",
+        "font": "Oswald, system-ui, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/professional_landscaper_in_bra_54e5a81dcf26bab7dbf60643add92.webp",
+        "about_image": "images/friendly_landscaping_team_of_t_cd46cdc33b7eaf71c113173f0af3e.webp",
+        "gallery": [
+            {
+                "image": "images/1795764787048_3408017b.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795764787213_ed3c6560.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795764786270_1128905f.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795764787517_9260e8d2.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795764787694_fcf707c8.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795764786755_4183d4b6.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Keep Your Lawn Lush and Healthy",
+                "text": "Our comprehensive lawn care program includes weekly mowing, edging, fertilization, and seasonal treatments. Perfect for busy homeowners and property managers who want a pristine lawn without the hassle. We tailor schedules to your grass type and local climate, ensuring lasting health and beauty.",
+                "image": "images/professional_landscaper_on_rid_d497e030115a066c3c6370fc0f3aa.webp"
+            },
+            {
+                "title": "Design Your Dream Garden",
+                "text": "From concept to installation, our designers work with you to create a personalized garden that fits your style, soil, and sun exposure. We handle everything\u2014plant selection, bed layout, and hardscape coordination\u2014so you get a cohesive, thriving outdoor space.",
+                "image": "images/beautiful_residential_landscap_7d104f161caea8468748d7df13eb3.webp"
+            },
+            {
+                "title": "Add Functional Outdoor Living Spaces",
+                "text": "We build patios, walkways, retaining walls, and outdoor kitchens that expand your living area and add property value. Using premium pavers, natural stone, and expert masonry, we create durable, beautiful structures that complement your landscape and lifestyle.",
+                "image": "images/professional_masons_laying_int_d26b9986516632b0a17ca983fdd6c.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Lawn Care & Maintenance",
+                "text": "Weekly mowing, edging, and fertilization keep your lawn lush and healthy. Our plans include seasonal cleanups and aeration to prevent weeds and promote deep root growth, so you can enjoy a vibrant yard without lifting a finger.",
+                "image": "images/close_up_of_a_pristine_striped_f9c8717781b1f61e654a9c54263ee.webp"
+            },
+            {
+                "title": "Irrigation & Water Management",
+                "text": "Smart irrigation systems deliver the right amount of water at the right time, reducing waste and lowering bills. We design, install, and maintain drip lines and sprinklers tailored to your landscape's unique needs for optimal plant health.",
+                "image": "images/technician_installing_a_modern_3f57489071be6780034bb5832beb4.webp"
+            },
+            {
+                "title": "Seasonal Cleanup & Mulching",
+                "text": "Our spring and fall cleanups remove debris, trim perennials, and apply fresh mulch to protect roots and retain moisture. We leave your beds neat, weed-free, and ready to flourish, extending the beauty of your landscape through every season.",
+                "image": "images/landscaper_spreading_dark_brow_f46990742df9018fbcc40a48e883e.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "professional-landscaping",
+    "category": "landscaping",
+    "placed_app": "aussieplatform"
+}

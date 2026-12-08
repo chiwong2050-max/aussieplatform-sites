@@ -1,0 +1,184 @@
+{
+    "id": "cs-deep-cleaning-providers",
+    "name": "Cleaning (ClickSites)",
+    "example": false,
+    "family": "",
+    "trades": [
+        "cleaner"
+    ],
+    "thumbnail": "images/1795844414743_8e4b034a.webp",
+    "fonts": [
+        "Literata:wght@400;600;700"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#c2f96e",
+        "accent2": "#8cb34f",
+        "muted": "#5a6b78",
+        "font": "Literata, serif, system-ui, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/cleaner_using_extendable_duste_5cc5b89195f5a17769ed1d781b69a.webp",
+        "about_image": "images/friendly_professional_cleaning_82cc2ff7df787ada8e5abb04d7e30.webp",
+        "gallery": [
+            {
+                "image": "images/1795844414743_8e4b034a.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795844414809_57af455a.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795844413986_d2fbf30d.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795844414306_68776f51.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795844414547_b51325d8.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Whole-Home Deep Clean",
+                "text": "Our signature service covers every room from top to bottom, including kitchens, bathrooms, bedrooms, and living areas. We remove deep-seated grime and sanitize to give you a truly fresh home.",
+                "image": "images/sparkling_clean_modern_living_73878cc827e9d5d267197fbdd8fb6e.webp"
+            },
+            {
+                "title": "Office & Commercial Sanitization",
+                "text": "We create healthier workspaces by disinfecting high-touch surfaces, vacuuming with HEPA filters, and emptying trash. Flexible after-hours scheduling keeps your business running smoothly.",
+                "image": "images/empty_bright_apartment_with_cl_fb3af650b427e73eb95e1e1101959.webp"
+            },
+            {
+                "title": "Move-In/Move-Out Refresh",
+                "text": "Get your full deposit back or welcome new residents with a spotless space. We deep clean inside cabinets, closets, and appliances, leaving no trace of previous occupants.",
+                "image": "images/empty_apartment_living_room_an_b13dbfb78c4d928697cd07955ea31.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Sanitize High-Touch Areas Daily",
+                "text": "Deep cleaning goes beyond surface wiping. We disinfect doorknobs, light switches, remotes, and countertops using EPA-approved solutions to kill germs and prevent illness from spreading in your home.",
+                "image": ""
+            },
+            {
+                "title": "Eliminate Hidden Allergens from Carpets",
+                "text": "Carpets trap dust, pollen, and pet dander deep in fibres. Our hot water extraction removes up to 99% of allergens, improving indoor air quality and reducing allergy symptoms for your family.",
+                "image": "images/professional_carpet_steam_clea_1030880f068215bf40a8fba937d74.webp"
+            },
+            {
+                "title": "Reach Neglected Areas Behind Appliances",
+                "text": "We move refrigerators, stoves, and washers to clean behind and underneath, removing grease, dust bunnies, and food debris that can attract pests and cause odors.",
+                "image": "images/cleaner_pulling_out_a_stainles_2bddece7f7862a4822d115fe8d7ba.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "deep-cleaning-providers",
+    "category": "Cleaning",
+    "placed_app": "aussieplatform"
+}

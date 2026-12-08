@@ -1,0 +1,181 @@
+{
+    "id": "cs-special-needs-childcare",
+    "name": "Childcare (ClickSites)",
+    "example": false,
+    "family": "",
+    "trades": [
+        "childcare"
+    ],
+    "thumbnail": "images/warm_and_inclusive_childcare_s_e70982bfaa5a8f921e1dc506416a5.webp",
+    "fonts": [
+        "Montserrat:wght@400;600;700"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#0b6bcb",
+        "accent2": "#084d92",
+        "muted": "#5a6b78",
+        "font": "system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/warm_and_inclusive_childcare_s_e70982bfaa5a8f921e1dc506416a5.webp",
+        "about_image": "images/professional_team_of_caregiver_70409c331bc8214f60530a98bf5ca.webp",
+        "gallery": [
+            {
+                "image": "images/1796107794004_905ece97.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796107794064_129ca4e6.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796107793721_880a0187.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796107794924_fafeff4c.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Inclusive Daycare & Respite Care",
+                "text": "Flexible full-day and part-day programs for children ages 0-12 with special needs. Our safe, inclusive environment gives parents reliable care and peace of mind, while children enjoy age-appropriate activities, sensory play, and social interaction.",
+                "image": "images/bright_inclusive_daycare_room_457d4b4f3b479f7f1929450f787fd1.webp"
+            },
+            {
+                "title": "Therapeutic Support & Skill Building",
+                "text": "Integrated speech, occupational, and behavioral therapy support within daily routines. We help your child develop communication, motor, and self-help skills through play and structured activities, guided by licensed therapists and experienced caregivers.",
+                "image": "images/child_working_with_occupationa_ae61d8458411adca352f1d08c1cd0.webp"
+            },
+            {
+                "title": "After-School & Weekend Programs",
+                "text": "Structured after-school care and weekend enrichment for school-aged children with special needs. We offer homework help, social clubs, arts, and physical activities in a supportive setting, giving parents flexible options and children a place to belong.",
+                "image": "images/after_school_program_with_chil_d94af58c54c9e0f175139982d5f11.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Creating a Safe and Sensory-Friendly Environment",
+                "text": "We design our spaces with calming colours, soft lighting, and sensory tools to help children feel secure. Our caregivers are trained to recognize and respond to sensory overload, providing quiet corners and adaptive equipment. This reduces anxiety and encourages exploration at your child's own pace.",
+                "image": "images/sensory_room_with_soft_lightin_99eb0df73ea3d3952f59d7cf014d9.webp"
+            },
+            {
+                "title": "Building Trust Through Consistent Routines",
+                "text": "Children with special needs often thrive on predictability. Our daily schedules include visual cues and gentle transitions, helping your child understand what comes next. Consistent caregivers and familiar activities build a sense of security, making drop-offs easier and allowing your child to focus on learning and play.",
+                "image": "images/child_with_caregiver_using_vis_9a34240b2d43d2f42097987f97414.webp"
+            },
+            {
+                "title": "Emotional Support for the Whole Family",
+                "text": "We know that caring for a child with special needs affects the entire family. Our team provides regular updates, parent support groups, and resources to help you navigate challenges. We celebrate every milestone together, ensuring you feel informed, supported, and confident in your child's care.",
+                "image": "images/parent_meeting_with_caregiver_942297fd902ab3d39338de2581c97a.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "special-needs-childcare",
+    "category": "Childcare",
+    "placed_app": "aussieplatform",
+    "fc_type": "special-needs-childcare"
+}

@@ -1,0 +1,180 @@
+{
+    "id": "cs-painting-services",
+    "name": "Painting (ClickSites)",
+    "example": false,
+    "family": "",
+    "trades": [
+        "painter"
+    ],
+    "thumbnail": "images/professional_painter_in_clean_15cbb97c07a64ca1644c0c0affcca1.webp",
+    "fonts": [
+        "Oswald:wght@400;600;700"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#0b6bcb",
+        "accent2": "#084d92",
+        "muted": "#5a6b78",
+        "font": "Oswald, system-ui, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/professional_painter_in_clean_15cbb97c07a64ca1644c0c0affcca1.webp",
+        "about_image": "images/friendly_professional_painting_3dc6b3dfe5c81c59f87730cb723b4.webp",
+        "gallery": [
+            {
+                "image": "images/1795763924031_577e2620.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795763923319_901b591d.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795763923479_e6296a60.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795763923760_4721c78a.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Interior Painting Perfection",
+                "text": "Complete interior painting for walls, ceilings, trim, and doors. Includes colour consultation, surface prep, premium paints, and detailed cleanup. Perfect for homeowners wanting a fresh, modern look with minimal hassle and guaranteed smooth, even coverage.",
+                "image": "images/professional_painter_rolling_p_4b7a89b5b040c5c64bb09cd282f16.webp"
+            },
+            {
+                "title": "Exterior Painting & Protection",
+                "text": "Full exterior repaints for homes and businesses, including power washing, scraping, caulking, priming, and two coats of weather-resistant paint. Enhances curb appeal and protects your siding, stucco, or brick from harsh elements for  to come.",
+                "image": "images/painter_spraying_exterior_sidi_03135939bceb5e47e723e5358b997.webp"
+            },
+            {
+                "title": "Commercial & Office Repainting",
+                "text": "Low-disruption painting for offices, retail, restaurants, and industrial spaces. We work nights/weekends, use durable coatings, and ensure safety compliance. Keep your business looking professional while staying fully operational.",
+                "image": "images/painters_working_efficiently_i_c2f5715bcab0c8de86f85323d2bd3.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Choose the Perfect Colour Palette",
+                "text": "Selecting colours can be overwhelming. Our colour consultants help you create a cohesive palette based on your home's architecture, lighting, and personal style. We provide large paint samples and digital previews so you can see exactly how each shade will look before we start, eliminating guesswork and costly mistakes.",
+                "image": "images/interior_designer_showing_colo_e56ac108d981cd33410c539df7761.webp"
+            },
+            {
+                "title": "Proper Prep for Lasting Results",
+                "text": "We spend up to 40% of project time on surface preparation\u2014cleaning, sanding, patching, and priming. This meticulous process ensures paint adheres properly, prevents peeling and cracking, and delivers a smooth, uniform finish that lasts for , saving you money on future repaints.",
+                "image": ""
+            },
+            {
+                "title": "Protect Your Home During Painting",
+                "text": "Our team uses drop cloths, plastic sheeting, and painter's tape to protect floors, furniture, and trim. We move and cover belongings safely, and we clean up fully at the end of each day, so your home remains livable and pristine throughout the project.",
+                "image": "images/living_room_with_furniture_cov_378bbe4b991f24d26e20c5319067c.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "painting-services",
+    "category": "Painting",
+    "placed_app": "aussieplatform"
+}

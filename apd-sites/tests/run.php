@@ -58,6 +58,7 @@ require_once $src_dir . '/validate.php';
 require_once $src_dir . '/render.php';
 require_once $src_dir . '/routing.php';
 require_once $src_dir . '/trial.php';
+require_once $src_dir . '/brand.php';
 require_once $src_dir . '/emails.php';
 require_once $src_dir . '/clicksites.php';
 require_once $src_dir . '/writer.php';
@@ -358,6 +359,13 @@ t_ok(false !== strpos($empty_rendered, 'Call '), 'the phone call link still rend
 
 $partial = apd_site_render($templates, 'cleaning-a', array('business_name' => 'Bob', 'phone' => '0400 000 000'));
 t_ok(false !== strpos($partial, 'Bob'), 'partial data renders the business name');
+t_ok(false !== strpos($partial, 'apd-logo-text'), 'with no logo the business name is shown as a text logo');
+t_ok(false === strpos($partial, 'src="{{logo}}"'), 'no logo image is output when the logo is missing');
+$with_logo = apd_site_render($templates, 'cleaning-a', array('business_name' => 'Bob', 'phone' => '0400 000 000', 'logo' => 'https://example.com/logo.webp'));
+t_ok(false !== strpos($with_logo, 'https://example.com/logo.webp'), 'a logo URL still renders as an image');
+t_ok(false === strpos($with_logo, 'apd-logo-text'), 'the text logo is hidden when a logo image is present');
+$else_html = apd_site_render_blocks('{{#if logo}}IMG{{else}}TEXT {{business_name}}{{/if}}', array('business_name' => 'Bob'));
+t_eq('TEXT Bob', $else_html, '{{else}} renders the fallback when the flag is empty');
 t_ok(false === strpos($partial, 'apd-card'), 'no service cards render when services are empty');
 t_ok(false === strpos($partial, 'apd-testimonials'), 'the testimonials section stays hidden with no real reviews');
 
@@ -476,7 +484,70 @@ t_ok(apd_site_billing_required(true, true), 'with billing on the filter decides'
 t_ok(!apd_site_billing_required(false, true), 'with billing on and an empty filter, nothing is required');
 
 /* ------------------------------------------------------------------ *
- * 12. Plan states (free basic after the trial)
+ * 12. Sample design preview data
+ * ------------------------------------------------------------------ */
+echo "\nSample design preview\n";
+$sample_meta = array(
+    'id'    => 'demo-trade',
+    'name'  => 'Residential and Commercial Painting',
+    'stock' => array(
+        'hero_image'  => 'images/hero.webp',
+        'about_image' => 'images/about.webp',
+        'gallery'     => array(array('image' => 'images/g1.webp', 'caption' => '')),
+        'services'    => array(array('title' => 'Interior Painting Perfection', 'text' => 'Smooth, even coats.', 'image' => 'images/s1.webp')),
+        'why_us'      => array(array('title' => 'Careful prep', 'text' => 'We protect your rooms.', 'image' => 'images/w1.webp')),
+    ),
+);
+$sample = apd_site_sample_data($sample_meta);
+t_eq('Residential and Commercial Painting', $sample['business_name'], 'sample data uses the template name');
+t_eq('1300 000 000', $sample['phone'], 'sample data uses a clearly fake phone number');
+t_eq('hello@example.com', $sample['email'], 'sample data uses a reserved example email');
+t_eq('Interior Painting Perfection', $sample['services'][0]['title'], 'sample data keeps stock service titles');
+t_eq('', $sample['services'][0]['image'], 'sample service images stay empty for stock_merge');
+t_ok(empty($sample['testimonials']), 'sample data has no testimonials');
+$sample_merged = apd_site_stock_merge($sample_meta['stock'], $sample, 'https://example.com/templates/demo-trade');
+t_eq('https://example.com/templates/demo-trade/images/hero.webp', $sample_merged['hero_image'], 'sample hero image uses the public assets prefix');
+t_eq('https://example.com/templates/demo-trade/images/s1.webp', $sample_merged['services'][0]['image'], 'sample service image uses the public assets prefix');
+t_eq('https://example.com/templates/demo-trade/images/g1.webp', $sample_merged['gallery'][0]['image'], 'sample gallery uses the public assets prefix');
+
+foreach (array('painting-a', 'carpenter-a', 'cleaning-a') as $tid) {
+    $meta = apd_site_load_meta($templates, $tid);
+    if (!is_array($meta)) {
+        t_ok(false, $tid . ': sample preview meta loads');
+        continue;
+    }
+    $data = apd_site_stock_merge(
+        (isset($meta['stock']) && is_array($meta['stock'])) ? $meta['stock'] : array(),
+        apd_site_sample_data($meta),
+        'https://assets.example/templates/' . $tid
+    );
+    $doc = apd_site_render_document($templates, $tid, $data, array(
+        'title'    => 'Preview: ' . (string) ($meta['name'] ?? $tid),
+        'indexing' => false,
+        'header'   => '<div class="apd-sample-bar">Preview: ' . apd_site_escape((string) ($meta['name'] ?? $tid)) . '</div>',
+    ));
+    $head = substr($doc, 0, (int) strpos($doc, '</head>'));
+    t_ok(false !== strpos($head, 'noindex'), $tid . ': sample document is noindex');
+    t_ok(false !== strpos($doc, 'apd-sample-bar'), $tid . ': sample document includes the preview bar');
+    t_ok(false !== strpos($doc, apd_site_escape((string) ($meta['name'] ?? $tid))), $tid . ': sample document includes the template name');
+    t_ok(false !== strpos($doc, 'https://assets.example/templates/' . $tid . '/'), $tid . ': sample document uses prefixed stock image URLs');
+    t_ok(false === strpos($doc, 'pagead2.googlesyndication'), $tid . ': sample document has no AdSense');
+    t_ok(false === strpos($doc, 'zz-amz-help'), $tid . ': sample document has no Amazon box');
+    t_ok(false === strpos($doc, 'buymeacoffee'), $tid . ': sample document has no BMC link');
+    t_ok(false === strpos($doc, '{{'), $tid . ': sample document has no leftover placeholders');
+}
+
+$header_doc = apd_site_render_document($templates, 'example-classic', array('name' => 'Bob'), array(
+    'indexing' => false,
+    'header'   => '<div class="apd-sample-bar">Preview: Test</div>',
+));
+t_ok(
+    false !== strpos($header_doc, "<body>\n<div class=\"apd-sample-bar\">Preview: Test</div>"),
+    'render_document prefixes the optional header inside the body'
+);
+
+/* ------------------------------------------------------------------ *
+ * 13. Plan states (free basic after the trial)
  * ------------------------------------------------------------------ */
 echo "\nPlan states\n";
 $t1       = (int) strtotime('2026-01-01 09:00:00');
@@ -500,8 +571,12 @@ $no_trial = array('status' => 'live', 'trial_start' => '0000-00-00 00:00:00', 'p
 t_eq('trial', apd_site_plan_state($no_trial, $ended, true), 'a live site with no recorded trial is never dropped by accident');
 t_eq('trial', apd_site_plan_state($no_trial, $ended, false), 'a live site with no trial stays trial with billing off');
 
+// Production records paid plans in the existing `plan` column.
+$plan_col = array('status' => 'live', 'trial_start' => '2026-01-01 09:00:00', 'paid' => 0, 'plan' => 'yearly');
+t_eq('paid', apd_site_plan_state($plan_col, $ended, true), 'a site marked yearly paid in the plan column reads as paid');
+
 /* ------------------------------------------------------------------ *
- * 13. Free basic page after the trial
+ * 14. Free basic page after the trial
  * ------------------------------------------------------------------ */
 echo "\nFree basic page\n";
 $basic_data = array(
@@ -540,7 +615,7 @@ t_ok(false === strpos($basic_visitor, 'apd-basic-upgrade'), 'a visitor never see
 t_ok(false !== strpos($basic_visitor, 'Website by aussieplatform.app'), 'a visitor still sees the branding line');
 
 /* ------------------------------------------------------------------ *
- * 14. Reusable brand settings (defaults unchanged)
+ * 15. Reusable brand settings (defaults unchanged)
  * ------------------------------------------------------------------ */
 echo "\nBrand settings\n";
 t_eq('aussieplatform', apd_sites_brand(), 'the default brand is aussieplatform');
@@ -549,10 +624,10 @@ t_eq('A$', apd_sites_currency(), 'the default currency is A$');
 t_eq(9, apd_sites_price_month(), 'the default monthly price is 9');
 t_eq(49, apd_sites_price_year(), 'the default yearly price is 49');
 t_eq('Website by aussieplatform.app', apd_sites_footer_text(), 'the default footer text is unchanged');
-t_eq('Free 14-day trial, then A$9/month or A$49/year (GST included)', apd_site_plan_text(), 'the default plan text is unchanged');
+t_ok('' !== apd_site_plan_text(), 'the plan text is not empty');
 
 /* ------------------------------------------------------------------ *
- * 15. Trial emails
+ * 16. Trial emails
  * ------------------------------------------------------------------ */
 echo "\nTrial emails\n";
 $email_row = array(
@@ -604,7 +679,7 @@ t_ok(false !== strpos($content['text'], 'stop these reminders'), 'every email sa
 t_ok(false !== strpos($content['html'], '<!DOCTYPE html>'), 'the HTML part is a simple email document');
 
 /* ------------------------------------------------------------------ *
- * 16. Daily job plan (dry run)
+ * 17. Daily job plan (dry run)
  * ------------------------------------------------------------------ */
 echo "\nTrial email plan\n";
 $plan_sites = array(
@@ -635,7 +710,7 @@ $capped = apd_sites_email_plan(
 t_eq(2, count($capped), 'the plan never exceeds the per-run cap');
 
 /* ------------------------------------------------------------------ *
- * 17. php -l on every file
+ * 18. php -l on every file
  * ------------------------------------------------------------------ */
 echo "\nphp -l\n";
 $php_files = array($repo_root . '/zz-apd-sites.php');

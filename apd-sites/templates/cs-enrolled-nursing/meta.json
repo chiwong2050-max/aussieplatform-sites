@@ -1,0 +1,188 @@
+{
+    "id": "cs-enrolled-nursing",
+    "name": "Home care (ClickSites)",
+    "example": false,
+    "family": "",
+    "trades": [
+        "carer"
+    ],
+    "thumbnail": "images/professional_healthcare_settin_8af927c4af39cc1495e1e1331b17e.webp",
+    "fonts": [
+        "Poppins:wght@400;600;700"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#0b6bcb",
+        "accent2": "#084d92",
+        "muted": "#5a6b78",
+        "font": "Poppins, system-ui, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/professional_healthcare_settin_8af927c4af39cc1495e1e1331b17e.webp",
+        "about_image": "",
+        "gallery": [
+            {
+                "image": "images/1796035349042_7339434c.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796035348151_a4cff2c6.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796035348669_0f203868.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796035348018_e78a8df8.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796035348879_98b646fe.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796035348495_ebeba28b.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Personalized Career Guidance",
+                "text": "Get one-on-one advice from experienced nurse mentors who help you navigate career transitions, choose specializations, and plan your professional growth. We provide resume reviews, interview preparation, and personalized action plans to help you achieve your goals.",
+                "image": "images/career_counselor_meeting_with_002ad8a5e2e0544fa33012be0fb5e4.webp"
+            },
+            {
+                "title": "Accredited Continuing Education",
+                "text": "Access a library of accredited online courses covering clinical skills, medication management, wound care, and more. Learn at your own pace with interactive modules and assessments. Stay compliant and competent with up-to-date, evidence-based content designed for enrolled nurses.",
+                "image": "images/enrolled_nurse_using_e_learnin_758caaddcef9e08b057a9a7e193d5.webp"
+            },
+            {
+                "title": "Community and Peer Support",
+                "text": "Join a vibrant community of enrolled nurses where you can share experiences, ask questions, and find support. Engage in forums, attend virtual meetups, and access exclusive resources. You're never alone in your nursing journey with our supportive network.",
+                "image": "images/group_of_nurses_in_video_confe_29b389313e4d75515625d509ce0b5.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Core Responsibilities in Daily Practice",
+                "text": "Enrolled nurses provide essential patient care under the supervision of registered nurses. Responsibilities include monitoring vital signs, administering medications, assisting with personal hygiene, and documenting patient progress. Understanding these core duties is crucial for delivering safe and effective care.",
+                "image": "images/enrolled_nurse_checking_patien_5cda4467f67a196f720211d864cc0.webp"
+            },
+            {
+                "title": "Key Skills for Success",
+                "text": "Strong communication, attention to detail, and empathy are foundational. Enrolled nurses must also be adaptable, work well in teams, and maintain accurate records. Developing these skills through continuous learning and practice enhances patient outcomes and career satisfaction.",
+                "image": "images/enrolled_nurse_communicating_w_173ae85cf559c9ada3685e7f5a66f.webp"
+            },
+            {
+                "title": "Working Across Diverse Settings",
+                "text": "Enrolled nurses work in hospitals, aged care facilities, community health, and clinics. Each environment demands specific competencies. Exposure to different settings broadens your experience and helps you discover your preferred area of practice, from acute care to mental health.",
+                "image": "images/enrolled_nurse_in_aged_care_fa_62cd076bcbdae5ddf33b7efa6c6ff.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "enrolled-nursing",
+    "category": "Home care",
+    "placed_app": "aussieplatform"
+}

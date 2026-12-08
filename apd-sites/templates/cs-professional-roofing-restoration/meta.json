@@ -1,0 +1,184 @@
+{
+    "id": "cs-professional-roofing-restoration",
+    "name": "professional roofing restoration",
+    "example": false,
+    "family": "",
+    "trades": [
+        "*"
+    ],
+    "thumbnail": "images/professional_roofing_crew_inst_cd7ef6a3ff9a8641e82fe2e1c32d4.webp",
+    "fonts": [
+        "Oswald:wght@400;600;700"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#0b6bcb",
+        "accent2": "#084d92",
+        "muted": "#5a6b78",
+        "font": "Oswald, sans-serif, system-ui, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/professional_roofing_crew_inst_cd7ef6a3ff9a8641e82fe2e1c32d4.webp",
+        "about_image": "",
+        "gallery": [
+            {
+                "image": "images/1795764284373_5ce9fc97.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795764284342_61f20d5a.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795764284287_66d8b6f6.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795764284544_ff6dbdf8.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795764284399_2cce5e0f.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Roof Replacement & Installation",
+                "text": "Complete tear-off and installation of high-performance roofing systems using asphalt, metal, tile, or flat roofing materials. We handle permits and cleanup.",
+                "image": "images/crew_installing_new_roof_on_re_bb438194e6caa1a74811e4bd32790.webp"
+            },
+            {
+                "title": "Roof Repair & Maintenance",
+                "text": "Fast, reliable fixes for leaks, missing shingles, flashing, and vents. We offer maintenance plans to keep your roof in peak condition year-round.",
+                "image": "images/technician_repairing_shingle_o_45d444664bd92cbce825119594fb1.webp"
+            },
+            {
+                "title": "Storm Damage Restoration",
+                "text": "Emergency response, insurance assistance, and complete restoration after hail, wind, or water damage. We restore structural integrity and appearance.",
+                "image": "images/emergency_roofing_crew_securin_698dcd01f1f8505567048121d48ee.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Comprehensive Roof Inspections",
+                "text": "Our thorough inspections identify hidden leaks, damaged shingles, and structural weaknesses before they become costly problems. We provide clear reports and honest recommendations.",
+                "image": "images/roof_inspector_with_tablet_exa_81243bd399868aea1d15cdc22b09e.webp"
+            },
+            {
+                "title": "Tailored Residential Solutions",
+                "text": "From asphalt shingles to metal roofing, we design systems that match your home's style and budget. We use only top-grade materials for lasting curb appeal and protection.",
+                "image": "images/modern_residential_roof_with_n_0037e097d3fc2b62d1a84d27a5360.webp"
+            },
+            {
+                "title": "Durable Commercial Roofing",
+                "text": "We install and maintain flat roofs, coatings, and drainage systems for businesses, minimising downtime and maximising energy efficiency with minimal disruption.",
+                "image": "images/commercial_building_with_flat_0a7a71ec821d9ff2a8cfdc0bb31201.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "professional-roofing-restoration",
+    "category": "General",
+    "placed_app": "aussieplatform"
+}

@@ -1,0 +1,184 @@
+{
+    "id": "cs-gardener",
+    "name": "gardener",
+    "example": false,
+    "family": "",
+    "trades": [
+        "*"
+    ],
+    "thumbnail": "images/beautifully_landscaped_backyar_f0a9c851a353b4655f8cf83ccae1d.webp",
+    "fonts": [
+        "Oswald:wght@400;600;700"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#0b6bcb",
+        "accent2": "#084d92",
+        "muted": "#5a6b78",
+        "font": "Oswald, system-ui, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/beautifully_landscaped_backyar_f0a9c851a353b4655f8cf83ccae1d.webp",
+        "about_image": "images/professional_gardener_in_work_7ed875baa6e0da5c505e7167b25e46.webp",
+        "gallery": [
+            {
+                "image": "images/1795794445557_15abf344.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795794445889_a129188f.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795794446216_649c87a9.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795794446091_208fe4bc.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795794446442_dbaae708.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Garden Maintenance",
+                "text": "Regular lawn mowing, edging, weeding, and mulching keep your garden pristine and healthy. Perfect for busy homeowners who want a beautiful yard without the weekend work.",
+                "image": "images/professional_gardener_mowing_a_eca6a40cfc423d18fc0a29eef3001.webp"
+            },
+            {
+                "title": "Landscape Design & Installation",
+                "text": "From concept to completion, we design and build stunning outdoor spaces. Includes plant selection, hardscaping, irrigation, and lighting to create a cohesive, functional, and breathtaking landscape.",
+                "image": "images/completed_modern_landscape_des_f29e78a2aa3ce8989756c2de78908.webp"
+            },
+            {
+                "title": "Seasonal Cleanup & Planting",
+                "text": "We handle spring and fall cleanups, seasonal flower rotations, and winter protection. This service ensures your garden transitions smoothly through the seasons, always looking its best.",
+                "image": "images/gardener_planting_colorful_ann_814b98a60f8410745bccc45f14249.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Regular Lawn Mowing and Edging",
+                "text": "Keep your lawn healthy and neat with weekly or bi-weekly mowing, precise edging, and seasonal aeration. We adjust cutting heights based on grass type and weather to promote dense, weed-resistant turf.",
+                "image": ""
+            },
+            {
+                "title": "Pruning and Hedge Trimming",
+                "text": "Our experts prune shrubs, trees, and hedges to enhance shape, encourage blooming, and prevent disease. We follow proper techniques for each species and season, ensuring your plants stay healthy and attractive.",
+                "image": "images/gardener_using_hedge_trimmer_t_ed2fbc3b03650ab79fdf5335c2d7a.webp"
+            },
+            {
+                "title": "Weeding and Mulching",
+                "text": "We remove weeds at the root and apply organic mulch to suppress regrowth, retain soil moisture, and regulate temperature. This reduces maintenance time and gives your beds a clean, polished look.",
+                "image": ""
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "gardener",
+    "category": "General",
+    "placed_app": "aussieplatform"
+}

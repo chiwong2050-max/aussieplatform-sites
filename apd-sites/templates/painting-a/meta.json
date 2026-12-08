@@ -1,0 +1,184 @@
+{
+  "id": "painting-a",
+  "name": "Residential and Commercial Painting",
+  "example": false,
+  "family": "",
+  "trades": [
+    "painter"
+  ],
+  "thumbnail": "images/professional_painter_in_white_ed85be745e4942c802b11ad35e7f15.webp",
+  "fonts": [
+    "Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900"
+  ],
+  "colors": {
+    "bg": "#eeeee6",
+    "accent": "#c8a138",
+    "accent2": "#907428",
+    "muted": "#5a6b78",
+    "font": "Poppins, sans-serif, system-ui, sans-serif"
+  },
+  "fields": [
+    {
+      "key": "business_name",
+      "label": "Business name",
+      "type": "text",
+      "required": true,
+      "max": 80
+    },
+    {
+      "key": "phone",
+      "label": "Phone",
+      "type": "tel",
+      "required": true,
+      "max": 32
+    },
+    {
+      "key": "email",
+      "label": "Email",
+      "type": "email",
+      "required": false,
+      "max": 120
+    },
+    {
+      "key": "suburb",
+      "label": "Suburb",
+      "type": "text",
+      "required": false,
+      "max": 60
+    },
+    {
+      "key": "state",
+      "label": "State",
+      "type": "text",
+      "required": false,
+      "max": 20
+    },
+    {
+      "key": "service_area",
+      "label": "Service area",
+      "type": "text",
+      "required": false,
+      "max": 120
+    },
+    {
+      "key": "abn",
+      "label": "ABN",
+      "type": "text",
+      "required": false,
+      "max": 20
+    },
+    {
+      "key": "licence",
+      "label": "Licence",
+      "type": "text",
+      "required": false,
+      "max": 60
+    },
+    {
+      "key": "logo",
+      "label": "Logo URL",
+      "type": "url",
+      "required": false,
+      "max": 240
+    },
+    {
+      "key": "hero_heading",
+      "label": "Headline",
+      "type": "text",
+      "required": false,
+      "max": 120
+    },
+    {
+      "key": "hero_sub",
+      "label": "Sub-heading",
+      "type": "text",
+      "required": false,
+      "max": 200
+    },
+    {
+      "key": "about",
+      "label": "About",
+      "type": "textarea",
+      "required": false,
+      "max": 1200
+    },
+    {
+      "key": "cta_text",
+      "label": "Call to action",
+      "type": "text",
+      "required": false,
+      "max": 60
+    },
+    {
+      "key": "hours",
+      "label": "Hours",
+      "type": "text",
+      "required": false,
+      "max": 120
+    }
+  ],
+  "stock": {
+    "hero_image": "images/professional_painter_in_white_ed85be745e4942c802b11ad35e7f15.webp",
+    "about_image": "images/friendly_professional_painting_0b20aa9d39557561154444bba49c3.webp",
+    "gallery": [
+      {
+        "image": "images/1795707318476_f3b194d4.webp",
+        "caption": ""
+      },
+      {
+        "image": "images/1795707317536_2ecac90b.webp",
+        "caption": ""
+      },
+      {
+        "image": "images/1795707317599_37435dbc.webp",
+        "caption": ""
+      },
+      {
+        "image": "images/1795707317986_8924879d.webp",
+        "caption": ""
+      },
+      {
+        "image": "images/1795707317852_4712c696.webp",
+        "caption": ""
+      },
+      {
+        "image": "images/1795707317536_2ecac90b.webp",
+        "caption": ""
+      }
+    ],
+    "services": [
+      {
+        "title": "Interior Painting Perfection",
+        "text": "From single accent walls to entire homes, we deliver smooth, even coats with odor-free paints. Includes colour consultation, surface prep, and detailed cleanup for a fresh, inspiring space.",
+        "image": "images/professional_painter_rolling_s_e243173022c352a079fe5d5b79975.webp"
+      },
+      {
+        "title": "Exterior Painting & Protection",
+        "text": "Protect your property from sun, rain, and wear with our exterior painting. We use fade-resistant, waterproof coatings and thorough prep to ensure a beautiful, long-lasting look.",
+        "image": "images/exterior_house_being_painted_b_a6c50fe2b01e6991b7a736c92e24b.webp"
+      },
+      {
+        "title": "Commercial Repaint & Maintenance",
+        "text": "Keep your business looking sharp with minimal disruption. We schedule after-hours painting, use durable commercial-grade paints, and deliver fast turnarounds for offices, retail, and facilities.",
+        "image": "images/freshly_painted_house_replacement.webp"
+      }
+    ],
+    "why_us": [
+      {
+        "title": "Interior Wall & Ceiling Painting",
+        "text": "Our interior painting transforms rooms with smooth, even finishes using low-VOC paints. We protect furniture, repair minor drywall, and apply two coats for durable, rich colour that brightens your home.",
+        "image": "images/bright_modern_living_room_with_14597305ff3233a95eb87999311ae.webp"
+      },
+      {
+        "title": "Exterior House Painting",
+        "text": "Boost curb appeal and protect your home from weather with our exterior painting. We power wash, scrape, caulk, and prime before applying weather-resistant paint that lasts for years.",
+        "image": "images/freshly_painted_two_story_subu_1a0933d88b44cbec1273dcd59747e.webp"
+      },
+      {
+        "title": "Cabinet & Trim Refinishing",
+        "text": "Update your kitchen or bathroom without a full remodel. We sand, prime, and spray cabinets and trim to a factory-smooth finish, giving your space a modern look at a fraction of the cost.",
+        "image": "images/kitchen_with_newly_painted_whi_e1e603b281113d08eecab3666bf3c.webp"
+      }
+    ]
+  }
+}

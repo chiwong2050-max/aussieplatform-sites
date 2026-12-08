@@ -1,0 +1,180 @@
+{
+    "id": "cs-professional-tiling-services",
+    "name": "professional tiling services",
+    "example": false,
+    "family": "",
+    "trades": [
+        "*"
+    ],
+    "thumbnail": "images/modern_luxury_bathroom_with_la_4d662ca59ec4d7996658deffbe84b.webp",
+    "fonts": [
+        "Montserrat:wght@400;600;700"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#0b6bcb",
+        "accent2": "#084d92",
+        "muted": "#5a6b78",
+        "font": "system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/modern_luxury_bathroom_with_la_4d662ca59ec4d7996658deffbe84b.webp",
+        "about_image": "",
+        "gallery": [
+            {
+                "image": "images/1795767034695_ce85d3ec.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795767034241_31446c52.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795767035112_b2a626fa.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795767035354_df643f0b.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Flawless Wall Tiling",
+                "text": "From kitchen backsplashes to feature walls, we install ceramic, porcelain, glass, and natural stone with meticulous attention to alignment and grout lines. Perfect for adding style and protecting surfaces in any room.",
+                "image": "images/tiler_installing_subway_tile_b_9a34a1156be5ba8b21252319f0f5d.webp"
+            },
+            {
+                "title": "Durable Floor Tiling",
+                "text": "We install slip-resistant, moisture-proof floor tiles for bathrooms, kitchens, entryways, and commercial spaces. Our subfloor preparation and sealing ensure long-lasting performance even under heavy foot traffic.",
+                "image": "images/worker_laying_large_format_flo_e5b11de73f137cc2edd554e860cbc.webp"
+            },
+            {
+                "title": "Custom Mosaic & Accent Work",
+                "text": "Create unique focal points with custom mosaic designs, decorative borders, and medallions. Our artisans can replicate any pattern or create something entirely new to make your space truly distinctive.",
+                "image": "images/close_up_of_hands_cutting_glas_cc0247148510ac6e958242d88ed17.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Choose the Right Tile Material",
+                "text": "Porcelain and ceramic tiles work best for high-traffic floors, while natural stone adds elegance to walls. Consider slip resistance, water absorption, and maintenance requirements. ",
+                "image": "images/close_up_of_hands_comparing_di_80f38e364c44392d2c2fbfd000855.webp"
+            },
+            {
+                "title": "Proper Surface Preparation",
+                "text": "A flawless tile installation starts with a clean, level substrate. We use self-leveling compounds and waterproofing membranes to prevent cracks and moisture damage. Proper preparation extends the life of your tile work and prevents costly repairs, especially in wet areas like bathrooms and kitchens.",
+                "image": "images/worker_applying_waterproofing_139262b9bb92ee08a22ff516c419a1.webp"
+            },
+            {
+                "title": "Mastering Grout and Sealing",
+                "text": "Grout colour and sealing affect both appearance and durability. Epoxy grout resists stains and is ideal for kitchens, while cementitious grout offers a classic look. Sealing natural stone and porous tiles protects against moisture and discoloration, keeping your surfaces beautiful for years.",
+                "image": "images/tiler_applying_grout_with_rubb_456634a5fcd05756a1a29fe72f1b6.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "professional-tiling-services",
+    "category": "General",
+    "placed_app": "aussieplatform"
+}

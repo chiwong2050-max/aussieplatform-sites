@@ -1,0 +1,182 @@
+{
+    "id": "cs-window-cleaning-professionals",
+    "name": "Cleaning (ClickSites)",
+    "example": false,
+    "family": "",
+    "trades": [
+        "cleaner"
+    ],
+    "thumbnail": "images/professional_window_cleaner_us_6dc87e6790dd3aae89c7f85a7692c.webp",
+    "fonts": [],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#0b6bcb",
+        "accent2": "#084d92",
+        "muted": "#5a6b78",
+        "font": "system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/professional_window_cleaner_us_6dc87e6790dd3aae89c7f85a7692c.webp",
+        "about_image": "",
+        "gallery": [
+            {
+                "image": "images/1796148028089_83838c5c.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796148027968_572cfc69.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796148027767_cc3ec6ee.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796148027644_32fa45be.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796148028620_6a9e572c.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Streak-Free Home Window Cleaning",
+                "text": "Complete interior and exterior cleaning for your home, including screens and tracks. Enjoy more natural light, improved views, and a spotless finish that lasts longer with our purified water rinse.",
+                "image": "images/bright_living_room_with_large_7e67cb15d650ef5b3c473db147f4bb.webp"
+            },
+            {
+                "title": "Commercial Window Maintenance",
+                "text": "Reliable scheduled cleaning for storefronts, offices, and multi-story buildings. Keep your business looking professional with crystal-clear windows that attract customers and boost employee morale.",
+                "image": "images/beautiful_suburban_house_with_4d6b4b4309cc2f58c665c0810bcbc8.webp"
+            },
+            {
+                "title": "High-Rise & Hard-to-Reach",
+                "text": "Rope access and water-fed pole systems for tall buildings, skylights, and atriums. We safely clean even the most challenging glass surfaces without disrupting your operations.",
+                "image": "images/technician_on_rope_access_clea_932d68df7257b3bc54d3c88155ce0.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Use the Right Squeegee",
+                "text": "A professional-grade rubber squeegee with the right hardness ensures a streak-free finish. We replace blades frequently and use precise angles to glide away water without leaving marks, even on large panes.",
+                "image": "images/close_up_of_professional_squee_e241c726106400616916a346c5836.webp"
+            },
+            {
+                "title": "Purified Water Rinse",
+                "text": "Our purified water system removes minerals that cause spots and streaks. By rinsing windows after scrubbing, we eliminate residue and let the glass dry naturally to a flawless shine, no chemicals needed.",
+                "image": "images/water_fed_pole_system_spraying_a8902a38305f656687110413d59fa.webp"
+            },
+            {
+                "title": "Regular Maintenance Schedule",
+                "text": "Consistent cleaning every 4-8 weeks prevents dirt buildup, hard water stains, and glass degradation. We offer flexible recurring plans that keep your windows looking new year-round and extend their lifespan.",
+                "image": "images/calendar_with_marked_cleaning_e1e96c0d1473a73ffa798136c4de8e.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "window-cleaning-professionals",
+    "category": "Cleaning",
+    "placed_app": "aussieplatform"
+}

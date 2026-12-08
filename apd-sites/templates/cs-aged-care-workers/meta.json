@@ -1,0 +1,180 @@
+{
+    "id": "cs-aged-care-workers",
+    "name": "Home care (ClickSites)",
+    "example": false,
+    "family": "",
+    "trades": [
+        "carer"
+    ],
+    "thumbnail": "images/professional_aged_care_worker_f0d21229950eeb8a2fba5f067de8d6.webp",
+    "fonts": [
+        "Oswald:wght@400;600;700"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#0b6bcb",
+        "accent2": "#084d92",
+        "muted": "#5a6b78",
+        "font": "Oswald, system-ui, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/professional_aged_care_worker_f0d21229950eeb8a2fba5f067de8d6.webp",
+        "about_image": "images/professional_team_of_aged_care_5ef5ea1db68d289794d72f12ab91a.webp",
+        "gallery": [
+            {
+                "image": "images/1795837054569_de7e0032.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795837054804_3b0fd4e6.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795837054413_ffdf89e8.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795837054687_208277b0.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Training & Certification Programs",
+                "text": "Access comprehensive training courses designed for aged care workers, including dementia care, manual handling, and infection control. Earn certificates that boost your skills and employability.",
+                "image": "images/aged_care_worker_assisting_eld_cce5741eec0b785fe407397f91c68.webp"
+            },
+            {
+                "title": "Job Placement Assistance",
+                "text": "We connect you with trusted aged care facilities seeking qualified staff. Our team helps match your skills and schedule with rewarding positions in residential care, home care, and community services.",
+                "image": "images/aged_care_worker_checking_bloo_124ef3b00e5788bbcf68d9dfe2bd9.webp"
+            },
+            {
+                "title": "Ongoing Career Support",
+                "text": "From resume building to interview coaching and continuing education, we provide resources that help you thrive. Our community offers mentorship, peer networking, and up-to-date industry guidance.",
+                "image": "images/aged_care_worker_laughing_with_d4e68ccf9fd502d11b91c5e432220.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Pursue Specialised Certifications",
+                "text": "Earning certifications in dementia care, palliative support, or medication management can boost your expertise and career prospects. These credentials show employers your commitment to quality care and can lead to higher pay and leadership roles.",
+                "image": ""
+            },
+            {
+                "title": "Master Effective Communication",
+                "text": "Clear, compassionate communication with residents, families, and healthcare teams is essential. Learn active listening techniques, empathy-driven responses, and how to document care accurately to improve outcomes and build trust.",
+                "image": "images/aged_care_worker_sitting_with_9b5c9183ed8fbb8b67ec451b046eba.webp"
+            },
+            {
+                "title": "Embrace Ongoing Learning",
+                "text": "Stay current with best practices through workshops, online courses, and peer mentoring. Regular upskilling not only enhances resident care but also keeps you motivated and adaptable in a rapidly evolving industry.",
+                "image": "images/aged_care_professionals_attend_06440b8a6cea7af193bb62703629c.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "aged-care-workers",
+    "category": "Home care",
+    "placed_app": "aussieplatform"
+}

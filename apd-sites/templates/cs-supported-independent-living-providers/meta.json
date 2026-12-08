@@ -1,0 +1,186 @@
+{
+    "id": "cs-supported-independent-living-providers",
+    "name": "supported independent living providers (ClickSites)",
+    "example": false,
+    "family": "",
+    "trades": [
+        "*"
+    ],
+    "thumbnail": "images/warm_and_welcoming_image_of_a_1babcc1bc5e9a45075cc236661cd8c.webp",
+    "fonts": [],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#0b6bcb",
+        "accent2": "#084d92",
+        "muted": "#5a6b78",
+        "font": "system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/warm_and_welcoming_image_of_a_1babcc1bc5e9a45075cc236661cd8c.webp",
+        "about_image": "images/professional_and_friendly_team_8b4ded0e2eee52a09452d85bdb762.webp",
+        "gallery": [
+            {
+                "image": "images/1795843084566_f75ba70c.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795843085960_8efc4deb.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795843085268_f364ad32.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795843085207_20c97056.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795843085083_08a80486.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795843086259_47a5ca99.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Daily Living Assistance",
+                "text": "From personal care and meal preparation to household tasks, we provide respectful support that helps you manage daily routines with confidence and dignity. Perfect for those who want to maintain independence while receiving the help they need.",
+                "image": "images/1795843286453_a1861b3b.webp"
+            },
+            {
+                "title": "Skill Building & Training",
+                "text": "Develop practical skills for independent living\u2014money management, cooking, using public transport, and more. Our one-on-one coaching is tailored to your learning style and pace, empowering you to take on new challenges.",
+                "image": "images/1795843286661_1556929c.webp"
+            },
+            {
+                "title": "24/7 On-Call Support",
+                "text": "Gain peace of mind with round-the-clock access to our support team. Whether you have an urgent need or just a question, we're always available to provide assistance, ensuring you never feel alone in your independence journey.",
+                "image": "images/1795843286819_5836614c.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Personalized Care Plans",
+                "text": "Every individual has unique needs and aspirations. We start with a thorough assessment to create a customised care plan that may include assistance with daily activities, medication management, or skill-building. Your plan evolves as your needs change, ensuring you always receive the right level of support while maximizing your independence.",
+                "image": "images/support_worker_and_client_revi_a9543453d22ff0f4cf44672a94d1a.webp"
+            },
+            {
+                "title": "Home Safety and Modifications",
+                "text": "Your home should be your safe haven. We conduct home safety assessments and coordinate modifications such as grab bars, ramps, or smart home technology. These changes reduce risk and increase accessibility, giving you and your family peace of mind while you maintain your independence.",
+                "image": "images/modern_accessible_home_interio_5a8b1f685142cb916608760c306f1.webp"
+            },
+            {
+                "title": "Community Inclusion Programs",
+                "text": "Independence extends beyond your front door. We support you in engaging with your community\u2014whether it's attending social events, volunteering, or pursuing hobbies. Our staff helps you build social connections and access local resources, promoting a fulfilling and active lifestyle.",
+                "image": "images/group_of_adults_with_disabilit_d6cf0c82b772ce03d9c8ab9ad1e3b.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "supported-independent-living-providers",
+    "category": "supported independent living providers",
+    "placed_app": "aussieplatform"
+}

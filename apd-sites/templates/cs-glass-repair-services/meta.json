@@ -1,0 +1,178 @@
+{
+    "id": "cs-glass-repair-services",
+    "name": "glass repair services",
+    "example": false,
+    "family": "",
+    "trades": [
+        "*"
+    ],
+    "thumbnail": "images/professional_glazier_in_brande_5ca4b33e3e862c9e35fd5dbb9e481.webp",
+    "fonts": [],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#f19ef2",
+        "accent2": "#ae72ae",
+        "muted": "#5a6b78",
+        "font": "system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/professional_glazier_in_brande_5ca4b33e3e862c9e35fd5dbb9e481.webp",
+        "about_image": "images/team_of_three_professional_gla_5f863895f89e14a95b1ad09dc092d.webp",
+        "gallery": [
+            {
+                "image": "images/1795793378473_287118e3.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795793378492_bc7cbcfa.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795793382411_d09944a7.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795793378717_4353eaea.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Emergency Glass Repair, Day or Night",
+                "text": "Broken windows, doors, or storefronts can't wait. Our 24/7 rapid response team arrives within 60 minutes in most areas, boards up the opening, and provides same-day replacement whenever possible. We keep your family or business safe, secure, and protected from weather and intruders.",
+                "image": "images/close_up_of_double_glazed_wind_cb977e1eec7a0b37b26a50721350b.webp"
+            },
+            {
+                "title": "Residential Glass Replacement",
+                "text": "From cracked window panes to shattered patio doors, we replace any home glass quickly and cleanly. Choose from insulated, low-E, obscured, or decorative glass to match your style and budget. Our installers respect your home with drop cloths and thorough cleanup.",
+                "image": "images/technician_replacing_window_pa_a901adae87ccb5da73e1f460cacf4.webp"
+            },
+            {
+                "title": "Commercial Glass and Storefront Services",
+                "text": "Minimize business downtime with our same-day commercial glass replacement, custom cut panels, and after-hours scheduling. We handle aluminium storefront frames, partition walls, mirrors, and decorative glazing. Your business regains its professional look and security fast.",
+                "image": "images/professional_glazier_installin_577285f6c3df86320e483b1108718.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Secure the Area Immediately",
+                "text": "Clear people and pets away from broken glass and cover the opening with plywood or thick cardboard if safe. Avoid removing large shards\u2014our team arrives with proper protective gear and will safely extract all debris. Quick temporary boarding prevents weather damage and unauthorized entry, protecting your property until permanent repair.",
+                "image": "images/broken_window_in_living_room_w_a78595e2908d9ccd9b2c815b39fd5.webp"
+            },
+            {
+                "title": "Document the Damage for Insurance",
+                "text": "Take clear photos from multiple angles before any cleanup. Note the time, cause, and any visible moisture or structural issues. Your insurance claim will process faster with visual evidence, and our detailed written assessment supports your documentation. We work directly with most providers to streamline approvals.",
+                "image": "images/homeowner_photographing_cracke_1bae629e489db33a82f9e8f6a207f.webp"
+            },
+            {
+                "title": "Call Before Attempting DIY Removal",
+                "text": "",
+                "image": "images/emergency_glass_repair_technic_98a55f7f34e4b8429cb1e4d5355cf.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "glass-repair-services",
+    "category": "General",
+    "placed_app": "aussieplatform"
+}

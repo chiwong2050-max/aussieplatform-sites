@@ -1,0 +1,174 @@
+{
+    "id": "cs-handyman",
+    "name": "handyman services (ClickSites)",
+    "example": false,
+    "family": "",
+    "trades": [
+        "*"
+    ],
+    "thumbnail": "images/professional_handyman_in_clean_c886e3ca96f3dba0735829539dd9e.webp",
+    "fonts": [],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#f19ef2",
+        "accent2": "#ae72ae",
+        "muted": "#5a6b78",
+        "font": "system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/professional_handyman_in_clean_c886e3ca96f3dba0735829539dd9e.webp",
+        "about_image": "images/friendly_handyman_team_of_two_f84981ae3f9ddf6a9ed24b623b58a4.webp",
+        "gallery": [
+            {
+                "image": "images/1795765834514_b842dd16.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795765834391_4341d65d.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795765834330_fafaf7c9.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Home Repairs and Fixes",
+                "text": "We tackle all those nagging repairs you've been putting off\u2014leaky faucets, sticking doors, cracked tiles, and more. Our skilled technicians arrive on time, work efficiently, and leave your home clean. You get lasting fixes without the hassle.",
+                "image": "images/handyman_fixing_a_door_hinge_w_264cbd5db091369ec153db9331a0e.webp"
+            },
+            {
+                "title": "Installation and Assembly",
+                "text": "From ceiling fans and light fixtures to flat-screen TVs and furniture, we install and assemble it all. We ensure everything is mounted securely and safely, saving you time and frustration. No confusing instructions\u2014just done right.",
+                "image": "images/handyman_installing_a_ceiling_b7c9fc414fa7e32ebf54d2b1a01247.webp"
+            },
+            {
+                "title": "Preventive Maintenance Plans",
+                "text": "Stay ahead of costly breakdowns with our scheduled maintenance programs. We handle seasonal tune-ups, inspections, and minor repairs on a regular basis, giving you peace of mind and preserving your property's value. Customizable to your needs.",
+                "image": "images/handyman_with_clipboard_inspec_54e679476e736c982b8bbc1d93a3f.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Plumbing and Electrical Repairs",
+                "text": "Our experts safely handle common issues like dripping faucets, running toilets, faulty outlets, and light fixture replacements. We diagnose problems quickly, use quality parts, and ensure everything is up to code, preventing costly damage and keeping your home safe.",
+                "image": ""
+            },
+            {
+                "title": "Carpentry and Custom Woodwork",
+                "text": "From building custom shelves to repairing damaged trim or installing crown molding, we bring craftsmanship to every project. We work with various wood types and finishes to match your existing d\u00e9cor, adding beauty and functionality to your space.",
+                "image": "images/handyman_measuring_and_cutting_f99aa814bce6e99d5d5d2b89a6c47.webp"
+            },
+            {
+                "title": "Painting and Drywall Repair",
+                "text": "We patch holes, fix cracks, and repaint interior and exterior surfaces for a flawless finish. Our team prepares surfaces properly, uses low-VOC paints, and protects your furniture, leaving your walls looking brand new and your home refreshed.",
+                "image": "images/handyman_in_white_overalls_rol_90f946da2e1902b53e54f049d4f1d.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "handyman",
+    "category": "handyman services",
+    "placed_app": "aussieplatform"
+}

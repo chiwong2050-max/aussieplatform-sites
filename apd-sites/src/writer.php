@@ -48,6 +48,35 @@ if (!function_exists('apd_site_writer_service_suggestions')) {
             'pro' => array(
                 'Tutoring', 'Photography', 'Bookkeeping', 'Web design', 'Graphic design',
             ),
+            'massage' => array(
+                'Remedial massage', 'Relaxation massage', 'Deep tissue massage', 'Sports massage',
+                'Prenatal massage', 'Lymphatic drainage', 'Thai massage', 'Shiatsu',
+                'Hot stone massage', 'Reflexology', 'Myotherapy', 'Aromatherapy massage',
+                'Mobile / home visits', 'Corporate chair massage',
+            ),
+            'care' => array(
+                'Aged care', 'In-home help', 'Disability support', 'Dementia support',
+                'Respite care', 'Companionship', 'Personal care', 'Overnight care',
+                'Live-in care', 'Transport to appointments',
+            ),
+            'beauty' => array(
+                'Facials', 'Manicure', 'Pedicure', 'Waxing', 'Lash extensions',
+                'Brow shaping and tint', 'Makeup', 'Day spa treatments', 'Skin care',
+                'Spray tan', 'Threading', 'Hair and beauty',
+            ),
+            'childcare' => array(
+                'Long day care', 'Kindergarten / preschool', 'Family day care',
+                'Before school care', 'After school care', 'Vacation care',
+                'Occasional care', 'Nursery',
+            ),
+            'church' => array(
+                'Weekly services', 'Community gatherings', 'Youth group',
+                'Family activities', 'Pastoral support', 'Weddings and ceremonies',
+            ),
+            'restaurant' => array(
+                'Dine-in', 'Takeaway', 'Delivery', 'Catering',
+                'Breakfast', 'Lunch', 'Dinner', 'Coffee and cake',
+            ),
         );
     }
 }
@@ -65,7 +94,11 @@ if (!function_exists('apd_site_service_options')) {
         $suggestions = apd_site_writer_service_suggestions();
         $families    = function_exists('apd_site_families_for_trades') ? apd_site_families_for_trades($trades) : array();
         if (!$families) {
-            $families = array('build');
+            $fallback = 'build';
+            if (function_exists('apd_sites_config_get')) {
+                $fallback = (string) apd_sites_config_get('default_writer_family', 'build');
+            }
+            $families = array($fallback ?: 'build');
         }
         $out = array();
         foreach ($families as $family) {
@@ -79,15 +112,60 @@ if (!function_exists('apd_site_service_options')) {
 
 if (!function_exists('apd_site_writer_trade_label')) {
     /**
-     * Human label for a trade slug, e.g. "air-conditioning" => "Air Conditioning".
+     * Natural lowercase label for a trade slug, for use in auto-written
+     * sentences. Example: "deep-tissue" => "deep tissue massage".
      */
     function apd_site_writer_trade_label(string $trade): string
     {
-        $trade = trim($trade);
-        if ('' === $trade) {
-            return 'tradie';
+        $trade = strtolower(trim($trade));
+        if ('' === $trade || 'tradie' === $trade) {
+            $label = 'tradie';
+            if (function_exists('apd_sites_config_get')) {
+                $label = (string) apd_sites_config_get('trade_fallback_label', 'tradie');
+            }
+            return $label !== '' ? $label : 'tradie';
         }
-        return ucwords(str_replace(array('-', '_'), ' ', $trade));
+        $map = array(
+            'deep-tissue'          => 'deep tissue massage',
+            'relaxation-swedish'   => 'relaxation massage',
+            'remedial'             => 'remedial massage',
+            'sports'               => 'sports massage',
+            'pregnancy'            => 'pregnancy massage',
+            'lymphatic-drainage'   => 'lymphatic drainage',
+            'thai'                 => 'thai massage',
+            'shiatsu'              => 'shiatsu',
+            'hot-stone'            => 'hot stone massage',
+            'reflexology'          => 'reflexology',
+            'myotherapy'           => 'myotherapy',
+            'aromatherapy'         => 'aromatherapy massage',
+            'chinese-tui-na'       => 'tui na',
+            'balinese'             => 'balinese massage',
+            'lomi-lomi'            => 'lomi lomi',
+            'trigger-point'        => 'trigger point therapy',
+            'cupping'              => 'cupping',
+            'mobile-home-visits'   => 'mobile massage',
+            'corporate-chair'      => 'chair massage',
+            'clinic-spa'           => 'clinic massage',
+            'air-conditioning'     => 'air conditioning',
+            'carpet-cleaning'      => 'carpet cleaning',
+            'window-cleaning'      => 'window cleaning',
+            'lawn-mowing'          => 'lawn mowing',
+            'tree-services'        => 'tree services',
+            'pool-services'        => 'pool services',
+            'appliance-repair'     => 'appliance repair',
+            'antenna-tv'           => 'antenna and TV installation',
+            'computer-repair'      => 'computer repair',
+            'pet-grooming'         => 'pet grooming',
+            'dog-walking'          => 'dog walking',
+            'car-detailing'        => 'car detailing',
+            'auto-electrician'     => 'auto electrician',
+            'web-designer'         => 'web designer',
+            'graphic-designer'     => 'graphic designer',
+        );
+        if (isset($map[$trade])) {
+            return $map[$trade];
+        }
+        return str_replace(array('-', '_'), ' ', $trade);
     }
 }
 
@@ -133,7 +211,7 @@ if (!function_exists('apd_site_writer_banks')) {
                     'Local {trade} ready to help with your next project.',
                 ),
                 'abouts' => array(
-                    '{name} is a {trade} working across {area}. We turn up when we say we will, explain your options in plain English and leave the site clean. Call for a free quote.',
+                    '{name} offers {trade} services across {area}. We turn up when we say we will, explain your options in plain English and leave the site clean. Call for a free quote.',
                     '{name} helps homes and businesses around {area} with {trade} work of every size. We keep the process simple: a clear quote, a tidy job and no surprises.',
                     'Based in {area}, {name} takes on {trade} jobs for locals who want the job done properly. Get in touch and we will talk through what you need.',
                 ),
@@ -352,6 +430,174 @@ if (!function_exists('apd_site_writer_banks')) {
                     'Reliable %s for local clients.',
                     'Dependable %s, done properly.',
                     'Straightforward %s with clear pricing.',
+                ),
+            ),
+            'massage' => array(
+                'headlines' => array(
+                    'Professional {trade} in {area}',
+                    'Calm, careful {trade} close to home',
+                    'Feel comfortable with a local {trade}',
+                    'Thoughtful {trade} for everyday wellbeing',
+                ),
+                'subs' => array(
+                    'A professional {trade} offering appointments in {area}. Get in touch to find a time that suits you.',
+                    'Remedial, relaxation and related treatments in a calm, family-friendly setting.',
+                    'Plain-English advice and a treatment plan that matches how you feel today.',
+                    'Local {trade} care in {area}, with clear pricing and a warm welcome.',
+                ),
+                'abouts' => array(
+                    '{name} offers {trade} for clients around {area}. Sessions are unhurried, professional and always non-sexual. Tell us what you need and we will talk through the options.',
+                    'Based in {area}, {name} offers {trade} for people who want careful, professional bodywork. We keep things simple: a clear chat first, then a treatment that suits you.',
+                    '{name} provides {trade} across {area}. The clinic is a calm, family-friendly space. Get in touch to book a time that works for you.',
+                ),
+                'keywords' => array(
+                    'remedial'   => 'Remedial massage focused on tight or overworked areas, at a pressure you are comfortable with.',
+                    'relax'      => 'Relaxation massage to help you unwind in a calm, professional setting.',
+                    'deep'       => 'Deeper work for stubborn tight spots, always at a pressure you can comfortably accept.',
+                    'sport'      => 'Sports massage to support training, recovery and everyday movement.',
+                    'prenatal'   => 'Gentle prenatal massage, with comfortable positioning throughout.',
+                    'pregnancy'  => 'Gentle pregnancy massage, with comfortable positioning throughout.',
+                    'lymphatic'  => 'Light lymphatic drainage in a quiet, professional setting.',
+                    'thai'       => 'Traditional Thai-style massage with stretches and measured pressure.',
+                    'shiatsu'    => 'Shiatsu-style work along the body, at a pressure that suits you.',
+                    'stone'      => 'Warm stone massage for gentle, even pressure and a calm session.',
+                    'reflexolog' => 'Reflexology focused on the feet, in a quiet treatment space.',
+                    'myotherap'  => 'Myotherapy assessment and hands-on treatment for tight or sore areas.',
+                    'aroma'      => 'Aromatherapy massage using a light, pleasant oil blend.',
+                    'mobile'     => 'Mobile visits so you can have a professional session at home or work.',
+                    'chair'      => 'Seated chair massage that is fully clothed and easy to fit into a workday.',
+                    'tui'        => 'Tui Na-style bodywork with steady, careful pressure.',
+                ),
+                'generic' => array(
+                    'Professional %s in a calm, family-friendly setting.',
+                    'Careful %s, explained in plain English first.',
+                    'A comfortable %s session at a pressure that suits you.',
+                    'Local %s with clear pricing and a warm welcome.',
+                ),
+            ),
+            'care' => array(
+                'headlines' => array(
+                    'Thoughtful {trade} in {area}',
+                    'Care you can talk through, close to home',
+                    'Supportive {trade} for families in {area}',
+                    'Local {trade}, clearly explained',
+                ),
+                'subs' => array(
+                    'Practical {trade} in {area}, with a calm welcome and a clear conversation first.',
+                    'Support that is explained in plain English, at a pace that suits you.',
+                    'Local {trade} around {area}. Get in touch to talk about what would help.',
+                    'A family-friendly {trade} service close to home.',
+                ),
+                'abouts' => array(
+                    '{name} provides {trade} in {area}. We start with a clear chat about what you need, then agree the support that fits.',
+                    'Based in {area}, {name} offers {trade} with a calm, respectful approach. Get in touch to ask about availability.',
+                    '{name} works with clients and families around {area}. Sessions and visits are planned together, with no pressure.',
+                ),
+                'keywords' => array(),
+                'generic' => array(
+                    'Professional %s, explained clearly first.',
+                    'Supportive %s for everyday needs at home or in the community.',
+                    'Local %s with a calm, family-friendly approach.',
+                ),
+            ),
+            'beauty' => array(
+                'headlines' => array(
+                    'Professional {trade} in {area}',
+                    'Calm, careful {trade} close to home',
+                    'Look after yourself with local {trade}',
+                    'Thoughtful {trade} in a friendly studio',
+                ),
+                'subs' => array(
+                    'Professional {trade} in {area}, in a clean, welcoming studio.',
+                    'Treatments explained in plain English, at a pace that suits you.',
+                    'Local {trade} close to home, with clear pricing and a warm welcome.',
+                    'A calm, family-friendly studio for everyday {trade}.',
+                ),
+                'abouts' => array(
+                    '{name} offers {trade} in {area}. The studio is a clean, welcoming space. Get in touch to book a time that works for you.',
+                    'Based in {area}, {name} provides {trade} with a careful, professional approach. Tell us what you would like and we will talk through the options.',
+                    '{name} is a local {trade} studio serving {area}. Appointments are unhurried and clearly explained.',
+                ),
+                'keywords' => array(),
+                'generic' => array(
+                    'Professional %s in a clean, welcoming studio.',
+                    'Careful %s, explained in plain English first.',
+                    'Local %s with clear pricing and a warm welcome.',
+                ),
+            ),
+            'childcare' => array(
+                'headlines' => array(
+                    'Local {trade} in {area}',
+                    'A calm, welcoming {trade} close to home',
+                    'Care for children in {area}',
+                    'Thoughtful {trade} for local families',
+                ),
+                'subs' => array(
+                    '{trade} in {area}, with a warm welcome for children and families.',
+                    'A calm, family-friendly setting. Get in touch to ask about places and days.',
+                    'Local {trade} close to home. We are happy to show you around and answer questions.',
+                    'Everyday {trade} for families in {area}.',
+                ),
+                'abouts' => array(
+                    '{name} offers {trade} in {area}. We keep things clear and welcoming for children and families. Get in touch to ask about availability.',
+                    'Based in {area}, {name} provides {trade} in a calm, family-friendly setting. Come and visit to see if we are the right fit.',
+                    '{name} welcomes families around {area}. Days, hours and what to bring are explained in plain English when you get in touch.',
+                ),
+                'keywords' => array(),
+                'generic' => array(
+                    'Local %s in a calm, family-friendly setting.',
+                    'Welcoming %s for children and families.',
+                    'Everyday %s, explained clearly when you get in touch.',
+                ),
+            ),
+            'church' => array(
+                'headlines' => array(
+                    'A welcoming {trade} in {area}',
+                    'Gather with {name}',
+                    'Community and worship in {area}',
+                    'A place to belong in {area}',
+                ),
+                'subs' => array(
+                    '{name} is a welcoming {trade} in {area}. Come as you are.',
+                    'A place for worship, community and everyday support in {area}.',
+                    'Get in touch to ask about service times and community activities.',
+                    'A friendly {trade} close to home, open to questions.',
+                ),
+                'abouts' => array(
+                    '{name} is a {trade} in {area}. We welcome visitors and locals. Get in touch to ask about service times, community activities and how to find us.',
+                    'Based in {area}, {name} offers a place to gather, worship and support one another. Everyone is welcome to come and see.',
+                    '{name} serves the community in {area}. Service times and event details are available when you get in touch.',
+                ),
+                'keywords' => array(),
+                'generic' => array(
+                    'A welcoming %s for the local community.',
+                    'Gather, worship and find support at this %s.',
+                    'A local %s, happy to answer questions about times and activities.',
+                ),
+            ),
+            'restaurant' => array(
+                'headlines' => array(
+                    'Eat well in {area}',
+                    '{name}: local {trade} in {area}',
+                    'A welcoming {trade} close to home',
+                    'Good food in {area}',
+                ),
+                'subs' => array(
+                    'A local {trade} in {area}. Get in touch to ask about hours, bookings or takeaway.',
+                    'Welcoming food and drink in {area}, with clear opening hours.',
+                    'Come in, take away, or ask about catering — we are happy to help.',
+                    'Everyday {trade} for people around {area}.',
+                ),
+                'abouts' => array(
+                    '{name} is a {trade} in {area}. We keep things straightforward: good food, a warm welcome, and hours you can check when you get in touch.',
+                    'Based in {area}, {name} serves locals and visitors. Ask about bookings, takeaway or dietary needs when you contact us.',
+                    '{name} offers {trade} for the {area} community. Get in touch to check hours and what is on the menu today.',
+                ),
+                'keywords' => array(),
+                'generic' => array(
+                    'A welcoming local %s.',
+                    'Everyday %s, with hours and bookings available when you get in touch.',
+                    'Food and drink from this local %s.',
                 ),
             ),
         );

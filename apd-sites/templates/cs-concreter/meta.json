@@ -1,0 +1,180 @@
+{
+    "id": "cs-concreter",
+    "name": "concreter",
+    "example": false,
+    "family": "",
+    "trades": [
+        "*"
+    ],
+    "thumbnail": "images/1795765092565_26536957.webp",
+    "fonts": [
+        "Poppins:wght@400;600;700"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#0b6bcb",
+        "accent2": "#084d92",
+        "muted": "#5a6b78",
+        "font": "Poppins, system-ui, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/before_and_after_concept_old_1bfe049afa624f237bf0805c4bff92a.webp",
+        "about_image": "",
+        "gallery": [
+            {
+                "image": "images/1795765092565_26536957.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795765091426_4180d895.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795765092129_d1b30103.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795765091871_8309678e.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Custom Driveways & Patios",
+                "text": "Design and install beautiful, long-lasting concrete driveways and patios that enhance your home's curb appeal and outdoor living. ",
+                "image": "images/stamped_concrete_patio_with_de_474b2b1547969efbf01b2923a39d4.webp"
+            },
+            {
+                "title": "Foundation & Slab Work",
+                "text": "We pour strong, code-compliant foundations for homes, garages, sheds, and extensions. ",
+                "image": "images/concrete_foundation_with_rebar_dbb0287d03ad0e6a24e871b8e384f.webp"
+            },
+            {
+                "title": "Concrete Resurfacing & Repair",
+                "text": "",
+                "image": "images/worker_applying_resurfacing_co_6091f9e95b06e17dfd6705d22aaec.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Precision Site Preparation",
+                "text": "",
+                "image": "images/worker_leveling_and_compacting_7856bcb81d81e82e676bea39d6a95.webp"
+            },
+            {
+                "title": "Quality Concrete Mix Design",
+                "text": "",
+                "image": "images/close_up_of_concrete_mixer_pou_45c19d1e5b21c14cc136f9e57f379.webp"
+            },
+            {
+                "title": "Expert Finishing Techniques",
+                "text": "",
+                "image": "images/concrete_finisher_using_trowel_a0ea2c9d16d2cc505c61414d6c9b2.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "concreter",
+    "category": "General",
+    "placed_app": "aussieplatform"
+}

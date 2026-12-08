@@ -1,0 +1,188 @@
+{
+    "id": "cs-fencer",
+    "name": "Fencing Contractor (ClickSites)",
+    "example": false,
+    "family": "",
+    "trades": [
+        "*"
+    ],
+    "thumbnail": "images/modern_residential_privacy_fen_62f42b8d146425d13771e7c1989c1.webp",
+    "fonts": [
+        "Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#c8a138",
+        "accent2": "#907428",
+        "muted": "#5a6b78",
+        "font": "Poppins, sans-serif, system-ui, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/modern_residential_privacy_fen_62f42b8d146425d13771e7c1989c1.webp",
+        "about_image": "images/professional_fencing_contracto_b6be5b9358a70ff55622a32158284.webp",
+        "gallery": [
+            {
+                "image": "images/ai-3A86k-editRvJJp05.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/ai-3DyrB-editYuuh5W8.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/ai-4643D-editBX7oTCS.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/ai-tX8fm.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/close_up_of_heavy_duty_galvani_82e4ad58c104eddb9e40463973501.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/ornate_wrought_iron_driveway_g_f3c2f19034959ea2fbb2fbfd4329b.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Residential Fence Installation",
+                "text": "Create a safe, private haven for your family with custom residential fences. We offer wood, vinyl, aluminium, and chain link options, professionally installed to enhance your home's curb appeal and security. Perfect for backyards, pools, and pet enclosures.",
+                "image": "images/crew_installing_a_white_vinyl_31e103c1b6102c7323230f47a9bdcb.webp"
+            },
+            {
+                "title": "Commercial and Industrial Fencing",
+                "text": "Secure your business premises with durable fencing solutions designed for high security and longevity. From chain link to ornamental steel, we provide perimeter fencing, access gates, and anti-climb features to protect your assets and control access effectively.",
+                "image": "images/tall_black_ornamental_steel_fe_357fbf493ba37e6079729dbf7ecb5.webp"
+            },
+            {
+                "title": "Custom Gates and Automation",
+                "text": "Add elegance and convenience with custom-designed gates. We craft unique driveways, walk gates, and garden gates to match your style, and can equip them with automatic openers, keypads, and smart controls for seamless entry and enhanced security.",
+                "image": "images/modern_horizontal_wood_drivewa_d7edbddc3fc02790158f017238b62.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Choose the Right Material for Your Needs",
+                "text": "From classic wood to low-maintenance vinyl and durable aluminium, each material offers unique benefits. Wood provides natural beauty and privacy, vinyl resists weathering, and aluminium offers strength without rust. Consider your climate, budget, and desired look to make the best choice for your home.",
+                "image": "images/side_by_side_comparison_of_fen_a760dc8479e101023735455652432.webp"
+            },
+            {
+                "title": "Understand Local Zoning Regulations",
+                "text": "Before installing a residential fence, check your city's height limits, setback requirements, and HOA rules. These regulations prevent costly mistakes and neighbor disputes. ",
+                "image": ""
+            },
+            {
+                "title": "Plan for Privacy and Aesthetics",
+                "text": "A residential fence should enhance curb appeal while providing the privacy you need. Consider the fence height, board spacing, and decorative elements like lattice tops or post caps. Blending style with function creates a welcoming boundary that adds value to your property and comfort to your daily life.",
+                "image": ""
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "fencer",
+    "category": "Fencing Contractor",
+    "placed_app": "aussieplatform"
+}

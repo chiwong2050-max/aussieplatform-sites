@@ -1,0 +1,188 @@
+{
+    "id": "cs-social-support-worker",
+    "name": "social support worker",
+    "example": false,
+    "family": "",
+    "trades": [
+        "*"
+    ],
+    "thumbnail": "images/warm_and_friendly_social_suppo_2ddbf23104fb1d2edfcb6f1ee3188.webp",
+    "fonts": [
+        "Poppins:wght@400;600;700"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#05a3ff",
+        "accent2": "#0475b8",
+        "muted": "#5a6b78",
+        "font": "'Open Sans', sans-serif, system-ui, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/warm_and_friendly_social_suppo_2ddbf23104fb1d2edfcb6f1ee3188.webp",
+        "about_image": "images/professional_headshot_of_a_fri_6f8b86191ad868c6147f7c0acbb03.webp",
+        "gallery": [
+            {
+                "image": "images/1796110307338_60b274f6.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796110307179_3e0eb355.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796110307739_449a803e.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796110307391_339911c0.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796110307958_eeed5b91.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796110309896_5cd18790.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Personalised Companionship Visits",
+                "text": "Enjoy regular, friendly visits at home or out in the community. We\u2019ll chat, share activities, and build a genuine connection. This service is perfect for those who feel isolated or simply want a reliable, caring person to spend time with. I\u2019ll match our time together to your interests and energy levels, ensuring every visit leaves you feeling happier and more connected.",
+                "image": "images/warm_scene_of_a_support_worker_87de42b91579ffe3cb26ace0a90f4.webp"
+            },
+            {
+                "title": "Community Access and Transport",
+                "text": "Get out and about with confidence. I\u2019ll provide safe transport and friendly support for appointments, shopping, social events, and recreational activities. Whether it\u2019s a weekly art class or a doctor\u2019s visit, I\u2019ll handle the logistics and keep you company. This service helps you stay independent and active without relying on family or struggling with public transport.",
+                "image": "images/support_worker_opening_the_car_eb88369837e93551768445f55e9ce.webp"
+            },
+            {
+                "title": "Daily Living Assistance",
+                "text": "From meal prep to light housekeeping and errands, I\u2019ll help you manage everyday tasks with dignity and ease. You stay in control\u2014I simply provide the extra pair of hands you need. This support reduces stress, keeps your home comfortable, and gives you more time and energy for the people and activities you love.",
+                "image": "images/support_worker_helping_an_elde_fd4ff6fd31d5a25ff8493e8138b1a.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Build Meaningful Social Connections",
+                "text": "Loneliness can affect health as much as smoking. I help you reconnect with hobbies, friends, and community events. Together, we\u2019ll identify activities you enjoy\u2014from art classes to coffee mornings\u2014and create a plan to get you involved. Regular social interaction boosts mood, sharpens memory, and gives your week structure and joy. You\u2019ll look forward to each visit and feel part of your community again.",
+                "image": "images/elderly_woman_and_support_work_3f154eae81fd0b6f50cb8fdbbf7f3.webp"
+            },
+            {
+                "title": "Stay Active and Engaged at Home",
+                "text": "I provide gentle encouragement and practical help to keep you active and mentally stimulated. From chair exercises and puzzles to cooking healthy meals together, we\u2019ll design a routine that fits your abilities and interests. Staying active at home builds strength, improves mood, and maintains independence. You don\u2019t have to do it alone\u2014I\u2019ll be there to motivate and support you every step of the way.",
+                "image": "images/support_worker_assisting_senio_5316675b3e2257047fd43e057ada0.webp"
+            },
+            {
+                "title": "Navigate Appointments with Confidence",
+                "text": "Medical appointments, government services, and community programs can feel overwhelming. I\u2019ll accompany you, take notes, ask questions, and help you understand your options. You\u2019ll never feel rushed or confused again. My goal is to ensure your voice is heard and your needs are met, reducing stress for you and your family. Together, we\u2019ll keep you organised and in control of your health and wellbeing.",
+                "image": "images/support_worker_sitting_beside_7ec2a26855b3817b6fab2f642c52ef.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "social-support-worker",
+    "category": "General",
+    "placed_app": "aussieplatform"
+}

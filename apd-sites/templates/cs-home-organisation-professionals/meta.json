@@ -1,0 +1,188 @@
+{
+    "id": "cs-home-organisation-professionals",
+    "name": "Home Organisation Services (ClickSites)",
+    "example": false,
+    "family": "",
+    "trades": [
+        "*"
+    ],
+    "thumbnail": "images/bright_modern_living_room_wit_4afa7b54e1507f69ada902e38a3298.webp",
+    "fonts": [
+        "Poppins:wght@400;600;700"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#0b6bcb",
+        "accent2": "#084d92",
+        "muted": "#5a6b78",
+        "font": "Poppins, system-ui, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/bright_modern_living_room_wit_4afa7b54e1507f69ada902e38a3298.webp",
+        "about_image": "",
+        "gallery": [
+            {
+                "image": "images/1796143744735_b5772176.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796143744554_b80c867e.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796143744939_73e44c2c.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796143744610_f37e3424.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796143745154_5deac949.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796143744346_81384468.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Whole-Home Decluttering",
+                "text": "We transform every room from cluttered to calm, handling sorting, purging, and organising with a system tailored to your family\u2019s habits. Feel lighter and more in control.",
+                "image": "images/professional_organiser_carryin_51b1baac7edb64d027aea39a6e966.webp"
+            },
+            {
+                "title": "Closet & Pantry Makeovers",
+                "text": "Maximise your storage with custom shelving, drawer dividers, and labelling systems that make getting ready or cooking easier and faster. Beautiful, functional spaces that stay organised.",
+                "image": "images/img-128.webp"
+            },
+            {
+                "title": "Move & Downsizing Support",
+                "text": "We help you sort, pack, and unpack with a room-by-room plan that reduces stress and ensures everything has a place in your new home. Perfect for busy movers.",
+                "image": "images/team_of_organisers_carefully_w_cad9e9657096752913a6c4987f8a5.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Declutter Every Room",
+                "text": "We start with a room-by-room assessment to identify clutter hotspots, then sort, purge, and categorise items so you only keep what serves you. Within one session, you\u2019ll notice calmer energy and easier cleaning.",
+                "image": "images/professional_organiser_helping_92dc9d8e35872075e98dcd2b35203.webp"
+            },
+            {
+                "title": "Custom Storage Solutions",
+                "text": "From custom closet systems to kitchen pantry makeovers, we design storage that fits your lifestyle and budget. Our solutions maximise vertical space and make everyday items easy to find.",
+                "image": ""
+            },
+            {
+                "title": "Maintenance Plans",
+                "text": "After your initial transformation, we offer monthly or quarterly maintenance visits to keep your home organised as life changes. We adjust systems as needed and provide ongoing accountability.",
+                "image": ""
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "home-organisation-professionals",
+    "category": "Home Organisation Services",
+    "placed_app": "aussieplatform"
+}

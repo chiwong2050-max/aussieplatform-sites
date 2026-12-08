@@ -1,0 +1,183 @@
+{
+    "id": "cs-pest-control",
+    "name": "pest control",
+    "example": false,
+    "family": "",
+    "trades": [
+        "*"
+    ],
+    "thumbnail": "images/modern_pest_control_technician_7aa4b96e2c6b2c7c94a964b91ab88.webp",
+    "fonts": [],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#f19ef2",
+        "accent2": "#ae72ae",
+        "muted": "#5a6b78",
+        "font": "system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/modern_pest_control_technician_7aa4b96e2c6b2c7c94a964b91ab88.webp",
+        "about_image": "images/professional_pest_control_team_5c4ac58b81a52111dc77771b2bea1.webp",
+        "gallery": [
+            {
+                "image": "images/1795767392877_576e2219.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795767392665_5f0a9b83.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795767393012_d5771eef.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795767393136_03d145b6.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795767392803_cbaee1cc.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Residential Pest Control",
+                "text": "Complete protection for your home against ants, spiders, roaches, rodents, and more. Our quarterly plans include interior and exterior treatments, entry point sealing, and unlimited callbacks. Perfect for busy families who want a safe, pest-free living space without the hassle of DIY methods. We use child- and pet-friendly products, ensuring your loved ones stay safe while we eliminate pests.",
+                "image": "images/pest_control_technician_treati_d5210b7fe9655a72b8e93dbac0577.webp"
+            },
+            {
+                "title": "Commercial Pest Management",
+                "text": "Tailored pest prevention for restaurants, offices, warehouses, and retail spaces. We understand the importance of compliance, reputation, and customer safety. Our discreet, scheduled services minimize disruption while effectively controlling pests. We provide detailed documentation for health inspections and audits. Industries served include food service, healthcare, and property management. Protect your business and your bottom line with proactive pest management.",
+                "image": "images/professional_pest_control_tech_23ff254efa2fe4861d3c07c8ea496.webp"
+            },
+            {
+                "title": "Emergency Pest Removal",
+                "text": "Dealing with a sudden infestation? We offer fast, same-day service for urgent pest problems like wasp nests, rodent invasions, or bed bug outbreaks. Our rapid response team arrives with targeted treatments to quickly eliminate the threat and prevent it from spreading. We assess the situation, treat the source, and provide follow-up guidance to ensure it doesn't happen again. Call us and get relief today.",
+                "image": "images/technician_carefully_removing_223cd79f9dd20c1cc1f4997e18bb3a.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Inspect and Identify All Pests",
+                "text": "We start with a thorough inspection of your property to identify pest types, entry points, and nesting areas. Our experts use advanced detection tools to uncover hidden infestations behind walls, under floors, and in attics. You receive a detailed report and a customised treatment plan that targets only the pests present, avoiding unnecessary chemical use. This pinpoint approach ensures faster elimination and prevents future invasions, saving you time and money.",
+                "image": "images/professional_pest_control_insp_cb39f132c6aff211b8f5f5527bdca.webp"
+            },
+            {
+                "title": "Targeted Treatment Methods",
+                "text": "Based on the inspection findings, we apply targeted treatments that are safe for children and pets. Options include eco-friendly baits, residual sprays, and dust applications in strategic locations. We never use one-size-fits-all chemicals; every formula is chosen for its effectiveness against the specific pest species while minimizing environmental impact. Our technicians follow strict safety guidelines, and we provide clear instructions on any necessary preparations or post-treatment precautions.",
+                "image": "images/pest_control_technician_applyi_942e41b0e723c0f0c1efc2f8d9ff0.webp"
+            },
+            {
+                "title": "Guaranteed Results and Follow-Up",
+                "text": "We stand behind our work with a service guarantee. If pests return between scheduled visits, we'll re-treat your property at no extra cost. Our follow-up inspections ensure the infestation is fully eradicated and identify any new vulnerabilities. You'll receive practical tips on sealing entry points, reducing attractants, and maintaining a pest-free environment. Our goal is not just a one-time fix but long-term peace of mind for your family.",
+                "image": "images/happy_homeowner_shaking_hands_6eef6e8a1bcd13a9a151f978cd34ea.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "pest-control",
+    "category": "General",
+    "placed_app": "aussieplatform",
+    "fc_type": "pest-control"
+}

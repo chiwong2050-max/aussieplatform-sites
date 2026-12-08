@@ -1,0 +1,177 @@
+{
+    "id": "cs-home-safety-modifications",
+    "name": "home safety modifications",
+    "example": false,
+    "family": "",
+    "trades": [
+        "*"
+    ],
+    "thumbnail": "images/professional_photograph_of_a_b_a89bd9eb9a03084e9cc033ad6424d.webp",
+    "fonts": [
+        "Oswald:wght@400;600;700"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#0b6bcb",
+        "accent2": "#084d92",
+        "muted": "#5a6b78",
+        "font": "Oswald, sans-serif, system-ui, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/professional_photograph_of_a_b_a89bd9eb9a03084e9cc033ad6424d.webp",
+        "about_image": "images/warm_and_welcoming_team_photo_f1a2d065b7b1fc1dccc014043786a4.webp",
+        "gallery": [
+            {
+                "image": "images/1796147111759_00c5febd.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796147112089_fdaf093d.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796147111330_25143f89.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Comprehensive Safety Assessment",
+                "text": "Our experts conduct a thorough evaluation of your entire home, identifying fall risks, mobility barriers, and accessibility gaps. You receive a detailed report with clear, prioritized recommendations tailored to your needs and budget, empowering you to make informed decisions.",
+                "image": "images/home_safety_specialist_in_prof_3bb46be4d54fdb0470c9db69f3390.webp"
+            },
+            {
+                "title": "Bathroom Safety Remodeling",
+                "text": "Transform your bathroom into a safe, accessible retreat. We specialize in walk-in showers, grab bar installations, non-slip flooring, and comfort-height toilets. Our accessible design blends safety with modern aesthetics, helping you maintain independence and dignity.",
+                "image": "images/beautiful_walk_in_shower_with_64bbe12f44cba9deaa23e680f5974e.webp"
+            },
+            {
+                "title": "Mobility & Access Installation",
+                "text": "From stairlifts and ramps to widened doorways and handrails, we provide end-to-end installation of mobility aids. Our team customizes each solution to your home's layout and your specific mobility needs, ensuring seamless integration and reliable performance.",
+                "image": "images/close_up_of_a_sleek_brushed_ni_4394104bc99fff9e1006f740f5e27.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Identify Hidden Fall Risks",
+                "text": "Our experts conduct a room-by-room evaluation, examining lighting, flooring, stairs, and bathroom areas to uncover potential hazards you may not notice. We then provide a prioritized report with clear recommendations, so you understand exactly which modifications will have the greatest impact on safety and independence.",
+                "image": "images/professional_home_safety_inspe_9db6e8288d810d089ab0e13b70551.webp"
+            },
+            {
+                "title": "Create a Customised Safety Plan",
+                "text": "Based on your assessment, we develop a tailored modification plan that fits your budget and lifestyle. Whether you need simple grab bar installations or a complete accessibility overhaul, we guide you through every option, ensuring you make informed decisions that enhance comfort and prevent accidents.",
+                "image": "images/consultant_reviewing_a_detaile_abca1880ced9df4f55057e1cf39c5.webp"
+            },
+            {
+                "title": "Understand Your Home's Unique Needs",
+                "text": "Every home and resident is different. We consider mobility levels, daily routines, and future needs to design solutions that evolve with you. Our assessments include recommendations for both immediate fixes and long-term planning, giving you confidence that your home will remain safe and accessible for years to come.",
+                "image": "images/occupational_therapist_and_sen_5b125d178627984e387219e24d465.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "home-safety-modifications",
+    "category": "General",
+    "placed_app": "aussieplatform",
+    "fc_type": "home-safety-modifications"
+}

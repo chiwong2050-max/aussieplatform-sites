@@ -1,0 +1,184 @@
+{
+    "id": "cs-home-maintenance",
+    "name": "Home Maintenance Services (ClickSites)",
+    "example": false,
+    "family": "",
+    "trades": [
+        "*"
+    ],
+    "thumbnail": "images/professional_technician_in_cle_3da365aa2e556afce1ac9cc94b19a.webp",
+    "fonts": [
+        "Montserrat:wght@400;600;700"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#0b6bcb",
+        "accent2": "#084d92",
+        "muted": "#5a6b78",
+        "font": "system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/professional_technician_in_cle_3da365aa2e556afce1ac9cc94b19a.webp",
+        "about_image": "",
+        "gallery": [
+            {
+                "image": "images/1796143344072_74e6e1f3.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796143344580_7b57f6de.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796143344009_728115c1.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796143343954_190ca93b.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796143344238_e08dc19f.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Seasonal Maintenance Plans",
+                "text": "Customised quarterly visits covering HVAC, plumbing, electrical, and exterior checks. You get a detailed report, priority scheduling, and discounts on repairs. Perfect for busy homeowners who want hands-off care.",
+                "image": "images/img-010.webp"
+            },
+            {
+                "title": "Emergency Repair Services",
+                "text": "24/7 rapid response for plumbing leaks, electrical outages, and heating failures. Our vans are fully stocked, and our team arrives on time to restore your home's comfort and safety quickly, minimizing damage and stress.",
+                "image": "images/img-055.webp"
+            },
+            {
+                "title": "Home Safety Inspections",
+                "text": "Comprehensive evaluation of your home's structural, electrical, plumbing, and fire safety systems. We provide a prioritized action plan with clear recommendations and photos. Ideal for new homeowners or before major renovations.",
+                "image": "images/inspector_using_thermal_imagin_559ace5affa28a07eac9484ef7665.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Seasonal HVAC Tune-Ups",
+                "text": "Regular heating and cooling maintenance can lower energy bills by up to 15% and extend equipment life. Our technicians clean coils, check refrigerant, calibrate thermostats, and replace filters to ensure your system runs efficiently all year long.",
+                "image": "images/hvac_technician_inspecting_out_5f7b8b6fbc3211bcffaeb38926cf7.webp"
+            },
+            {
+                "title": "Plumbing & Leak Prevention",
+                "text": "Hidden leaks can cause major water damage and mold. We inspect pipes, water heaters, and fixtures, address slow drains, and install leak detectors. Proactive care prevents surprise plumbing emergencies and saves thousands in repairs.",
+                "image": ""
+            },
+            {
+                "title": "Electrical Safety Checks",
+                "text": "Faulty wiring causes over 50,000 home fires each year. test outlets, inspect panels, and replace outdated components to keep your family safe. We also upgrade smart home devices and energy-efficient lighting.",
+                "image": "images/electrician_testing_electrical_c5623a58ab43e8e9351ea795aa0be.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "home-maintenance",
+    "category": "Home Maintenance Services",
+    "placed_app": "aussieplatform"
+}

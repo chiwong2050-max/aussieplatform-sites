@@ -1,0 +1,185 @@
+{
+    "id": "cs-grocery-shopping-assistants",
+    "name": "grocery shopping assistants",
+    "example": false,
+    "family": "",
+    "trades": [
+        "*"
+    ],
+    "thumbnail": "images/professional_personal_grocery_369f7a4b90ee60460104cbcc88707a.webp",
+    "fonts": [
+        "Oswald:wght@400;600;700"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#0b6bcb",
+        "accent2": "#084d92",
+        "muted": "#5a6b78",
+        "font": "Oswald, sans-serif, system-ui, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/professional_personal_grocery_369f7a4b90ee60460104cbcc88707a.webp",
+        "about_image": "images/friendly_professional_grocery_011b2a52a1f448a7704033c44c3808.webp",
+        "gallery": [
+            {
+                "image": "images/1795954979951_1464b04e.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795954980234_d9aeea64.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795954980120_55176590.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795954979401_74018e5d.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795954979680_c4e3a798.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Weekly Grocery Runs",
+                "text": "Set a recurring schedule and let us handle your weekly shopping. We'll shop your preferred stores, stick to your budget, and deliver at a time that works for you. Perfect for families and busy professionals who want fresh groceries without the hassle.",
+                "image": "images/professional_grocery_assistant_dcf80bee935d67c27bd800e3d43d7.webp"
+            },
+            {
+                "title": "Same-Day Emergency Shops",
+                "text": "Forgot an ingredient? Unexpected guests? Need a last-minute meal? Our quick-response assistants can pick up a few items or do a full shop and deliver within hours. You focus on cooking, we handle the store run.",
+                "image": "images/assistant_quickly_selecting_a_6f6ee30dac1bf7c9106b827dbdfa39.webp"
+            },
+            {
+                "title": "Specialty & Dietary Shopping",
+                "text": "Gluten-free, organic, keto, vegan, or allergen-safe\u2014we shop for your specific needs. Our assistants are trained to read labels, understand cross-contamination, and find specialty items across multiple stores. You get safe, compliant groceries without guesswork.",
+                "image": "images/close_up_of_hands_holding_a_sh_42919cd671339dbad719d6d661525.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "From List to Cart",
+                "text": "We take your handwritten list, notes, or dietary preferences and turn them into a precise shopping plan. Our assistants navigate stores efficiently, compare prices, check expiration dates, and select the freshest produce. You get exactly what you requested\u2014no impulse buys, no forgotten items.",
+                "image": "images/professional_grocery_shopper_w_ae6782874400232b3ee13d1ca7aea.webp"
+            },
+            {
+                "title": "Shop Any Store You Prefer",
+                "text": "Whether it's a local farmer's market, big-box retailer, or specialty health food store, our assistants shop where you trust. We adapt to each store's layout and inventory, ensuring your preferred brands and organic options are always prioritized. Your dietary needs, budget, and preferences guide every choice.",
+                "image": "images/assistant_pushing_grocery_cart_3f1ee2cd4bf91344343abd201b739.webp"
+            },
+            {
+                "title": "Delivery with a Personal Touch",
+                "text": "We don't just drop bags at your door. Our assistants unpack and organise groceries if requested, check for damage, and send you a photo receipt. We handle substitutions thoughtfully and communicate any issues before checkout, so there are no surprises when your order arrives.",
+                "image": "images/professional_grocery_assistant_071d0843c3f2837a0b4697da3c99a.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "grocery-shopping-assistants",
+    "category": "General",
+    "placed_app": "aussieplatform",
+    "fc_type": "grocery-shopping-assistants"
+}

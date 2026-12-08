@@ -1,0 +1,184 @@
+{
+    "id": "cs-furniture-removalist-moving-services",
+    "name": "furniture removalist moving services",
+    "example": false,
+    "family": "",
+    "trades": [
+        "*"
+    ],
+    "thumbnail": "images/professional_movers_carefully_45ec913e7c48d952f95374cbb4f053.webp",
+    "fonts": [
+        "Literata:wght@400;600;700"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#c2f96e",
+        "accent2": "#8cb34f",
+        "muted": "#5a6b78",
+        "font": "Literata, serif, system-ui, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/professional_movers_carefully_45ec913e7c48d952f95374cbb4f053.webp",
+        "about_image": "images/friendly_team_of_professional_1d28f2add5123e8dbfeab7ba9a4f0c.webp",
+        "gallery": [
+            {
+                "image": "images/1795788578198_f6512b00.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795788577878_4b065bc3.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795788578395_06e5fe91.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795788577984_b32b677b.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795788578056_7d77cc8e.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Safe Furniture Disassembly and Reassembly",
+                "text": "We carefully take apart beds, tables, and shelving units, labeling every screw and part, then rebuild them at your new location. No missing hardware, no guesswork.",
+                "image": "images/img-010.webp"
+            },
+            {
+                "title": "White-Glove Packing Services",
+                "text": "Our trained packers wrap every item, from glassware to large artwork, using premium materials. We handle it all so you don't have to lift a finger before moving day.",
+                "image": "images/professional_packer_wrapping_a_4fb8854e7f13b1c159120cd90b118.webp"
+            },
+            {
+                "title": "Responsible Furniture Removal",
+                "text": "We responsibly dispose of unwanted furniture through recycling, donation, or disposal. You get a clutter-free space while helping the environment.",
+                "image": "images/movers_loading_old_furniture_o_80236f65f9ed34054154ae47c5b43.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Protect All Items",
+                "text": "We wrap furniture in thick moving blankets and secure straps to prevent scratches and dents during transit. Our team disassembles large pieces and labels parts for easy reassembly at your new home.",
+                "image": "images/close_up_of_mover_s_hands_care_0c5dac949e332b5c4cba2cc44d9e9.webp"
+            },
+            {
+                "title": "Efficient Loading and Transport",
+                "text": "Our moving trucks are equipped with tie-down rails and lift gates for safe, stable transport. We plan the loading order to maximize space and minimize shifting, ensuring everything arrives in one piece.",
+                "image": "images/moving_truck_interior_neatly_l_00567e49facadfb6fa8dbc9835231.webp"
+            },
+            {
+                "title": "Transparent Pricing",
+                "text": "Get a clear, upfront quote with no hidden fees. We assess your inventory and provide a fixed price before moving day, so you know exactly what to expect and can budget with confidence.",
+                "image": ""
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "furniture-removalist-moving-services",
+    "category": "General",
+    "placed_app": "aussieplatform"
+}

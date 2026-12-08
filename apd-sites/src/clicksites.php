@@ -345,6 +345,7 @@ h3 { font-size: 1.2rem; }
 .apd-topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 62px; }
 .apd-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: inherit; text-decoration: none; }
 .apd-logo { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; }
+.apd-logo-text { display: inline-block; max-width: 16em; font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .apd-call {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
   border-radius: 999px; background: var(--apd-accent); color: #fff; font-weight: 600; text-decoration: none;
@@ -562,8 +563,8 @@ if (!function_exists('apd_site_cs_markup')) {
 
         $html .= '<header class="apd-topbar"><div class="apd-wrap apd-topbar-inner">'
             . '<a class="apd-brand" href="#top">'
-            . '{{#if logo}}<img class="apd-logo" src="{{logo}}" alt="" width="40" height="40" loading="lazy">{{/if}}'
-            . '<span>{{business_name}}</span></a>'
+            . '{{#if logo}}<img class="apd-logo" src="{{logo}}" alt="" width="40" height="40" loading="lazy"><span>{{business_name}}</span>{{else}}<span class="apd-logo-text">{{business_name}}</span>{{/if}}'
+            . '</a>'
             . '<a class="apd-call" href="tel:{{phone}}">Call {{phone}}</a>'
             . '</div></header>';
 

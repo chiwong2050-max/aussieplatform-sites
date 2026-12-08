@@ -1,0 +1,184 @@
+{
+    "id": "cs-greenscape-garden-lawn-care",
+    "name": "Beauty (ClickSites)",
+    "example": false,
+    "family": "",
+    "trades": [
+        "beauty"
+    ],
+    "thumbnail": "images/beautifully_manicured_suburban_c8c3b785e5ba3a0aa68f2349b56f8.webp",
+    "fonts": [
+        "Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#ff6f45",
+        "accent2": "#b85032",
+        "muted": "#5a6b78",
+        "font": "Poppins, system-ui, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/beautifully_manicured_suburban_c8c3b785e5ba3a0aa68f2349b56f8.webp",
+        "about_image": "images/professional_landscaping_team_22906478121feddd9c3f3a81f568d9.webp",
+        "gallery": [
+            {
+                "image": "images/1796030182343_606aeca7.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796030182078_e0976834.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796030183162_d56ed1d4.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796030182857_809c8e64.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796030182739_3c582676.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Lush Lawn Maintenance",
+                "text": "Our comprehensive lawn care program includes scheduled mowing, fertilization, weed control, and aeration to keep your turf thick, green, and healthy. Perfect for busy homeowners who want a beautiful lawn without the weekend work, ensuring your property always looks its best.",
+                "image": "images/professional_lawn_mower_cuttin_0d5d06f5fbe0dc1629f30fab15e6e.webp"
+            },
+            {
+                "title": "Custom Garden Design & Build",
+                "text": "From concept to installation, we create stunning garden spaces that reflect your style and thrive in your environment. Includes plant selection, hardscaping, lighting, and irrigation. Whether you want a colorful flower bed or a complete backyard oasis, we handle every detail.",
+                "image": "images/beautifully_designed_residenti_2c142800b6820e6c4bd8f55aaa9da.webp"
+            },
+            {
+                "title": "Seasonal Cleanup & Property Care",
+                "text": "Keep your property looking its best all year with our spring and fall cleanups, leaf removal, pruning, and winterization services. We handle the heavy lifting and seasonal transitions, protecting your landscape investment and ensuring a neat, healthy outdoor space every season.",
+                "image": "images/team_of_landscapers_performing_25be02606d2abe506e74032cbabd4.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Customised Fertilization Plans",
+                "text": "We analyze your soil and grass type to create a fertilization schedule that delivers the right nutrients at the right time. This promotes deep root growth, rich colour, and resistance to weeds, pests, and disease\u2014keeping your grass thick and resilient through every season.",
+                "image": "images/close_up_of_a_professional_app_7cf2c2cf017db73f4a2f1dfa63574.webp"
+            },
+            {
+                "title": "Smart Irrigation Solutions",
+                "text": "Proper watering is key to a healthy lawn, but overwatering wastes resources. We design and install efficient irrigation systems with smart controllers that adjust to weather and soil moisture, ensuring your lawn gets exactly what it needs\u2014no more, no less\u2014while reducing your water bill.",
+                "image": "images/modern_smart_irrigation_system_3ddb30040c22b24204032fa816d68.webp"
+            },
+            {
+                "title": "Weed and Pest Control",
+                "text": "Unwanted weeds and pests can quickly ruin a beautiful lawn. Our targeted, eco-friendly treatments eliminate common invaders like crabgrass, dandelions, and grubs without harming your family, pets, or beneficial organisms. Regular monitoring keeps problems from coming back.",
+                "image": "images/professional_in_protective_gea_f6d34202670459966ff58d8ae1358.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "greenscape-garden-lawn-care",
+    "category": "Beauty",
+    "placed_app": "aussieplatform"
+}

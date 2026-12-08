@@ -1,0 +1,182 @@
+{
+    "id": "cs-disability-support-services",
+    "name": "Disability Support Services (ClickSites)",
+    "example": false,
+    "family": "",
+    "trades": [
+        "*"
+    ],
+    "thumbnail": "images/professional_caregiver_assisti_fe74ce7054e61d680ac5495facc73.webp",
+    "fonts": [],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#f19ef2",
+        "accent2": "#ae72ae",
+        "muted": "#5a6b78",
+        "font": "system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/professional_caregiver_assisti_fe74ce7054e61d680ac5495facc73.webp",
+        "about_image": "images/diverse_team_of_disability_sup_6d969a281988e0f893dfe5c63470d.webp",
+        "gallery": [
+            {
+                "image": "images/1795839909374_47485925.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795839910177_61614e56.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795839909731_c4edfb24.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795839910016_a48f8799.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795839909587_60555f02.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "In-Home Personal Care",
+                "text": "Assistance with daily personal tasks like showering, dressing, and medication management\u2014delivered with dignity and respect in the comfort of your home.",
+                "image": "images/support_worker_respectfully_as_7d80e84ee1f944dd1a32f82cb49d6.webp"
+            },
+            {
+                "title": "Community Access Support",
+                "text": "Get out and about with confidence. We help you attend appointments, go shopping, visit friends, or explore new places, providing transport and companionship.",
+                "image": "images/support_worker_and_client_walk_b706dd4ff3e1c01efba0609594f0f.webp"
+            },
+            {
+                "title": "Respite and Family Support",
+                "text": "We give family carers a well-deserved break by providing reliable, skilled care for your loved one. Enjoy peace of mind knowing they're in good hands.",
+                "image": "images/support_worker_engaging_with_c_50ece7fe17f8466ce1382ae58afd8.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Qualified and Compassionate Team",
+                "text": "Our support workers receive ongoing training in disability awareness, positive behaviour support, and manual handling. We match you with workers who share your interests and respect your routines, building trust and consistency.",
+                "image": "images/support_worker_and_client_enga_0ddca4b7e30b733b53a52951ad4fd.webp"
+            },
+            {
+                "title": "Safe and Reliable Care",
+                "text": "We prioritise your safety with thorough background checks, clear communication, and reliable scheduling. Our team follows strict protocols while maintaining a warm, personable approach, so you can feel secure in your own home.",
+                "image": "images/support_worker_assisting_clien_e3096b3121e990349c34f2d709ad6.webp"
+            },
+            {
+                "title": "Multilingual Support Available",
+                "text": "We understand the importance of clear communication. Our team includes workers who speak multiple languages, ensuring you and your family can express your needs in the language you're most comfortable with.",
+                "image": "images/diverse_support_workers_in_a_t_0e09893b547b82475eb47d273c8bd.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "disability-support-services",
+    "category": "Disability Support Services",
+    "placed_app": "aussieplatform"
+}

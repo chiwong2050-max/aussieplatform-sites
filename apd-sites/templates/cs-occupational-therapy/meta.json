@@ -1,0 +1,188 @@
+{
+    "id": "cs-occupational-therapy",
+    "name": "Massage (ClickSites)",
+    "example": false,
+    "family": "",
+    "trades": [
+        "massage"
+    ],
+    "thumbnail": "images/bright_modern_occupational_the_fd2647573c3e1dedadb93e424efad.webp",
+    "fonts": [
+        "Montserrat:wght@400;600;700"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#0b6bcb",
+        "accent2": "#084d92",
+        "muted": "#5a6b78",
+        "font": "system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/bright_modern_occupational_the_fd2647573c3e1dedadb93e424efad.webp",
+        "about_image": "images/professional_team_of_diverse_o_5e0ab8791568f72af189e844f2a29.webp",
+        "gallery": [
+            {
+                "image": "images/1796037218581_3ec36b05.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796037218929_47b7937b.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796037218647_21bbd15b.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796037219593_2ee550b5.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796037218428_13d295d1.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796037218788_1d23d435.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Regain Daily Living Skills",
+                "text": "Our personalized therapy helps you master essential tasks like dressing, cooking, bathing, and using technology. We break down each activity into achievable steps, building your strength, coordination, and confidence for complete independence at home and in your community.",
+                "image": "images/occupational_therapist_helping_4acc13b980336f992eb1557207337.webp"
+            },
+            {
+                "title": "Improve Workplace Ergonomics and Function",
+                "text": "We assess your work environment and physical abilities to prevent injury and boost productivity. Our recommendations include ergonomic adjustments, body mechanics training, and energy conservation strategies to help you work comfortably and efficiently, reducing pain and absenteeism. Ideal for office and industrial settings.",
+                "image": "images/ergonomic_workspace_assessment_dc9b09a560da6f82fe9e3d4ecf95f.webp"
+            },
+            {
+                "title": "Support for Sensory and Cognitive Challenges",
+                "text": "For those with autism, ADHD, dementia, or brain injury, our sensory integration and cognitive rehabilitation programs improve attention, memory, and emotional regulation. We use evidence-based activities to help you navigate daily life with greater ease, focus, and self-control.",
+                "image": "images/therapist_using_sensory_integr_5256ff53c32c43df1896319636c17.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Our Holistic Approach to Care",
+                "text": "We evaluate your physical, cognitive, and emotional needs to create a personalized therapy plan that addresses the root causes of your challenges, not just symptoms, ensuring sustainable progress and improved quality of life. You will receive one-on-one attention from a dedicated therapist who adjusts your plan as you improve, using evidence-based activities that translate directly to real-world independence.",
+                "image": "images/occupational_therapist_conduct_294801ef03e8f7fe19cb4b2f5c001.webp"
+            },
+            {
+                "title": "Who We Help",
+                "text": "From children with developmental delays to adults recovering from injury or managing chronic conditions, our services support people of all ages. We help you overcome sensory processing issues, regain fine motor skills, and build confidence in daily tasks like dressing, cooking, and working.",
+                "image": "images/diverse_group_of_clients_of_di_f645721493cbdec1b959505449f5d.webp"
+            },
+            {
+                "title": "What to Expect on Your First Visit",
+                "text": "Your initial evaluation includes a thorough discussion of your goals, a functional assessment, and collaboration to outline a clear treatment roadmap. We prioritize your comfort and answer all questions so you feel informed and empowered from day one, and no referral is needed in most cases.",
+                "image": "images/occupational_therapist_greetin_0d012e2b897ae769eed8e3fe3c3c1.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "occupational-therapy",
+    "category": "Massage",
+    "placed_app": "aussieplatform"
+}

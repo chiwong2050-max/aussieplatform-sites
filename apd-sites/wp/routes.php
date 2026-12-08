@@ -4,6 +4,10 @@
  *
  * Owner flow:  /my-site/<listing_id>/            (7 steps, one screen each)
  * Public page: /site/<slug>/                    (rendered when live + approved)
+ * Language:    /site/<slug>/<lang>/             (stored translations, no runtime API)
+ * FAQ:         /site/<slug>/faq/ and /site/<slug>/<lang>/faq/
+ * Designs:     /website-designs/ and /website-designs/<slug>/  (landing pages)
+ * Plans:       /website-builder/pricing/                     (admin-only until 2 Dec)
  *
  * The directory core (zz-apd-core.php) exposes a listing as a database row
  * object: $l->id, $l->user_id, $l->name, $l->trades (comma separated),
@@ -73,10 +77,88 @@ if (!function_exists('apd_sites_step_url')) {
     }
 }
 
-if (!function_exists('apd_sites_live_url')) {
-    function apd_sites_live_url(string $slug): string
+if (!function_exists('apd_sites_sample_preview_url')) {
+    /**
+     * Design preview on the existing owner path. Query argument only; no new
+     * public route and nothing added to sitemaps.
+     *
+     * The argument is named "sample" because WordPress already reserves
+     * "preview" and redirect_canonical would strip it.
+     */
+    function apd_sites_sample_preview_url(int $listing_id, string $template): string
     {
-        return home_url('/site/' . $slug . '/');
+        return add_query_arg(array('sample' => $template), apd_sites_owner_url($listing_id));
+    }
+}
+
+if (!function_exists('apd_sites_live_url')) {
+    function apd_sites_live_url(string $slug, string $lang = '', string $page = ''): string
+    {
+        $path = '/site/' . $slug . '/';
+        $lang = strtolower(trim($lang));
+        if (function_exists('apd_sites_i18n_normalize')) {
+            $norm = apd_sites_i18n_normalize($lang);
+            $lang = ('' !== $lang && 'en' !== $norm) ? $norm : '';
+        } elseif ('en' === $lang) {
+            $lang = '';
+        }
+        if ('' !== $lang) {
+            $path .= $lang . '/';
+        }
+        if ('faq' === $page) {
+            $path .= 'faq/';
+        }
+        return home_url($path);
+    }
+}
+
+if (!function_exists('apd_sites_hreflang_map')) {
+    /**
+     * hreflang URLs for a generated page, including x-default (the English URL).
+     *
+     * @return array<string,string>
+     */
+    function apd_sites_hreflang_map(string $slug, string $page, bool $multilang): array
+    {
+        $map = array();
+        $en  = apd_sites_live_url($slug, '', $page);
+        $en_locale = 'en-AU';
+        if (function_exists('apd_sites_config_get')) {
+            $override = trim((string) apd_sites_config_get('locale_en', ''));
+            if ('' !== $override) {
+                $en_locale = $override;
+            }
+        }
+        $map[$en_locale]  = $en;
+        $map['x-default'] = $en;
+        if (!$multilang || !function_exists('apd_sites_i18n_languages')) {
+            return $map;
+        }
+        foreach (apd_sites_i18n_languages() as $code => $meta) {
+            if ('en' === $code) {
+                continue;
+            }
+            $locale = isset($meta[1]) ? (string) $meta[1] : $code;
+            $map[$locale] = apd_sites_live_url($slug, $code, $page);
+        }
+        return $map;
+    }
+}
+
+if (!function_exists('apd_sites_switcher_urls')) {
+    /**
+     * @return array<string,string> catalog code => url
+     */
+    function apd_sites_switcher_urls(string $slug, string $page, bool $multilang): array
+    {
+        $urls = array('en' => apd_sites_live_url($slug, '', $page));
+        if (!$multilang || !function_exists('apd_sites_content_langs')) {
+            return $urls;
+        }
+        foreach (apd_sites_content_langs() as $code) {
+            $urls[$code] = apd_sites_live_url($slug, $code, $page);
+        }
+        return $urls;
     }
 }
 
@@ -117,6 +199,14 @@ if (!function_exists('apd_sites_template_url')) {
     function apd_sites_template_url(string $id): string
     {
         $id = basename($id);
+        // Template images are published under wp-content/apd-sites-assets/
+        // because mu-plugins is not publicly readable (403).
+        if (function_exists('apd_sites_public_assets_url')) {
+            $base = apd_sites_public_assets_url();
+            if ('' !== $base) {
+                return rtrim($base, '/') . '/' . $id;
+            }
+        }
         if (defined('WPMU_PLUGIN_URL')) {
             return rtrim(WPMU_PLUGIN_URL, '/') . '/apd-sites/templates/' . $id;
         }
@@ -134,6 +224,29 @@ if (!function_exists('apd_sites_now')) {
             }
         }
         return time();
+    }
+}
+
+
+if (!function_exists('apd_sites_clear_wp_404')) {
+    /**
+     * /my-site/ and /site/ are not WordPress pages, so WP marks the request
+     * 404 before template_redirect. Reset that so preview and live pages
+     * return HTTP 200 when the plugin is going to render them.
+     */
+    function apd_sites_clear_wp_404(): void
+    {
+        if (function_exists('status_header')) {
+            status_header(200);
+        } elseif (function_exists('http_response_code')) {
+            http_response_code(200);
+        }
+        if (isset($GLOBALS['wp_query']) && is_object($GLOBALS['wp_query'])) {
+            $GLOBALS['wp_query']->is_404 = false;
+        }
+        if (function_exists('header')) {
+            header('Content-Type: text/html; charset=utf-8');
+        }
     }
 }
 
@@ -228,7 +341,7 @@ if (!function_exists('apd_sites_insert_report')) {
             'user_id'     => $user_id,
             'reason'      => 'Site review',
             'type'        => 'Site review',
-            'details'     => 'A tradie mini-website was submitted for review.',
+            'details'     => (function_exists('apd_sites_config_get') ? (string) apd_sites_config_get('review_reason', 'A tradie mini-website was submitted for review.') : 'A tradie mini-website was submitted for review.'),
             'ip'          => $ip,
             'status'      => 'open',
             'created'     => $now,
@@ -269,10 +382,10 @@ if (!function_exists('apd_sites_detail_fields')) {
             array('key' => 'suburb',        'label' => 'Suburb',          'type' => 'text',     'required' => false, 'max' => 60),
             array('key' => 'state',         'label' => 'State',           'type' => 'text',     'required' => false, 'max' => 20),
             array('key' => 'service_area',  'label' => 'Service area',    'type' => 'text',     'required' => false, 'max' => 120),
-            array('key' => 'abn',           'label' => 'ABN',             'type' => 'text',     'required' => false, 'max' => 20),
-            array('key' => 'licence',       'label' => 'Licence number',  'type' => 'text',     'required' => false, 'max' => 60),
-            array('key' => 'logo',          'label' => 'Logo URL',        'type' => 'url',      'required' => false, 'max' => 240),
-            array('key' => 'hours',         'label' => 'Opening hours',   'type' => 'text',     'required' => false, 'max' => 120),
+            array('key' => 'abn',           'label' => 'ABN (optional)',            'type' => 'text', 'required' => false, 'max' => 20,  'hint' => 'Your 11-digit business number, if you have one.'),
+            array('key' => 'licence',       'label' => 'Licence number (optional)', 'type' => 'text', 'required' => false, 'max' => 60,  'hint' => 'Your trade licence number, if you need one for your work.'),
+            array('key' => 'logo',          'label' => 'Your logo (optional)',      'type' => 'logo', 'required' => false, 'max' => 400),
+            array('key' => 'hours',         'label' => 'Opening hours (optional)',  'type' => 'text', 'required' => false, 'max' => 120, 'hint' => 'For example: Mon–Fri 7am–5pm. Leave blank if you would rather say on the phone.'),
         );
     }
 }
@@ -318,6 +431,7 @@ if (!function_exists('apd_sites_collect')) {
                     $out[$key] = apd_site_clean_email($value);
                     break;
                 case 'url':
+                case 'logo':
                     $out[$key] = apd_site_clean_url($value);
                     break;
                 case 'tel':
@@ -349,6 +463,12 @@ if (!function_exists('apd_sites_prefill')) {
                 $suburb = (string) ($sub->name ?? '');
                 $state  = (string) ($sub->state ?? '');
             }
+        }
+        if ('' === $suburb && !empty($listing->suburb)) {
+            $suburb = (string) $listing->suburb;
+        }
+        if ('' === $state && !empty($listing->state)) {
+            $state = (string) $listing->state;
         }
         $logo = '';
         if (!empty($listing->logo_id) && function_exists('wp_get_attachment_image_url')) {
@@ -451,6 +571,7 @@ if (!function_exists('apd_sites_wizard_css')) {
     function apd_sites_wizard_css(): string
     {
         return '<style>'
+            . (function_exists('apd_sites_affiliate_hide_css') ? apd_sites_affiliate_hide_css() : '')
             . '.apd-sites-wizard{max-width:780px;margin:0 auto}'
             . '.apd-steps{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none;font-size:13px}'
             . '.apd-steps li{padding:4px 10px;border-radius:999px;background:#eef0f3;color:#4b5563}'
@@ -460,15 +581,26 @@ if (!function_exists('apd_sites_wizard_css')) {
             . '.apd-field{display:block;margin:0 0 12px}'
             . '.apd-field>span{display:block;font-weight:600;margin:0 0 4px}'
             . '.apd-field input,.apd-field textarea{width:100%;padding:12px;border:1px solid #d1d5db;border-radius:10px;font:inherit;box-sizing:border-box}'
+            . '.apd-hint{margin:6px 0 0;color:#6b7280;font-size:13px;font-weight:400;line-height:1.4}'
+            . '.apd-logo-preview{display:flex;align-items:center;gap:12px;margin:8px 0}'
+            . '.apd-logo-preview img{width:64px;height:64px;object-fit:contain;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:8px}'
+            . '.apd-logo-preview label{font-weight:500;margin:0}'
             . '.apd-actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}'
             . '.apd-actions button,.apd-actions .btn{min-height:48px;padding:12px 20px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;border:0}'
             . '.apd-actions .apd-primary{background:var(--c);color:#fff}'
             . '.apd-designs{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}'
             . '.apd-design{border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;background:#fff}'
-            . '.apd-design img{display:block;width:100%;height:140px;object-fit:cover;background:#f3f4f6}'
+            . '.apd-design img,.apd-design .apd-thumb{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top center;background:#e8eef4;min-height:140px}'
+            . '.apd-design .apd-thumb{box-sizing:border-box;padding:16px;color:#1f4b73;font-weight:700;display:flex;align-items:flex-end}'
             . '.apd-design .bd{padding:10px}'
             . '.apd-design h2{font-size:16px;margin:0 0 6px}'
-            . '.apd-badge{display:inline-block;font-size:12px;background:#eef2ff;color:#3730a3;border-radius:999px;padding:2px 8px}'
+            . '.apd-design a.apd-thumb-link{display:block;color:inherit;text-decoration:none}'
+            . '.apd-design a.apd-thumb-link:focus-visible{outline:3px solid var(--c);outline-offset:2px}'
+            . '.apd-design .apd-card-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}'
+            . '.apd-design .apd-card-actions a{min-height:44px;padding:10px 14px;border-radius:10px;font:inherit;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}'
+            . '.apd-design .apd-card-actions .apd-primary{background:var(--c);color:#fff}'
+            . '.apd-design .apd-card-actions .apd-secondary{background:#fff;color:#1f2937;border:1px solid #d1d5db}'
+            . '.apd-badge{display:inline-block;font-size:12px;background:#eef2ff;color:#3730a3;border-radius:999px;padding:2px 8px}.apd-style{display:block;margin:0 0 8px;color:#475569;font-size:13px;line-height:1.35;font-weight:500}'
             . '.apd-error{color:#b91c1c;font-size:13px;font-weight:600}'
             . '.apd-errors{color:#b91c1c;margin:0 0 12px}'
             . '.apd-checks{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));margin:0 0 16px}'
@@ -505,7 +637,7 @@ if (!function_exists('apd_sites_wizard_nav')) {
     {
         $out = '<ul class="apd-steps">';
         foreach (apd_sites_wizard_steps() as $n => $label) {
-            $out .= '<li' . ($n === $step ? ' class="on"' : '') . '>' . ($n === $step ? '' : $n . '. ') . esc_html($label) . '</li>';
+            $out .= '<li' . ($n === $step ? ' class="on"' : '') . '>' . ($n === $step ? '' : $n . '. ') . esc_html(apd_sites_t($label)) . '</li>';
         }
         return $out . '</ul>';
     }
@@ -517,10 +649,24 @@ if (!function_exists('apd_sites_begin')) {
      */
     function apd_sites_begin(string $title, int $step, string $body, string $desc, string $back = ''): void
     {
-        $html = apd_sites_wizard_css() . '<div class="apd-sites-wizard">'
+        $title = apd_sites_t($title);
+        $desc  = apd_sites_t($desc);
+        $html  = apd_sites_wizard_css() . apd_sites_i18n_boot_script()
+            . '<div class="apd-sites-wizard" lang="' . esc_attr(apd_sites_i18n_locale()) . '" dir="' . esc_attr(apd_sites_i18n_dir()) . '" translate="no">'
             . apd_sites_wizard_nav($step)
-            . '<h1>' . esc_html($title) . '</h1>'
-            . $body . '</div>';
+            . '<h1>' . esc_html($title) . '</h1>';
+        if (function_exists('apd_sites_wizard_tip_html')) {
+            $html .= apd_sites_wizard_chrome_css() . apd_sites_wizard_tip_html($step);
+        }
+        $ctx = function_exists('apd_sites_wizard_ctx') ? apd_sites_wizard_ctx() : array('id' => 0, 'template' => '');
+        if (function_exists('apd_sites_wizard_finish_later_button')) {
+            $html .= '<div class="apd-save-row">' . apd_sites_wizard_finish_later_button() . '</div>';
+        }
+        $html .= $body;
+        if (function_exists('apd_sites_wizard_chrome_js')) {
+            $html .= apd_sites_wizard_chrome_js((int) ($ctx['id'] ?? 0), $step, (string) ($ctx['template'] ?? ''));
+        }
+        $html .= '</div>';
         apd_layout($title, $html, '' !== $back ? $back : '/', $desc, false);
     }
 }
@@ -534,9 +680,32 @@ if (!function_exists('apd_sites_field_html')) {
         $value = (string) $value;
         $req   = !empty($field['required']) ? ' required' : '';
 
-        $html = '<label class="apd-field"><span>' . esc_html($label);
+        $hint = isset($field['hint']) ? (string) $field['hint'] : '';
+
+        if ('logo' === $type) {
+            $html  = '<div class="apd-field">';
+            $html .= '<span>' . esc_html(apd_sites_t($label));
+            if ('' !== $error) {
+                $html .= ' <em class="apd-error">' . esc_html(apd_sites_t($error)) . '</em>';
+            }
+            $html .= '</span>';
+            $html .= '<p class="apd-hint">' . esc_html(apd_sites_t("No logo? Skip this. We'll show your business name in a clean font instead.")) . '</p>';
+            if ('' !== $value) {
+                $html .= '<div class="apd-logo-preview">';
+                $html .= '<img src="' . esc_url($value) . '" alt="' . esc_attr(apd_sites_t('Your logo')) . '" width="64" height="64">';
+                $html .= '<label><input type="checkbox" name="logo_remove" value="1"> ' . esc_html(apd_sites_t('Remove')) . '</label>';
+                $html .= '</div>';
+            }
+            // Keep any existing URL (uploaded or typed earlier) without showing a URL field.
+            $html .= '<input type="hidden" name="logo" value="' . esc_attr($value) . '">';
+            $html .= '<input type="file" name="apd_logo" accept="image/jpeg,image/png,image/webp">';
+            $html .= '<p class="apd-hint">' . esc_html(apd_sites_t('jpg, png or webp, up to 2 MB.')) . '</p>';
+            return $html . '</div>';
+        }
+
+        $html = '<label class="apd-field"><span>' . esc_html(apd_sites_t($label));
         if ('' !== $error) {
-            $html .= ' <em class="apd-error">' . esc_html($error) . '</em>';
+            $html .= ' <em class="apd-error">' . esc_html(apd_sites_t($error)) . '</em>';
         }
         $html .= '</span>';
         if ('textarea' === $type || 'lines' === $type) {
@@ -544,6 +713,9 @@ if (!function_exists('apd_sites_field_html')) {
         } else {
             $input_type = in_array($type, array('email', 'url', 'tel', 'number'), true) ? $type : 'text';
             $html .= '<input type="' . esc_attr($input_type) . '" name="' . esc_attr($key) . '" value="' . esc_attr($value) . '"' . $req . '>';
+        }
+        if ('' !== $hint) {
+            $html .= '<p class="apd-hint">' . esc_html(apd_sites_t($hint)) . '</p>';
         }
         return $html . '</label>';
     }
@@ -558,7 +730,7 @@ if (!function_exists('apd_sites_errors_html')) {
         $out = '<ul class="apd-errors">';
         foreach ($errors as $key => $message) {
             if ('form' === $key || is_int($key)) {
-                $out .= '<li>' . esc_html((string) $message) . '</li>';
+                $out .= '<li>' . esc_html(apd_sites_t((string) $message)) . '</li>';
             }
         }
         return $out . '</ul>';
@@ -577,10 +749,10 @@ if (!function_exists('apd_sites_render_step1')) {
         $id     = (int) $listing->id;
 
         $body = apd_sites_errors_html(array());
-        $body .= '<p class="sub">Pick the design closest to your business. You can change it any time.</p>';
+        $body .= '<p class="sub">' . esc_html(apd_sites_t('Pick the design closest to your business. You can change it any time.')) . '</p>';
 
         if (!$ranked) {
-            $body .= '<p>No designs are available yet.</p>';
+            $body .= '<p>' . esc_html(apd_sites_t('No designs are available yet.')) . '</p>';
             apd_sites_begin('Pick a design', 1, $body, 'Choose a design for your website.');
             return;
         }
@@ -592,20 +764,34 @@ if (!function_exists('apd_sites_render_step1')) {
             $thumb   = isset($meta['thumbnail']) ? (string) $meta['thumbnail'] : '';
             $thumb_url = '' !== $thumb ? apd_sites_template_url($tid) . '/' . ltrim($thumb, '/') : '';
             $url     = apd_sites_step_url($id, 2, (string) $tid);
+            $preview = apd_sites_sample_preview_url($id, (string) $tid);
 
             $body .= '<div class="apd-design">';
+            $label = function_exists('apd_sites_card_name') ? apd_sites_card_name($meta, $ranked) : (string) ($meta['name'] ?? $tid);
+            $style = function_exists('apd_sites_style_label') ? apd_sites_style_label($meta) : '';
+            $thumb_url = function_exists('apd_sites_card_thumb_src') ? apd_sites_card_thumb_src((string) $tid, $meta) : $thumb_url;
+            $body .= '<a class="apd-thumb-link" href="' . esc_url($preview) . '" aria-label="' . esc_attr(apd_sites_t('Preview {name}', array('name' => $label))) . '">';
             if ('' !== $thumb_url) {
-                $body .= '<img loading="lazy" src="' . esc_url($thumb_url) . '" alt="">';
+                $body .= '<img loading="lazy" width="400" height="250" src="' . esc_url($thumb_url) . '" alt="' . esc_attr($label) . '">';
+            } else {
+                $body .= '<div class="apd-thumb">' . esc_html($label) . '</div>';
             }
+            $body .= '</a>';
             $body .= '<div class="bd">';
-            $body .= '<h2>' . esc_html((string) ($meta['name'] ?? $tid)) . '</h2>';
+            $body .= '<h2>' . esc_html($label) . '</h2>';
+            if ($style !== '') {
+                $body .= '<span class="apd-style">' . esc_html(apd_sites_t($style)) . '</span>';
+            }
             if ($matches) {
-                $body .= '<span class="apd-badge">Good for your trade</span><br>';
+                $body .= '<span class="apd-badge">' . esc_html(apd_sites_t('Good for your trade')) . '</span><br>';
             }
             if (!empty($current) && $current === $tid) {
-                $body .= '<span class="apd-badge">Current</span><br>';
+                $body .= '<span class="apd-badge">' . esc_html(apd_sites_t('Current')) . '</span><br>';
             }
-            $body .= '<p><a class="btn" href="' . esc_url($url) . '">Use this design</a></p>';
+            $body .= '<p class="apd-card-actions">'
+                . '<a class="apd-secondary" href="' . esc_url($preview) . '">' . esc_html(apd_sites_t('Preview')) . '</a>'
+                . '<a class="btn apd-primary" href="' . esc_url($url) . '">' . esc_html(apd_sites_t('Use this design')) . '</a>'
+                . '</p>';
             $body .= '</div></div>';
         }
         $body .= '</div>';
@@ -621,8 +807,8 @@ if (!function_exists('apd_sites_render_step2')) {
         $fields = apd_sites_detail_fields();
 
         $body = apd_sites_errors_html($errors);
-        $body .= '<p class="sub">We have filled in what we know from your listing. Check it and fix anything that is wrong.</p>';
-        $body .= '<form method="post" action="' . esc_url(apd_sites_step_url($id, 2, $template)) . '">';
+        $body .= '<p class="sub">' . esc_html(apd_sites_t('We have filled in what we know from your listing. Check it and fix anything that is wrong.')) . '</p>';
+        $body .= '<form method="post" enctype="multipart/form-data" action="' . esc_url(apd_sites_step_url($id, 2, $template)) . '">';
         $body .= apd_nonce();
         $body .= '<input type="hidden" name="step" value="2">';
         $body .= '<input type="hidden" name="template" value="' . esc_attr($template) . '">';
@@ -631,8 +817,8 @@ if (!function_exists('apd_sites_render_step2')) {
             $body .= apd_sites_field_html($field, $data[$key] ?? '', (string) ($errors[$key] ?? ''));
         }
         $body .= '<div class="apd-actions">'
-            . '<button class="apd-primary" name="apd_action" value="next">Save and continue</button>'
-            . '<a class="btn" href="' . esc_url(apd_sites_step_url($id, 1)) . '">Back to designs</a>'
+            . '<button class="apd-primary" name="apd_action" value="next">' . esc_html(apd_sites_t('Save and continue')) . '</button>'
+            . '<a class="btn" href="' . esc_url(apd_sites_step_url($id, 1)) . '">' . esc_html(apd_sites_t('Back to designs')) . '</a>'
             . '</div></form>';
 
         apd_sites_begin('Your details', 2, $body, 'Your business details.', apd_sites_step_url($id, 1));
@@ -657,7 +843,7 @@ if (!function_exists('apd_sites_render_step3')) {
         }
 
         $body = apd_sites_errors_html($errors);
-        $body .= '<p class="sub">Tick everything you do. Add your own services if they are not listed.</p>';
+        $body .= '<p class="sub">' . esc_html(apd_sites_t('Tick everything you do. Add your own services if they are not listed.')) . '</p>';
         $body .= '<form method="post" action="' . esc_url(apd_sites_step_url($id, 3, $template)) . '">';
         $body .= apd_nonce();
         $body .= '<input type="hidden" name="step" value="3">';
@@ -678,8 +864,8 @@ if (!function_exists('apd_sites_render_step3')) {
             implode("\n", $custom)
         );
         $body .= '<div class="apd-actions">'
-            . '<button class="apd-primary" name="apd_action" value="next">Save and continue</button>'
-            . '<a class="btn" href="' . esc_url(apd_sites_step_url($id, 2, $template)) . '">Back</a>'
+            . '<button class="apd-primary" name="apd_action" value="next">' . esc_html(apd_sites_t('Save and continue')) . '</button>'
+            . '<a class="btn" href="' . esc_url(apd_sites_step_url($id, 2, $template)) . '">' . esc_html(apd_sites_t('Back')) . '</a>'
             . '</div></form>';
 
         apd_sites_begin('Your services', 3, $body, 'Choose the services you offer.', apd_sites_step_url($id, 2, $template));
@@ -694,9 +880,9 @@ if (!function_exists('apd_sites_render_step4')) {
 
         $body = apd_sites_errors_html($errors);
         if ('' !== $notice) {
-            $body .= '<div class="apd-plan">' . esc_html($notice) . '</div>';
+            $body .= '<div class="apd-plan">' . esc_html(apd_sites_t($notice)) . '</div>';
         }
-        $body .= '<p class="sub">Press "Write it for me" for a friendly first draft, then change any wording you like.</p>';
+        $body .= '<p class="sub">' . esc_html(apd_sites_t('Press "Write it for me" for a friendly first draft, then change any wording you like.')) . '</p>';
         $body .= '<form method="post" action="' . esc_url(apd_sites_step_url($id, 4, $template)) . '">';
         $body .= apd_nonce();
         $body .= '<input type="hidden" name="step" value="4">';
@@ -706,9 +892,9 @@ if (!function_exists('apd_sites_render_step4')) {
             $body .= apd_sites_field_html($field, $data[$key] ?? '', (string) ($errors[$key] ?? ''));
         }
         $body .= '<div class="apd-actions">'
-            . '<button class="apd-primary" name="apd_action" value="write">Write it for me</button>'
-            . '<button name="apd_action" value="next">Save and continue</button>'
-            . '<a class="btn" href="' . esc_url(apd_sites_step_url($id, 3, $template)) . '">Back</a>'
+            . '<button class="apd-primary" name="apd_action" value="write">' . esc_html(apd_sites_t('Write it for me')) . '</button>'
+            . '<button name="apd_action" value="next">' . esc_html(apd_sites_t('Save and continue')) . '</button>'
+            . '<a class="btn" href="' . esc_url(apd_sites_step_url($id, 3, $template)) . '">' . esc_html(apd_sites_t('Back')) . '</a>'
             . '</div></form>';
 
         apd_sites_begin('The words', 4, $body, 'Your website wording.', apd_sites_step_url($id, 3, $template));
@@ -723,7 +909,7 @@ if (!function_exists('apd_sites_render_step5')) {
         $max    = function_exists('apd_sites_max_photos') ? apd_sites_max_photos() : 8;
 
         $body = apd_sites_errors_html($errors);
-        $body .= '<p class="sub">Add up to ' . (int) $max . ' photos of your work. Leave this empty to keep the design\'s stock images.</p>';
+        $body .= '<p class="sub">' . esc_html(apd_sites_t("Add up to {n} photos of your work. Leave this empty to keep the design's stock images.", array('n' => (int) $max))) . '</p>';
         $body .= '<form method="post" enctype="multipart/form-data" action="' . esc_url(apd_sites_step_url($id, 5, $template)) . '">';
         $body .= apd_nonce();
         $body .= '<input type="hidden" name="step" value="5">';
@@ -737,12 +923,12 @@ if (!function_exists('apd_sites_render_step5')) {
             $body .= '</ul>';
         }
 
-        $body .= '<label class="apd-field"><span>Photos (jpg, png or webp, max 5 MB each)</span>'
+        $body .= '<label class="apd-field"><span>' . esc_html(apd_sites_t('Photos (jpg, png or webp, max 5 MB each)')) . '</span>'
             . '<input type="file" name="apd_photos[]" accept="image/jpeg,image/png,image/webp" multiple></label>';
-        $body .= '<label class="apd-field"><span><input type="checkbox" name="own_photos" value="1"> These are my own photos</span></label>';
+        $body .= '<label class="apd-field"><span><input type="checkbox" name="own_photos" value="1"> ' . esc_html(apd_sites_t('These are my own photos')) . '</span></label>';
         $body .= '<div class="apd-actions">'
-            . '<button class="apd-primary" name="apd_action" value="next">Save and continue</button>'
-            . '<a class="btn" href="' . esc_url(apd_sites_step_url($id, 4, $template)) . '">Back</a>'
+            . '<button class="apd-primary" name="apd_action" value="next">' . esc_html(apd_sites_t('Save and continue')) . '</button>'
+            . '<a class="btn" href="' . esc_url(apd_sites_step_url($id, 4, $template)) . '">' . esc_html(apd_sites_t('Back')) . '</a>'
             . '</div></form>';
 
         apd_sites_begin('Photos', 5, $body, 'Add photos of your work.', apd_sites_step_url($id, 4, $template));
@@ -754,12 +940,12 @@ if (!function_exists('apd_sites_render_step6')) {
     {
         $id   = (int) $listing->id;
         $base = apd_sites_step_url($id, 6, $template);
-        $body = '<p class="sub">Here is your website on a phone and on a desktop. Nothing is public yet.</p>';
+        $body = '<p class="sub">' . esc_html(apd_sites_t('Here is your website on a phone and on a desktop. Nothing is public yet.')) . '</p>';
         $body .= '<div class="apd-previews">';
-        $body .= '<div class="apd-preview phone"><div class="bar">Phone</div>'
-            . '<iframe loading="lazy" title="Phone preview" src="' . esc_url(add_query_arg(array('step' => 6, 'template' => $template, 'frame' => 1, 'device' => 'phone'), apd_sites_owner_url($id))) . '"></iframe></div>';
-        $body .= '<div class="apd-preview"><div class="bar">Desktop</div>'
-            . '<iframe loading="lazy" title="Desktop preview" src="' . esc_url(add_query_arg(array('step' => 6, 'template' => $template, 'frame' => 1, 'device' => 'desktop'), apd_sites_owner_url($id))) . '"></iframe></div>';
+        $body .= '<div class="apd-preview phone"><div class="bar">' . esc_html(apd_sites_t('Phone')) . '</div>'
+            . '<iframe loading="lazy" title="' . esc_attr(apd_sites_t('Phone preview')) . '" src="' . esc_url(add_query_arg(array('step' => 6, 'template' => $template, 'frame' => 1, 'device' => 'phone'), apd_sites_owner_url($id))) . '"></iframe></div>';
+        $body .= '<div class="apd-preview"><div class="bar">' . esc_html(apd_sites_t('Desktop')) . '</div>'
+            . '<iframe loading="lazy" title="' . esc_attr(apd_sites_t('Desktop preview')) . '" src="' . esc_url(add_query_arg(array('step' => 6, 'template' => $template, 'frame' => 1, 'device' => 'desktop'), apd_sites_owner_url($id))) . '"></iframe></div>';
         $body .= '</div>';
 
         $body .= '<form method="post" action="' . esc_url($base) . '">';
@@ -767,8 +953,8 @@ if (!function_exists('apd_sites_render_step6')) {
         $body .= '<input type="hidden" name="step" value="6">';
         $body .= '<input type="hidden" name="template" value="' . esc_attr($template) . '">';
         $body .= '<div class="apd-actions">'
-            . '<button class="apd-primary" name="apd_action" value="next">Looks good, continue</button>'
-            . '<a class="btn" href="' . esc_url(apd_sites_step_url($id, 5, $template)) . '">Back</a>'
+            . '<button class="apd-primary" name="apd_action" value="next">' . esc_html(apd_sites_t('Looks good, continue')) . '</button>'
+            . '<a class="btn" href="' . esc_url(apd_sites_step_url($id, 5, $template)) . '">' . esc_html(apd_sites_t('Back')) . '</a>'
             . '</div></form>';
 
         apd_sites_begin('Preview', 6, $body, 'Preview your website.', apd_sites_step_url($id, 5, $template));
@@ -781,39 +967,58 @@ if (!function_exists('apd_sites_render_step7')) {
         $id      = (int) $listing->id;
         $status  = $row ? (string) $row['status'] : 'draft';
         $slug    = $row ? (string) $row['slug'] : '';
-        $state   = apd_site_trial_state($status, $row ? (string) $row['trial_start'] : '', apd_sites_now(), apd_sites_billing_on());
+        $state   = apd_site_trial_state($status, $row ? (string) $row['trial_start'] : '', apd_sites_now(), apd_sites_billing_on(), $row && isset($row['plan']) ? (string) $row['plan'] : '');
 
         $body = '';
         if ('' !== $notice) {
-            $body .= '<div class="apd-plan">' . esc_html($notice) . '</div>';
+            $body .= '<div class="apd-plan">' . esc_html(apd_sites_t($notice)) . '</div>';
         }
-        $body .= '<div class="apd-plan"><strong>' . esc_html(apd_site_plan_text()) . '</strong>'
-            . '<p>Publishing starts your free trial and sends the site to our team to check. No card needed.</p></div>';
+        if (function_exists('apd_sites_pricing_offer') && function_exists('apd_sites_plan_card_html')) {
+            $body .= apd_sites_plan_card_html(apd_sites_pricing_offer());
+            $body .= '<p class="sub">' . esc_html(apd_sites_t('Publishing starts your free trial and sends the site to our team to check. No card needed.')) . '</p>';
+        } elseif (apd_sites_billing_on()) {
+            $body .= '<div class="apd-plan"><strong>' . esc_html(apd_sites_t(apd_site_plan_text())) . '</strong>'
+                . '<p>' . esc_html(apd_sites_t('Publishing starts your free trial and sends the site to our team to check. No card needed.')) . '</p></div>';
+        } else {
+            $body .= '<div class="apd-plan"><p>' . esc_html(apd_sites_t('We will check your website before it is public. No payment is needed.')) . '</p></div>';
+        }
 
         if ('review' === $state) {
-            $body .= '<p class="sub">Your website is in review. We will email you when it is live.</p>';
+            $body .= '<p class="sub">' . esc_html(apd_sites_t('Your website is in review. We will email you when it is live.')) . '</p>';
         } elseif ('live' === $state || 'trial' === $state || 'expired' === $state) {
             $days = $row ? apd_site_trial_days_left((string) $row['trial_start'], apd_sites_now()) : 0;
-            $body .= '<p class="sub">Your website is live.';
+            $body .= '<p class="sub">' . esc_html(apd_sites_t('Your website is live.'));
             if ('trial' === $state) {
-                $body .= ' ' . (int) $days . ' days left in your free trial.';
+                $body .= ' ' . esc_html(apd_sites_t('{n} days left in your free trial.', array('n' => (int) $days)));
             }
             $body .= '</p>';
             if ('' !== $slug) {
-                $body .= '<p><a class="btn" href="' . esc_url(apd_sites_live_url($slug)) . '" target="_blank" rel="noopener">View my website</a></p>';
+                $body .= '<p><a class="btn" href="' . esc_url(apd_sites_live_url($slug)) . '" target="_blank" rel="noopener">' . esc_html(apd_sites_t('View my website')) . '</a></p>';
             }
         } elseif ('rejected' === $state) {
-            $body .= '<p class="sub">This website was not approved. You can edit it and publish again.</p>';
+            $body .= '<p class="sub">' . esc_html(apd_sites_t('This website was not approved. You can edit it and publish again.')) . '</p>';
+        }
+        if ($row && function_exists('apd_sites_maybe_checklist')) {
+            $data_chk = json_decode((string) ($row['data'] ?? ''), true);
+            if (!is_array($data_chk)) {
+                $data_chk = array();
+            }
+            $body .= apd_sites_maybe_checklist($id, $row, $data_chk);
         }
 
+        $multilang_on = $row && function_exists('apd_sites_site_multilang') && apd_sites_site_multilang($row);
         $body .= '<form method="post" action="' . esc_url(apd_sites_step_url($id, 7, $template)) . '">';
         $body .= apd_nonce();
         $body .= '<input type="hidden" name="step" value="7">';
         $body .= '<input type="hidden" name="template" value="' . esc_attr($template) . '">';
+        $body .= '<label class="apd-field"><span><input type="checkbox" name="apd_multilang" value="1"'
+            . ($multilang_on ? ' checked' : '') . '> '
+            . esc_html(apd_sites_t('Also offer this website in other languages. English stays the main version.'))
+            . '</span></label>';
         $body .= '<div class="apd-actions">'
-            . '<button class="apd-primary" name="apd_action" value="publish">Start my free trial and send for review</button>'
-            . '<a class="btn" href="' . esc_url(apd_sites_step_url($id, 6, $template)) . '">Preview</a>'
-            . '<a class="btn" href="' . esc_url(apd_sites_step_url($id, 1)) . '">Change design</a>'
+            . '<button class="apd-primary" name="apd_action" value="publish">' . esc_html(apd_sites_t(apd_sites_billing_on() ? 'Start my free trial and send for review' : 'Send for review')) . '</button>'
+            . '<a class="btn" href="' . esc_url(apd_sites_step_url($id, 6, $template)) . '">' . esc_html(apd_sites_t('Preview')) . '</a>'
+            . '<a class="btn" href="' . esc_url(apd_sites_step_url($id, 1)) . '">' . esc_html(apd_sites_t('Change design')) . '</a>'
             . '</div></form>';
 
         apd_sites_begin('Publish', 7, $body, 'Publish your website.', apd_sites_step_url($id, 6, $template));
@@ -824,57 +1029,243 @@ if (!function_exists('apd_sites_render_step7')) {
  * Document rendering
  * ------------------------------------------------------------------------- */
 
+if (!function_exists('apd_sites_render_sample_preview')) {
+    /**
+     * Full-page sample preview of a design, with the template's own sample
+     * words and stock images. Owner/admin only (caller already gated).
+     * Noindex, no ads, no Amazon box, no BMC footer. Not a public route.
+     */
+    function apd_sites_render_sample_preview(object $listing, array $meta): void
+    {
+        if (function_exists('status_header')) {
+            status_header(200);
+        } elseif (function_exists('http_response_code')) {
+            http_response_code(200);
+        }
+        if (function_exists('header')) {
+            header('Content-Type: text/html; charset=utf-8');
+            header('X-Robots-Tag: noindex, nofollow');
+            header('Cache-Control: private, no-store');
+        }
+        if (function_exists('nocache_headers')) {
+            nocache_headers();
+        }
+        // Drop output-buffer injectors (BMC footer and similar) so they cannot
+        // append to this standalone document.
+        if (function_exists('ob_get_level')) {
+            while (ob_get_level() > 0) {
+                ob_end_clean();
+            }
+        }
+
+        $listing_id = (int) $listing->id;
+        $tid        = (string) ($meta['id'] ?? '');
+        $name       = trim((string) ($meta['name'] ?? $tid));
+        if ('' === $name) {
+            $name = 'Design';
+        }
+
+        $use  = apd_sites_step_url($listing_id, 2, $tid);
+        $back = apd_sites_step_url($listing_id, 1);
+        $chrome = '<div class="apd-sample-bar">'
+            . '<div class="apd-sample-bar-inner">'
+            . '<p class="apd-sample-title">' . esc_html(apd_sites_t('Preview: {name}', array('name' => $name))) . '</p>'
+            . '<div class="apd-sample-actions">'
+            . '<a class="apd-sample-use" href="' . esc_url($use) . '">' . esc_html(apd_sites_t('Use this design')) . '</a>'
+            . '<a class="apd-sample-back" href="' . esc_url($back) . '">' . esc_html(apd_sites_t('Back to designs')) . '</a>'
+            . '</div></div>'
+            . '<p class="apd-sample-note">' . esc_html(apd_sites_t('Sample text and photos so you can see the design. Your details will replace these when you use it.')) . '</p>'
+            . '</div>'
+            . '<style>'
+            . '.apd-sample-bar{position:sticky;top:0;z-index:9999;background:#111827;color:#fff;font-family:system-ui,sans-serif}'
+            . '.apd-sample-bar-inner{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:10px 16px;max-width:1200px;margin:0 auto}'
+            . '.apd-sample-title{margin:0;font-weight:700;font-size:16px;line-height:1.3}'
+            . '.apd-sample-actions{display:flex;flex-wrap:wrap;gap:8px}'
+            . '.apd-sample-actions a{min-height:44px;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;box-sizing:border-box}'
+            . '.apd-sample-use{background:#f5c542;color:#111827}'
+            . '.apd-sample-back{background:transparent;color:#fff;border:1px solid #9ca3af}'
+            . '.apd-sample-note{margin:0 auto;padding:0 16px 10px;font-size:13px;color:#d1d5db;max-width:1200px}'
+            . 'body{margin:0}'
+            . '</style>';
+
+        $data = apd_sites_render_data($meta, apd_site_sample_data($meta), $listing_id);
+        echo apd_site_render_document(apd_site_templates_root(), $tid, $data, array(
+            'title'       => apd_sites_t('Preview: {name}', array('name' => $name)),
+            'description' => '',
+            'indexing'    => false,
+            'header'      => $chrome,
+            'footer'      => '',
+            'lang'        => apd_sites_i18n_locale(),
+            'dir'         => apd_sites_i18n_dir(),
+        ));
+    }
+}
+
 if (!function_exists('apd_sites_render_preview')) {
     /**
      * The preview frame: the site document with a "preview" banner, noindex.
      */
     function apd_sites_render_preview(object $listing, array $meta, array $data): void
     {
+        if (function_exists('apd_sites_clear_wp_404')) {
+            apd_sites_clear_wp_404();
+        }
+        if (function_exists('header')) {
+            header('X-Robots-Tag: noindex, nofollow');
+            header('Cache-Control: private, no-store');
+        }
         $render = apd_sites_render_data($meta, $data, (int) $listing->id);
-        $footer = '<footer class="apd-site-footer"><div class="apd-preview-banner">Preview &mdash; not public yet</div></footer>';
+        $footer = '<footer class="apd-site-footer"><div class="apd-preview-banner">' . esc_html(apd_sites_t('Preview — not public yet')) . '</div></footer>';
         echo apd_site_render_document(apd_site_templates_root(), (string) $meta['id'], $render, array(
-            'title'       => (string) ($render['business_name'] ?? $render['name'] ?? ($meta['name'] ?? 'Preview')),
+            'title'       => (string) ($render['business_name'] ?? $render['name'] ?? ($meta['name'] ?? apd_sites_t('Preview'))),
             'description' => (string) ($render['hero_sub'] ?? ''),
             'indexing'    => false,
             'footer'      => $footer,
+            'lang'        => apd_sites_i18n_locale(),
+            'dir'         => apd_sites_i18n_dir(),
         ));
     }
 }
 
 if (!function_exists('apd_sites_render_live')) {
-    function apd_sites_render_live(object $listing, array $meta, array $data, array $row): void
+    function apd_sites_render_live(object $listing, array $meta, array $data, array $row, string $lang = '', string $page = ''): void
     {
-        $status   = (string) $row['status'];
-        $indexing = ('live' === $status) && apd_sites_indexing_on();
+        if (function_exists('apd_sites_clear_wp_404')) {
+            apd_sites_clear_wp_404();
+        }
+        $status    = (string) $row['status'];
+        $indexing  = function_exists('apd_sites_public_indexing')
+            ? apd_sites_public_indexing($status)
+            : (('live' === $status) && apd_sites_indexing_on());
         if (!$indexing && function_exists('header')) {
             header('X-Robots-Tag: noindex, follow');
         }
 
+        $lang      = ('' !== $lang && 'en' !== $lang) ? $lang : 'en';
+        $multilang = function_exists('apd_sites_site_multilang') && apd_sites_site_multilang($row);
+        $slug      = (string) ($row['slug'] ?? '');
+        $faq       = function_exists('apd_sites_faq_items') ? apd_sites_faq_items($data) : array();
+        $heading   = function_exists('apd_sites_faq_heading') ? apd_sites_faq_heading() : 'Frequently asked questions';
+        $label     = 'Language';
+
+        if ($multilang && 'en' !== $lang && function_exists('apd_sites_apply_translations')) {
+            $pack = apd_sites_site_translations($row);
+            $pack = isset($pack[$lang]) && is_array($pack[$lang]) ? $pack[$lang] : array();
+            $applied  = apd_sites_apply_translations($data, $faq, $pack);
+            $data     = $applied['data'];
+            $faq      = $applied['faq'];
+            $heading  = $applied['faq_heading'];
+            $label    = $applied['lang_label'];
+        }
+
+        $locale = 'en-AU';
+        $dir    = 'ltr';
+        if (function_exists('apd_sites_i18n_languages')) {
+            $langs = apd_sites_i18n_languages();
+            if (isset($langs[$lang])) {
+                $locale = (string) $langs[$lang][1];
+                $dir    = !empty($langs[$lang][2]) ? 'rtl' : 'ltr';
+            }
+        }
+
         $owner = apd_me() > 0 && apd_me() === (int) $listing->user_id;
-        $state = apd_site_trial_state($status, (string) $row['trial_start'], apd_sites_now(), apd_sites_billing_on());
+        $state = apd_site_trial_state($status, (string) $row['trial_start'], apd_sites_now(), apd_sites_billing_on(), isset($row['plan']) ? (string) $row['plan'] : '');
+        $plan  = isset($row['plan']) ? (string) $row['plan'] : '';
+        if (function_exists('apd_site_shows_basic_page') && apd_site_shows_basic_page($status, (string) $row['trial_start'], $plan, apd_sites_now(), apd_sites_billing_on()) && function_exists('apd_sites_render_basic_page')) {
+            $basic_banner = '';
+            if ($owner) {
+                $brand = function_exists('apd_sites_pricing_brand') ? apd_sites_pricing_brand() : 'Aussie Platform';
+                $basic_banner = '<div class="apd-site-banner">' . esc_html(apd_sites_pricing_fill(apd_sites_t('Your free trial has ended. This site is now a free basic page with {brand} branding. You can upgrade any time to restore the full website.'), array('brand' => $brand, 'audience' => '', 'example' => ''))) . '</div>';
+            }
+            apd_sites_render_basic_page($listing, $data, $row, $basic_banner);
+            return;
+        }
 
         $banner = '';
         if ($owner) {
             if ('trial' === $state) {
                 $left   = apd_site_trial_days_left((string) $row['trial_start'], apd_sites_now());
-                $banner = '<div class="apd-site-banner">Your free trial is active &mdash; ' . (int) $left . ' days left.</div>';
+                $banner = '<div class="apd-site-banner">' . esc_html(apd_sites_t('Your free trial is active — {n} days left.', array('n' => (int) $left))) . '</div>';
             } elseif ('expired' === $state) {
-                $banner = '<div class="apd-site-banner">Your free trial has ended. Your website stays online and you can keep editing any time.</div>';
+                if (apd_sites_billing_on()) {
+                    $brand  = function_exists('apd_sites_pricing_brand') ? apd_sites_pricing_brand() : 'Aussie Platform';
+                    $banner = '<div class="apd-site-banner">' . esc_html(apd_sites_pricing_fill(apd_sites_t('Your free trial has ended. This site is now a free basic page with {brand} branding. You can upgrade any time to restore the full website.'), array('brand' => $brand, 'audience' => '', 'example' => ''))) . '</div>';
+                } else {
+                    $banner = '<div class="apd-site-banner">' . esc_html(apd_sites_t('Your free trial has ended. Your website stays online and you can keep editing any time.')) . '</div>';
+                }
             } elseif ('review' === $state) {
-                $banner = '<div class="apd-site-banner">Your website is still in review. Only you can see it for now.</div>';
+                $banner = '<div class="apd-site-banner">' . esc_html(apd_sites_t('Your website is still in review. Only you can see it for now.')) . '</div>';
             }
         }
 
-        $footer = '<footer class="apd-site-footer">' . $banner
-            . '<a href="' . esc_url(home_url('/')) . '">' . esc_html(apd_sites_footer_text()) . '</a></footer>';
+        $credit = 'Website by aussieplatform.app';
+        if (function_exists('apd_sites_config_get')) {
+            $credit = (string) apd_sites_config_get('credit', $credit);
+        }
 
-        $render = apd_sites_render_data($meta, $data, (int) $listing->id);
-        echo apd_site_render_document(apd_site_templates_root(), (string) $meta['id'], $render, array(
-            'title'       => (string) ($render['business_name'] ?? $render['name'] ?? ($meta['name'] ?? 'Website')),
-            'description' => (string) ($render['hero_sub'] ?? $render['about'] ?? ''),
+        $switcher = '';
+        if ($multilang && function_exists('apd_sites_switcher_urls') && function_exists('apd_sites_lang_switcher_html')) {
+            $switcher = apd_sites_lang_switcher_html(apd_sites_switcher_urls($slug, $page, true), $lang, $page, $label);
+        }
+
+        $footer = '<footer class="apd-site-footer">' . $banner
+            . $switcher
+            . '<a href="' . esc_url(home_url('/')) . '">' . esc_html(apd_sites_t($credit)) . '</a></footer>';
+
+        $render    = apd_sites_render_data($meta, $data, (int) $listing->id);
+        $canonical = apd_sites_live_url($slug, 'en' === $lang ? '' : $lang, $page);
+        $home_url  = apd_sites_live_url($slug, 'en' === $lang ? '' : $lang, '');
+        $faq_url   = apd_sites_live_url($slug, 'en' === $lang ? '' : $lang, 'faq');
+        $site_name = function_exists('apd_sites_config_get') ? (string) apd_sites_config_get('brand_title', '') : '';
+        $trades    = function_exists('apd_sites_listing_trades') ? apd_sites_listing_trades($listing) : array();
+        $hreflang  = function_exists('apd_sites_hreflang_map') ? apd_sites_hreflang_map($slug, $page, $multilang) : array();
+
+        $extra = array();
+        if (function_exists('apd_sites_seo_head_tags')) {
+            $extra = apd_sites_seo_head_tags(array(
+                'data'      => $render,
+                'page'      => $page,
+                'canonical' => $canonical,
+                'faq_items' => $faq,
+                'faq_url'   => $faq_url,
+                'home_url'  => $home_url,
+                'trades'    => $trades,
+                'hreflang'  => $hreflang,
+                'locale'    => $locale,
+                'site_name' => $site_name,
+            ));
+        }
+
+        $header = '';
+        if ($owner && function_exists('apd_sites_maybe_checklist')) {
+            $check = apd_sites_maybe_checklist((int) $listing->id, $row, $data);
+            if ('' !== $check) {
+                $header = (function_exists('apd_sites_wizard_chrome_css') ? apd_sites_wizard_chrome_css() : '') . $check;
+            }
+        }
+
+        $opts = array(
+            'title'       => function_exists('apd_sites_seo_title') ? apd_sites_seo_title($render, $page) : (string) ($render['business_name'] ?? $render['name'] ?? ($meta['name'] ?? 'Website')),
+            'description' => function_exists('apd_sites_seo_description') ? apd_sites_seo_description($render, $page) : (string) ($render['hero_sub'] ?? $render['about'] ?? ''),
             'indexing'    => $indexing,
+            'header'      => $header,
             'footer'      => $footer,
-        ));
+            'lang'        => $locale,
+            'dir'         => $dir,
+            'extra_head'  => $extra,
+        );
+
+        $faq_html = ($faq && function_exists('apd_sites_faq_html'))
+            ? apd_sites_faq_html($faq, $heading, 'faq' === $page ? 'h1' : 'h2')
+            : '';
+        if ('faq' === $page) {
+            $opts['body']  = $faq_html;
+            $opts['after'] = '';
+        } else {
+            $opts['after'] = $faq_html;
+        }
+
+        echo apd_site_render_document(apd_site_templates_root(), (string) $meta['id'], $render, $opts);
     }
 }
 
@@ -989,9 +1380,15 @@ if (!function_exists('apd_sites_merge_copy')) {
 }
 
 if (!function_exists('apd_sites_save_draft')) {
-    function apd_sites_save_draft(int $listing_id, string $template, array $data): void
+    function apd_sites_save_draft(int $listing_id, string $template, array $data, int $step = 0): void
     {
+        if ($step >= 1 && $step <= 7) {
+            $data['_wizard_step'] = $step;
+        }
         apd_sites_save_site($listing_id, apd_me(), $template, $data, 'draft');
+        if (function_exists('apd_sites_refresh_translations')) {
+            apd_sites_refresh_translations($listing_id);
+        }
     }
 }
 
@@ -1006,6 +1403,9 @@ if (!function_exists('apd_sites_handle_owner_post')) {
         $step       = isset($_POST['step']) ? (int) $_POST['step'] : 1;
         $template   = isset($_POST['template']) ? apd_site_slug((string) $_POST['template']) : '';
         $action     = isset($_POST['apd_action']) ? sanitize_key((string) $_POST['apd_action']) : 'next';
+        if (function_exists('apd_sites_wizard_ctx')) {
+            apd_sites_wizard_ctx($listing_id, $template);
+        }
         $meta       = ('' !== $template) ? apd_site_load_meta($root, $template) : null;
 
         if (!is_array($meta)) {
@@ -1023,7 +1423,24 @@ if (!function_exists('apd_sites_handle_owner_post')) {
             case 2:
                 $fields = apd_sites_detail_fields();
                 $clean  = apd_sites_collect($fields, $_POST);
-                $errors = apd_site_validate($fields, $clean);
+                $errors = array();
+                $has_logo = !empty($_FILES['apd_logo']['name']);
+                if ($has_logo) {
+                    if (!apd_sites_rate_limit('upload', 20, HOUR_IN_SECONDS)) {
+                        $errors['logo'] = 'Too many uploads. Please try again later.';
+                    } elseif (function_exists('apd_sites_handle_logo')) {
+                        $logo_errors = array();
+                        $uploaded    = apd_sites_handle_logo($listing_id, $logo_errors);
+                        if ($logo_errors) {
+                            $errors['logo'] = implode(' ', $logo_errors);
+                        } elseif ('' !== $uploaded) {
+                            $clean['logo'] = $uploaded;
+                        }
+                    }
+                } elseif (!empty($_POST['logo_remove'])) {
+                    $clean['logo'] = '';
+                }
+                $errors = array_merge($errors, apd_site_validate($fields, $clean));
                 if (apd_site_moderate($clean, 'apd_family_ok')) {
                     $errors['form'] = 'Please reword anything that is not family friendly.';
                 }
@@ -1032,7 +1449,7 @@ if (!function_exists('apd_sites_handle_owner_post')) {
                     apd_sites_render_step2($listing, $data, $errors, $template);
                     return;
                 }
-                apd_sites_save_draft($listing_id, $template, $data);
+                apd_sites_save_draft($listing_id, $template, $data, 3);
                 apd_go(apd_sites_step_url($listing_id, 3, $template));
                 return;
 
@@ -1072,7 +1489,7 @@ if (!function_exists('apd_sites_handle_owner_post')) {
                     return;
                 }
                 $data['services'] = $services;
-                apd_sites_save_draft($listing_id, $template, $data);
+                apd_sites_save_draft($listing_id, $template, $data, 4);
                 apd_go(apd_sites_step_url($listing_id, 4, $template));
                 return;
 
@@ -1084,7 +1501,7 @@ if (!function_exists('apd_sites_handle_owner_post')) {
                     }
                     $copy = apd_sites_write_copy(apd_sites_write_context($listing, $data));
                     $data = apd_sites_merge_copy($data, $copy);
-                    apd_sites_save_draft($listing_id, $template, $data);
+                    apd_sites_save_draft($listing_id, $template, $data, 4);
                     apd_sites_render_step4($listing, $data, array(), $template, 'Here is a first draft. Change anything you like, then continue.');
                     return;
                 }
@@ -1099,7 +1516,7 @@ if (!function_exists('apd_sites_handle_owner_post')) {
                     apd_sites_render_step4($listing, $data, $errors, $template);
                     return;
                 }
-                apd_sites_save_draft($listing_id, $template, $data);
+                apd_sites_save_draft($listing_id, $template, $data, 5);
                 apd_go(apd_sites_step_url($listing_id, 5, $template));
                 return;
 
@@ -1134,7 +1551,7 @@ if (!function_exists('apd_sites_handle_owner_post')) {
                     apd_sites_render_step5($listing, $data, $errors, $template);
                     return;
                 }
-                apd_sites_save_draft($listing_id, $template, $data);
+                apd_sites_save_draft($listing_id, $template, $data, 6);
                 apd_go(apd_sites_step_url($listing_id, 6, $template));
                 return;
 
@@ -1162,11 +1579,16 @@ if (!function_exists('apd_sites_handle_owner_post')) {
                     : false;
                 $billing_required = apd_site_billing_required($filtered, apd_sites_billing_on());
 
-                apd_sites_save_site($listing_id, apd_me(), $template, $data, $fields['status'], array(
+                $extra = array(
                     'slug'        => $slug,
                     'trial_start' => $fields['trial_start'],
-                    'note'        => $billing_required ? 'billing required' : '',
-                ));
+                    'note'        => $billing_required ? 'billing required' : (string) ($row['note'] ?? ''),
+                    'multilang'   => !empty($_POST['apd_multilang']) ? 1 : 0,
+                );
+                apd_sites_save_site($listing_id, apd_me(), $template, $data, $fields['status'], $extra);
+                if (function_exists('apd_sites_refresh_translations')) {
+                    apd_sites_refresh_translations($listing_id);
+                }
                 apd_sites_insert_report($listing_id, apd_me());
 
                 // Welcome email, only when the email switch is on and only to
@@ -1208,6 +1630,20 @@ if (!function_exists('apd_sites_handle_owner')) {
         }
 
         $root = apd_site_templates_root();
+
+        // Sample design preview on the existing /my-site/<id>/ URL (query arg
+        // only). Login and ownership are already enforced above.
+        if (isset($_GET['sample']) && '' !== trim((string) $_GET['sample'])) {
+            $preview_id   = apd_site_slug((string) $_GET['sample']);
+            $preview_meta = ('' !== $preview_id) ? apd_site_load_meta($root, $preview_id) : null;
+            if (is_array($preview_meta) && !empty($preview_meta['id'])) {
+                apd_sites_render_sample_preview($listing, $preview_meta);
+                return;
+            }
+            apd_sites_render_step1($listing, apd_sites_listing_trades($listing), $preview_id);
+            return;
+        }
+
         $row  = apd_sites_get_site_by_listing($listing_id);
         $data = $row ? json_decode((string) $row['data'], true) : array();
         if (!is_array($data)) {
@@ -1216,8 +1652,19 @@ if (!function_exists('apd_sites_handle_owner')) {
 
         $stored_template = $row ? (string) $row['template'] : '';
         $template        = isset($_GET['template']) ? apd_site_slug((string) $_GET['template']) : $stored_template;
-        $step            = isset($_GET['step']) ? (int) $_GET['step'] : ('' !== $template ? 2 : 1);
+        $step            = isset($_GET['step']) ? (int) $_GET['step'] : 0;
+        if ($step < 1 || $step > 7) {
+            $last = isset($data['_wizard_step']) ? (int) $data['_wizard_step'] : 0;
+            if ($last >= 1 && $last <= 7) {
+                $step = $last;
+            } else {
+                $step = ('' !== $template ? 2 : 1);
+            }
+        }
         $step            = max(1, min(7, $step));
+        if (function_exists('apd_sites_wizard_ctx')) {
+            apd_sites_wizard_ctx($listing_id, $template);
+        }
 
         $meta = ('' !== $template) ? apd_site_load_meta($root, $template) : null;
         if ($step >= 2 && !is_array($meta)) {
@@ -1318,14 +1765,37 @@ if (!function_exists('apd_sites_handle_live')) {
             $data = array();
         }
 
-        // After the trial ends with billing on and no paid flag, the full site
-        // drops to the free basic page. The full content stays stored.
-        if ('free_basic' === apd_site_plan_state($row, apd_sites_now())) {
-            apd_sites_render_basic($listing, $meta, $data, $row);
+        $page      = isset($route['page']) ? (string) $route['page'] : '';
+        $lang      = isset($route['lang']) ? (string) $route['lang'] : '';
+        $multilang = function_exists('apd_sites_site_multilang') && apd_sites_site_multilang($row);
+
+        if (isset($_GET['lang']) && is_string($_GET['lang']) && '' === $lang && function_exists('apd_sites_i18n_normalize')) {
+            $want = apd_sites_i18n_normalize((string) $_GET['lang']);
+            if ('en' !== $want && $multilang) {
+                wp_safe_redirect(apd_sites_live_url($slug, $want, $page), 302);
+                exit;
+            }
+        }
+
+        if ('' !== $lang && 'en' !== $lang && !$multilang) {
+            apd_sites_send_404();
             return;
         }
 
-        apd_sites_render_live($listing, $meta, $data, $row);
+        if ('' === $lang && $multilang && empty($_GET['noredirect']) && function_exists('apd_sites_preferred_lang') && !apd_sites_is_crawler()) {
+            $pref = apd_sites_preferred_lang();
+            if ('en' !== $pref) {
+                wp_safe_redirect(apd_sites_live_url($slug, $pref, $page), 302);
+                exit;
+            }
+        }
+
+        if ('' !== $lang && 'en' !== $lang && !headers_sent()) {
+            $secure = function_exists('is_ssl') && is_ssl();
+            setcookie('catx_lang', $lang, time() + (365 * 24 * 60 * 60), '/', '', $secure, false);
+        }
+
+        apd_sites_render_live($listing, $meta, $data, $row, $lang, $page);
     }
 }
 
@@ -1344,14 +1814,21 @@ if (!function_exists('apd_sites_router')) {
             return;
         }
 
-        // A matching route is the only time the template/builder code, and the
-        // templates folder, are touched. Normal pages never reach this point.
-        if (function_exists('apd_sites_require_templates')) {
-            apd_sites_require_templates();
+        apd_sites_clear_wp_404();
+        if (function_exists('apd_sites_suppress_affiliates')) {
+            apd_sites_suppress_affiliates();
         }
 
         if ('owner' === $route['route']) {
             apd_sites_handle_owner($route);
+        } elseif (in_array($route['route'], array('designs_hub', 'designs_item', 'designs_preview'), true)) {
+            if (function_exists('apd_designs_handle_route')) {
+                apd_designs_handle_route($route);
+            } else {
+                apd_sites_send_404();
+            }
+        } elseif ('pricing' === $route['route'] && function_exists('apd_sites_handle_pricing')) {
+            apd_sites_handle_pricing($route);
         } else {
             apd_sites_handle_live($route);
         }
@@ -1359,6 +1836,26 @@ if (!function_exists('apd_sites_router')) {
     }
 }
 
+if (!function_exists('apd_sites_hold_canonical')) {
+    /**
+     * Stop WordPress (and themes) from canonical-redirecting /site/ and
+     * /my-site/ paths before the builder router runs. Needed on hosts
+     * with a /faq/ page or a CPT that would otherwise steal /site/slug/zh/.
+     */
+    function apd_sites_hold_canonical($redirect_url, $requested_url = '')
+    {
+        $path = parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH) ?: '';
+        if (preg_match('#^/(?:my-site|site|website-designs|website-builder)/#', $path)) {
+            return false;
+        }
+        return $redirect_url;
+    }
+}
+
 if (function_exists('add_action')) {
-    add_action('template_redirect', 'apd_sites_router', 20);
+    // Priority 1, before redirect_canonical / wp_old_slug_redirect (10).
+    add_action('template_redirect', 'apd_sites_router', 1);
+}
+if (function_exists('add_filter')) {
+    add_filter('redirect_canonical', 'apd_sites_hold_canonical', 0, 2);
 }

@@ -13,67 +13,13 @@ if (!function_exists('apd_site_templates_root')) {
      */
     function apd_site_templates_root(): string
     {
+        if (function_exists('apd_sites_config_get')) {
+            $configured = (string) apd_sites_config_get('templates_root', '');
+            if ('' !== $configured && is_dir($configured)) {
+                return rtrim($configured, '/\\');
+            }
+        }
         return dirname(__DIR__) . '/templates';
-    }
-}
-
-if (!function_exists('apd_sites_fs_tick')) {
-    /**
-     * File-check counter. The plugin loader normally defines this; the fallback
-     * keeps the pure-PHP tests (which load this file on its own) working. It
-     * only does anything when WP_DEBUG is on.
-     */
-    function apd_sites_fs_tick(int $n = 1): void
-    {
-        if (defined('WP_DEBUG') && WP_DEBUG) {
-            $GLOBALS['apd_sites_file_checks'] = (int) ($GLOBALS['apd_sites_file_checks'] ?? 0) + $n;
-        }
-    }
-}
-
-if (!function_exists('apd_site_templates_cache_key')) {
-    /**
-     * Cache key for a templates root. One key per root directory.
-     */
-    function apd_site_templates_cache_key(string $root): string
-    {
-        return 'apd_sites_tpl_' . md5($root);
-    }
-}
-
-if (!function_exists('apd_site_templates_cache_ttl')) {
-    /**
-     * How long the cached template list lives. Cleared earlier on import.
-     */
-    function apd_site_templates_cache_ttl(): int
-    {
-        return defined('HOUR_IN_SECONDS') ? 12 * HOUR_IN_SECONDS : 43200;
-    }
-}
-
-if (!function_exists('apd_site_clear_templates_cache')) {
-    /**
-     * Drop the cached template list. Called when a template is imported or
-     * added so the next scan picks it up. Also bumps a generation counter so
-     * the per-request static memo is discarded even without WordPress.
-     */
-    function apd_site_clear_templates_cache(string $root = ''): void
-    {
-        $GLOBALS['apd_sites_tpl_gen'] = (int) ($GLOBALS['apd_sites_tpl_gen'] ?? 0) + 1;
-
-        if (!function_exists('delete_transient')) {
-            return;
-        }
-        $roots = array();
-        if ('' !== $root) {
-            $roots[] = $root;
-        }
-        if (function_exists('apd_site_templates_root')) {
-            $roots[] = apd_site_templates_root();
-        }
-        foreach (array_unique($roots) as $r) {
-            delete_transient(apd_site_templates_cache_key($r));
-        }
     }
 }
 
@@ -94,7 +40,6 @@ if (!function_exists('apd_site_load_meta')) {
     {
         $id = basename($id);
         $file = rtrim($root, '/\\') . '/' . $id . '/meta.json';
-        apd_sites_fs_tick();
         if (!is_file($file)) {
             return null;
         }
@@ -112,7 +57,6 @@ if (!function_exists('apd_site_template_file')) {
     {
         $id = basename($id);
         $path = rtrim($root, '/\\') . '/' . $id . '/' . $file;
-        apd_sites_fs_tick();
         if (!is_file($path)) {
             return null;
         }
@@ -186,7 +130,11 @@ if (!function_exists('apd_site_render_blocks')) {
             static function ($m) use ($data) {
                 $key   = $m[1];
                 $value = array_key_exists($key, $data) ? $data[$key] : null;
-                return apd_site_truthy($value) ? apd_site_render_blocks($m[2], $data) : '';
+                $parts = preg_split('/\{\{\s*else\s*\}\}/', $m[2], 2);
+                $truth = $parts[0];
+                $falsy = $parts[1] ?? '';
+                $inner = apd_site_truthy($value) ? $truth : $falsy;
+                return apd_site_render_blocks($inner, $data);
             },
             $html
         );
@@ -244,21 +192,29 @@ if (!function_exists('apd_site_render_document')) {
     /**
      * Render a full HTML document around the template body.
      *
-     * Options: title, description, indexing (bool), footer (html), lang.
+     * Options: title, description, indexing (bool), header (html), footer (html),
+     * lang, dir, extra_head (list of tags or a string), after (html after the body),
+     * body (optional HTML that replaces the template render).
      */
     function apd_site_render_document(string $root, string $id, array $data, array $opts = array()): string
     {
         $meta = apd_site_load_meta($root, $id);
         $meta = is_array($meta) ? $meta : array();
 
-        $body = apd_site_render($root, $id, $data);
+        $body = array_key_exists('body', $opts) ? (string) $opts['body'] : apd_site_render($root, $id, $data);
         $css  = apd_site_template_css($root, $id);
         $css  = null === $css ? '' : $css;
+        if (function_exists('apd_sites_fill_image_alts')) {
+            $body = apd_sites_fill_image_alts($body, $data);
+        }
 
         $title    = isset($opts['title']) ? (string) $opts['title'] : (isset($meta['name']) ? (string) $meta['name'] : 'Website');
         $desc     = isset($opts['description']) ? (string) $opts['description'] : '';
         $lang     = isset($opts['lang']) ? (string) $opts['lang'] : 'en-AU';
+        $dir      = isset($opts['dir']) && 'rtl' === $opts['dir'] ? 'rtl' : 'ltr';
+        $header   = isset($opts['header']) ? (string) $opts['header'] : '';
         $footer   = isset($opts['footer']) ? (string) $opts['footer'] : '';
+        $after    = isset($opts['after']) ? (string) $opts['after'] : '';
         $indexing = array_key_exists('indexing', $opts) ? (bool) $opts['indexing'] : true;
         $fonts    = isset($opts['fonts']) && is_array($opts['fonts'])
             ? $opts['fonts']
@@ -283,27 +239,37 @@ if (!function_exists('apd_site_render_document')) {
         if ('' !== $css) {
             $head[] = '<style>' . $css . '</style>';
         }
+        if (!empty($opts['extra_head'])) {
+            if (is_array($opts['extra_head'])) {
+                foreach ($opts['extra_head'] as $tag) {
+                    $tag = trim((string) $tag);
+                    if ('' !== $tag) {
+                        $head[] = $tag;
+                    }
+                }
+            } else {
+                $head[] = (string) $opts['extra_head'];
+            }
+        }
+        if (function_exists('apd_sites_affiliate_hide_css')) {
+            $head[] = '<style>' . apd_sites_affiliate_hide_css() . '</style>';
+        }
 
-        return "<!DOCTYPE html>\n<html lang=\"" . apd_site_escape($lang) . "\">\n<head>\n"
-            . implode("\n", $head) . "\n</head>\n<body>\n" . $body . "\n" . $footer . "\n</body>\n</html>\n";
+        return "<!DOCTYPE html>\n<html lang=\"" . apd_site_escape($lang) . "\" dir=\"" . apd_site_escape($dir) . "\">\n<head>\n"
+            . implode("\n", $head) . "\n</head>\n<body>\n" . $header . $body . $after . "\n" . $footer . "\n</body>\n</html>\n";
     }
 }
 
-if (!function_exists('apd_site_list_templates_raw')) {
+if (!function_exists('apd_site_list_templates')) {
     /**
-     * Scan a root directory once and return id => meta. This is the only place
-     * that walks the templates folder (scandir + is_dir + reading each
-     * meta.json); callers should go through apd_site_list_templates() so the
-     * result is cached.
+     * All templates found in a root directory. id => meta.
      */
-    function apd_site_list_templates_raw(string $root): array
+    function apd_site_list_templates(string $root): array
     {
         $out = array();
-        apd_sites_fs_tick();
         if (!is_dir($root)) {
             return $out;
         }
-        apd_sites_fs_tick();
         $entries = scandir($root);
         if (false === $entries) {
             return $out;
@@ -312,7 +278,6 @@ if (!function_exists('apd_site_list_templates_raw')) {
             if ('.' === $entry || '..' === $entry) {
                 continue;
             }
-            apd_sites_fs_tick();
             if (!is_dir(rtrim($root, '/\\') . '/' . $entry)) {
                 continue;
             }
@@ -321,47 +286,20 @@ if (!function_exists('apd_site_list_templates_raw')) {
                 $out[$entry] = $meta;
             }
         }
+        if (function_exists('apd_sites_config_get')) {
+            $pool = apd_sites_config_get('template_pool', null);
+            if (is_array($pool) && $pool) {
+                $allowed = array();
+                foreach ($pool as $id) {
+                    $id = (string) $id;
+                    if (isset($out[$id])) {
+                        $allowed[$id] = $out[$id];
+                    }
+                }
+                return $allowed;
+            }
+        }
         return $out;
-    }
-}
-
-if (!function_exists('apd_site_list_templates')) {
-    /**
-     * Cached template list: id => meta.
-     *
-     * The scan is done once and then kept in a WordPress transient (12 hours)
-     * plus a static memo for the rest of the request, so a page never walks the
-     * templates folder more than once. An import clears the cache.
-     *
-     * @return array
-     */
-    function apd_site_list_templates(string $root): array
-    {
-        static $memo = array();
-
-        $gen = (int) ($GLOBALS['apd_sites_tpl_gen'] ?? 0);
-        if (isset($memo[$root]) && $memo[$root]['gen'] === $gen) {
-            return $memo[$root]['data'];
-        }
-
-        $key    = apd_site_templates_cache_key($root);
-        $cached = null;
-        if (function_exists('get_transient')) {
-            $hit = get_transient($key);
-            if (is_array($hit)) {
-                $cached = $hit;
-            }
-        }
-
-        if (null === $cached) {
-            $cached = apd_site_list_templates_raw($root);
-            if (function_exists('set_transient')) {
-                set_transient($key, $cached, apd_site_templates_cache_ttl());
-            }
-        }
-
-        $memo[$root] = array('gen' => $gen, 'data' => $cached);
-        return $cached;
     }
 }
 
@@ -494,6 +432,70 @@ if (!function_exists('apd_site_stock_merge')) {
                 }
                 $i++;
             }
+        }
+
+        return $data;
+    }
+}
+
+if (!function_exists('apd_site_sample_data')) {
+    /**
+     * Family-safe sample text and stock copy for a design preview.
+     * Image paths are left empty so apd_site_stock_merge can prefix the
+     * public assets URL onto the template's own stock photos.
+     */
+    function apd_site_sample_data(array $meta): array
+    {
+        $name = trim((string) ($meta['name'] ?? ''));
+        if ('' === $name) {
+            $name = 'Sample Business';
+        }
+        $stock = (isset($meta['stock']) && is_array($meta['stock'])) ? $meta['stock'] : array();
+
+        $copy_rows = static function (array $rows): array {
+            $out = array();
+            foreach ($rows as $row) {
+                if (!is_array($row)) {
+                    continue;
+                }
+                $title = trim((string) ($row['title'] ?? ''));
+                $text  = (string) ($row['text'] ?? '');
+                if ('' === $title && '' === $text) {
+                    continue;
+                }
+                $out[] = array(
+                    'title' => $title,
+                    'text'  => $text,
+                    'image' => '',
+                );
+            }
+            return $out;
+        };
+
+        $data = array(
+            'business_name' => $name,
+            'name'          => $name,
+            'phone'         => '1300 000 000',
+            'email'         => 'hello@example.com',
+            'suburb'        => 'Melbourne',
+            'state'         => 'VIC',
+            'service_area'  => 'Greater Melbourne',
+            'hours'         => 'Mon–Fri 7am–5pm',
+            'cta_text'      => 'Get a free quote',
+            'hero_heading'  => $name,
+            'hero_sub'      => 'Quality work, fair prices, and a team that shows up when they say they will.',
+            'about'         => 'This is a sample page so you can see how the design looks. Your own business name, photos and words will appear here when you use this design.',
+            'logo'          => '',
+            'abn'           => '',
+            'licence'       => '',
+            'testimonials'  => array(),
+        );
+
+        if (!empty($stock['services']) && is_array($stock['services'])) {
+            $data['services'] = $copy_rows($stock['services']);
+        }
+        if (!empty($stock['why_us']) && is_array($stock['why_us'])) {
+            $data['why_us'] = $copy_rows($stock['why_us']);
         }
 
         return $data;

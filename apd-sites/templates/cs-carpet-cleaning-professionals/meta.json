@@ -1,0 +1,188 @@
+{
+    "id": "cs-carpet-cleaning-professionals",
+    "name": "Cleaning (ClickSites)",
+    "example": false,
+    "family": "",
+    "trades": [
+        "cleaner"
+    ],
+    "thumbnail": "images/professional_carpet_cleaning_t_44fc7b790bb0b934c9b627babdb95.webp",
+    "fonts": [
+        "Oswald:wght@400;600;700"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#0b6bcb",
+        "accent2": "#084d92",
+        "muted": "#5a6b78",
+        "font": "Oswald, system-ui, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/professional_carpet_cleaning_t_44fc7b790bb0b934c9b627babdb95.webp",
+        "about_image": "",
+        "gallery": [
+            {
+                "image": "images/1796148905066_421934c8.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796148905380_40352e52.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796148904057_cd20a53b.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796148904173_84aee5d6.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796148905155_5bde81f1.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796148904262_beb536ed.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Deep Carpet Steam Cleaning",
+                "text": "Our hot water extraction removes embedded dirt, bacteria, and allergens, leaving carpets sanitized and refreshed. Ideal for homes with kids and pets, it extends carpet life and improves indoor air quality.",
+                "image": "images/steam_cleaning_machine_on_carp_0295edf1ab3a138ab0fccc756feae.webp"
+            },
+            {
+                "title": "Stain and Odor Removal",
+                "text": "We target tough stains from spills, pets, and everyday accidents using specialized spotting agents and enzymatic treatments that neutralize odors at the source, not just mask them.",
+                "image": "images/close_up_of_technician_applyin_af1d026286d7b3b3c83c040365d94.webp"
+            },
+            {
+                "title": "Eco-Friendly Carpet Care",
+                "text": "Our plant-based, non-toxic cleaning solutions are safe for children, pets, and allergy sufferers. Enjoy a deep clean without harsh chemicals, perfect for maintaining a healthy home environment.",
+                "image": "images/eco_friendly_cleaning_products_e6c2da975001a6933b40675722891.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Deep Stain Removal",
+                "text": "Our advanced extraction methods penetrate carpet fibres to lift even tough stains like wine, pet accidents, and coffee, restoring your carpet's original appearance without damaging the material.",
+                "image": ""
+            },
+            {
+                "title": "Allergen and Bacteria Elimination",
+                "text": "Hot water extraction reaches deep into the carpet pile to kill dust mites, mold spores, and bacteria, significantly improving indoor air quality and reducing allergy symptoms for your family.",
+                "image": "images/close_up_of_steam_cleaning_wan_c2d9c6f349f079f64c0aab38d6a01.webp"
+            },
+            {
+                "title": "Extended Carpet Lifespan",
+                "text": "Regular professional cleaning removes abrasive dirt that wears down fibres, preserving your carpet's texture and colour, delaying costly replacement, and keeping it looking new for years.",
+                "image": "images/clean_fluffy_carpet_in_a_brig_b1f458e5cc18cc8ca6ad14f14a4520.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "carpet-cleaning-professionals",
+    "category": "Cleaning",
+    "placed_app": "aussieplatform"
+}

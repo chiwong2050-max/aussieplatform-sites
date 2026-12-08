@@ -1,0 +1,163 @@
+{
+    "id": "cs-autism-support-workers",
+    "name": "autism support services (ClickSites)",
+    "example": false,
+    "family": "",
+    "trades": [
+        "*"
+    ],
+    "thumbnail": "images/warm_professional_support_work_cf3024db218be977b63255ae17dbb.webp",
+    "fonts": [
+        "Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#c8a138",
+        "accent2": "#907428",
+        "muted": "#5a6b78",
+        "font": "Poppins, sans-serif, system-ui, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/warm_professional_support_work_cf3024db218be977b63255ae17dbb.webp",
+        "about_image": "images/diverse_team_of_autism_support_1243dfd6f58a53c9fd5699418a9d1.webp",
+        "gallery": [],
+        "services": [
+            {
+                "title": "In-Home Behavioral Support",
+                "text": "Our workers provide one-on-one support in your home to build communication, self-help, and social skills using positive reinforcement. We focus on reducing challenging behaviours by teaching alternative skills, and we involve the whole family in the process. Sessions are flexible, ranging from two to eight hours daily.",
+                "image": "images/support_worker_using_picture_c_ad9ec28829bb95d2f080aa6b5c6dd.webp"
+            },
+            {
+                "title": "Community and Social Skills",
+                "text": "We help children, teens, and adults practice social interactions in real community settings\u2014playgrounds, libraries, stores, and social groups. Workers model appropriate behaviours, provide gentle prompts, and celebrate successes. This builds confidence and friendships while reducing isolation for the individual and family.",
+                "image": "images/supervisor_and_support_worker_437468ba50e51d94538beb4f1101a0.webp"
+            },
+            {
+                "title": "Respite and Family Relief",
+                "text": "Our flexible respite care gives family caregivers scheduled breaks during the day, evening, or overnight. Trained workers engage your loved one in preferred activities, follow established routines, and handle any challenges with calm expertise. You return refreshed, knowing your family member enjoyed quality care and fun.",
+                "image": "images/two_support_workers_with_diffe_45ca2ee8eff25bd74d5f6ff732bf3.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Personalized Care Plans",
+                "text": "We begin with a comprehensive assessment of strengths, challenges, and family goals. Then we design a flexible plan that may include communication support, social skills, daily living skills, and behaviour strategies. Plans are reviewed monthly with your input to ensure progress and adjust as needed, giving your loved one the structure to succeed.",
+                "image": ""
+            },
+            {
+                "title": "Community Integration Support",
+                "text": "Our workers accompany individuals to community activities like grocery shopping, library visits, or recreational classes. We focus on building confidence in real-world settings, teaching social navigation, safety awareness, and practical skills in a supportive way. Families report greater independence and reduced anxiety during outings after just a few sessions.",
+                "image": "images/support_worker_and_teenage_boy_d430ea243b6968f4e2899db327185.webp"
+            },
+            {
+                "title": "Respite for Families",
+                "text": "Caring for a loved one with autism is rewarding but can be exhausting. Our trained workers provide reliable respite care, giving family members time to recharge, run errands, or simply rest. You can trust that your loved one is engaged in meaningful activities and safe care, with detailed notes provided after every session.",
+                "image": "images/parent_relaxing_on_a_couch_wit_5beebffc013ac719c80a3db79ad71.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "autism-support-workers",
+    "category": "autism support services",
+    "placed_app": "aussieplatform"
+}

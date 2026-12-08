@@ -44,7 +44,7 @@ if (!function_exists('apd_sites_status_label')) {
             case 'live':
                 return 'Live';
             case 'expired':
-                return 'Expired';
+                return 'Basic (trial ended)';
             case 'rejected':
                 return 'Rejected';
             default:
@@ -60,7 +60,8 @@ if (!function_exists('apd_sites_row_state')) {
             isset($row['status']) ? (string) $row['status'] : 'draft',
             isset($row['trial_start']) ? (string) $row['trial_start'] : '',
             apd_sites_now(),
-            apd_sites_billing_on()
+            apd_sites_billing_on(),
+            isset($row['plan']) ? (string) $row['plan'] : ''
         );
     }
 }
@@ -68,11 +69,11 @@ if (!function_exists('apd_sites_row_state')) {
 if (!function_exists('apd_sites_row_plan_state')) {
     /**
      * The richer plan state for a row (draft, in_review, trial, free_basic,
-     * paid, rejected, trial_ended_live).
+     * paid, rejected, trial_ended_live). Added from aussieplatform-sites dcc431a.
      */
     function apd_sites_row_plan_state(array $row): string
     {
-        return apd_site_plan_state($row, apd_sites_now());
+        return function_exists('apd_site_plan_state') ? apd_site_plan_state($row, apd_sites_now()) : '';
     }
 }
 
@@ -200,13 +201,6 @@ if (!function_exists('apd_sites_admin_handle_post')) {
         $action  = sanitize_key((string) $_POST['apd_sites_action']);
         $reason  = isset($_POST['reason']) ? sanitize_text_field(wp_unslash((string) $_POST['reason'])) : '';
 
-        if ('mark_paid' === $action) {
-            if ($site_id > 0 && apd_sites_mark_paid($site_id, get_current_user_id())) {
-                echo '<div class="notice notice-success"><p>Site marked as paid.</p></div>';
-            }
-            return;
-        }
-
         $status = '';
         if ('approve' === $action) {
             $status = 'live';
@@ -224,6 +218,100 @@ if (!function_exists('apd_sites_admin_handle_post')) {
             }
             echo '<div class="notice notice-success"><p>Site updated.</p></div>';
         }
+
+        $plan_actions = array('save_domain', 'mark_paid', 'mark_yearly', 'mark_monthly', 'clear_paid');
+        if ($site_id > 0 && in_array($action, $plan_actions, true)) {
+            apd_sites_admin_save_domain_or_plan($site_id, $action);
+        }
+        if ('grant_featured_addon' === $action || 'revoke_featured_addon' === $action) {
+            apd_sites_admin_featured_addon($action);
+        }
+    }
+}
+
+
+if (!function_exists('apd_sites_admin_save_domain_or_plan')) {
+    /**
+     * Record a custom-domain request or paid-plan flag. Does not touch nginx.
+     */
+    function apd_sites_admin_save_domain_or_plan(int $site_id, string $action): void
+    {
+        global $wpdb;
+        if (!isset($wpdb) || $site_id <= 0) {
+            return;
+        }
+        $fields  = array('updated' => current_time('mysql'));
+        $formats = array('%s');
+        if ('mark_paid' === $action || 'mark_yearly' === $action) {
+            $fields['plan'] = 'yearly';
+            $formats[]      = '%s';
+        } elseif ('mark_monthly' === $action) {
+            $fields['plan'] = 'monthly';
+            $formats[]      = '%s';
+        } elseif ('clear_paid' === $action) {
+            $fields['plan'] = '';
+            $formats[]      = '%s';
+        } else {
+            $raw = isset($_POST['custom_domain']) ? (string) wp_unslash($_POST['custom_domain']) : '';
+            $raw = trim($raw);
+            $host = '' === $raw ? '' : (function_exists('apd_sites_domain_validate') ? apd_sites_domain_validate($raw) : strtolower($raw));
+            if ('' !== $raw && '' === $host) {
+                echo '<div class="notice notice-error"><p>That domain is not valid. Use a name like example.com, with no http or path.</p></div>';
+                return;
+            }
+            if ('' !== $host && function_exists('apd_sites_domain_is_ours') && apd_sites_domain_is_ours($host)) {
+                echo '<div class="notice notice-error"><p>That is already one of our app addresses. Enter the customer\'s own domain.</p></div>';
+                return;
+            }
+            $status = isset($_POST['custom_domain_status']) ? sanitize_key((string) $_POST['custom_domain_status']) : '';
+            if (function_exists('apd_sites_domain_status_ok') && !apd_sites_domain_status_ok($status)) {
+                $status = '';
+            }
+            if ('' !== $host && '' === $status) {
+                $status = 'requested';
+            }
+            $fields['custom_domain']        = $host;
+            $fields['custom_domain_status'] = $status;
+            $formats[] = '%s';
+            $formats[] = '%s';
+        }
+        $wpdb->update(apd_sites_table(), $fields, array('id' => $site_id), $formats, array('%d'));
+        $row = function_exists('apd_sites_get_site') ? apd_sites_get_site($site_id) : null;
+        $listing_id = $row && isset($row['listing_id']) ? (int) $row['listing_id'] : 0;
+        if ($listing_id && function_exists('apd_sites_on_yearly_plan_paid')) {
+            if ('mark_paid' === $action || 'mark_yearly' === $action) {
+                $paid_at = function_exists('current_time') ? current_time('mysql') : gmdate('Y-m-d H:i:s');
+                apd_sites_on_yearly_plan_paid($site_id, $listing_id, $paid_at);
+            } elseif ('clear_paid' === $action || 'mark_monthly' === $action) {
+                apd_sites_on_yearly_plan_cleared($listing_id);
+            }
+        }
+        echo '<div class="notice notice-success"><p>Site updated.</p></div>';
+    }
+}
+
+if (!function_exists('apd_sites_admin_featured_addon')) {
+    /**
+     * Grant or revoke the standalone featured add-on for a directory listing.
+     * Live flags are only written when billing is on.
+     */
+    function apd_sites_admin_featured_addon(string $action): void
+    {
+        $listing_id = isset($_POST['featured_listing_id']) ? (int) $_POST['featured_listing_id'] : 0;
+        if ($listing_id <= 0) {
+            echo '<div class="notice notice-error"><p>Enter a directory listing ID.</p></div>';
+            return;
+        }
+        if ('grant_featured_addon' === $action && function_exists('apd_sites_featured_grant')) {
+            $paid_at = function_exists('current_time') ? current_time('mysql') : gmdate('Y-m-d H:i:s');
+            apd_sites_featured_grant($listing_id, 'addon', $paid_at, 0);
+            echo '<div class="notice notice-success"><p>Featured add-on recorded for listing #' . (int) $listing_id . ' (12 months). It is applied to the directory only when billing is on.</p></div>';
+            return;
+        }
+        if ('revoke_featured_addon' === $action && function_exists('apd_sites_featured_revoke')) {
+            apd_sites_featured_revoke($listing_id, 'addon');
+            echo '<div class="notice notice-success"><p>Featured add-on removed for listing #' . (int) $listing_id . '.</p></div>';
+        }
     }
 }
 
@@ -234,16 +322,11 @@ if (!function_exists('apd_sites_admin_page')) {
             wp_die('You are not allowed to review sites.');
         }
 
-        // The admin screen needs the plan/trial and AI-writing helpers.
-        if (function_exists('apd_sites_require_templates')) {
-            apd_sites_require_templates();
-        }
-
         apd_sites_admin_handle_post();
 
         $rows = apd_sites_all_sites(200);
 
-        // Plan state filter.
+        // Plan state filter (dcc431a).
         $filter = isset($_GET['state']) ? sanitize_key(wp_unslash((string) $_GET['state'])) : '';
         if ('' !== $filter && in_array($filter, apd_sites_state_filter(), true)) {
             $rows = array_values(array_filter($rows, static function ($row) use ($filter) {
@@ -254,66 +337,78 @@ if (!function_exists('apd_sites_admin_page')) {
         echo '<div class="wrap"><h1>Tradie mini-websites</h1>';
         echo '<p>The site queue mirrors the directory reports queue (reason: Site review). '
             . 'Plan: ' . esc_html(apd_site_plan_text()) . '.</p>';
-        echo '<p>Emails are ' . (apd_sites_emails_on() ? '<strong>on</strong>' : 'off (APD_SITES_EMAILS)') . '.</p>';
+        $domain_on = function_exists('apd_sites_custom_domain_on') && apd_sites_custom_domain_on();
+        echo '<p>Custom domains are connected on request. Record the domain here and send the customer the DNS records. '
+            . ($domain_on ? 'The automatic hook-up switch is on, but adding the nginx alias and certificate is still done by hand.' : 'The automatic hook-up switch is off, so nothing is added to nginx or certificates from this screen.')
+            . '</p>';
+        $emails_on = function_exists('apd_sites_emails_on') && apd_sites_emails_on();
+        echo '<p>Trial emails are ' . ($emails_on ? '<strong>on</strong>' : 'off (APD_SITES_EMAILS)') . '.</p>';
 
         echo '<form method="get" style="margin:0 0 12px">';
         echo '<input type="hidden" name="page" value="apd-sites">';
         echo '<label>Plan state: <select name="state">';
         echo '<option value="">All</option>';
-        foreach (apd_sites_state_filter() as $state) {
-            echo '<option value="' . esc_attr($state) . '"' . ($filter === $state ? ' selected' : '') . '>'
-                . esc_html(apd_sites_plan_label($state)) . '</option>';
+        foreach (apd_sites_state_filter() as $fstate) {
+            echo '<option value="' . esc_attr($fstate) . '"' . ($filter === $fstate ? ' selected' : '') . '>'
+                . esc_html(apd_sites_plan_label($fstate)) . '</option>';
         }
         echo '</select></label> <button class="button">Filter</button>';
         echo '</form>';
 
         echo '<table class="widefat striped"><thead><tr>';
-        echo '<th>ID</th><th>Listing</th><th>Template</th><th>Plan</th><th>Trial left</th><th>Emails</th><th>Flags</th><th>Updated</th><th>Preview</th><th>Action</th>';
+        echo '<th>ID</th><th>Listing</th><th>Template</th><th>Status</th><th>Plan state</th><th>Trial left</th><th>Trial emails</th><th>Domain</th><th>Updated</th><th>Preview</th><th>Action</th>';
         echo '</tr></thead><tbody>';
-
-        $email_labels = function_exists('apd_site_email_types') ? apd_site_email_types() : array();
 
         foreach ($rows as $row) {
             $site_id    = (int) $row['id'];
             $listing_id = (int) $row['listing_id'];
             $template   = (string) $row['template'];
-            $plan       = apd_sites_row_plan_state($row);
+            $state      = apd_sites_row_state($row);
             $days       = apd_site_trial_days_left(isset($row['trial_start']) ? (string) $row['trial_start'] : '', apd_sites_now());
             $preview    = apd_sites_step_url($listing_id, 6, $template);
             $live       = '' !== (string) $row['slug'] ? apd_sites_live_url((string) $row['slug']) : '';
-            $log        = apd_site_email_log($row);
+            $plan_state = apd_sites_row_plan_state($row);
+            $elog       = function_exists('apd_site_email_log') ? apd_site_email_log($row) : array();
 
             echo '<tr>';
             echo '<td>' . esc_html($site_id) . '</td>';
             echo '<td>#' . esc_html($listing_id) . '</td>';
             echo '<td>' . esc_html($template) . '</td>';
-            echo '<td>' . esc_html(apd_sites_plan_label($plan));
-            if ('rejected' === $plan && '' !== (string) $row['note']) {
+            echo '<td>' . esc_html(apd_sites_status_label($state));
+            if ('rejected' === $state && '' !== (string) $row['note']) {
                 echo '<br><small>' . esc_html((string) $row['note']) . '</small>';
             }
-            if ('paid' === $plan && '' !== (string) ($row['paid_at'] ?? '') && '0000-00-00 00:00:00' !== (string) $row['paid_at']) {
-                echo '<br><small>Paid ' . esc_html((string) $row['paid_at']) . ' by #' . esc_html((int) ($row['paid_by'] ?? 0)) . '</small>';
-            }
             echo '</td>';
-
-            echo '<td>' . ('trial' === $plan ? esc_html($days . ' d') : '&mdash;') . '</td>';
-
+            echo '<td>' . esc_html(apd_sites_plan_label($plan_state)) . '</td>';
+            echo '<td>' . ('trial' === $state ? esc_html($days . ' d') : '&mdash;') . '</td>';
             echo '<td><small>';
-            foreach ($email_labels as $type => $label) {
-                $sent_at = isset($log[$type]['sent_at']) ? (string) $log[$type]['sent_at'] : '';
-                echo esc_html($label) . ': ' . ('' !== $sent_at ? esc_html($sent_at) : '&mdash;') . '<br>';
+            foreach ((function_exists('apd_site_email_types') ? apd_site_email_types() : array()) as $etype => $elabel) {
+                $sent_at = isset($elog[$etype]['sent_at']) ? (string) $elog[$etype]['sent_at'] : '';
+                echo esc_html($elabel) . ': ' . ('' !== $sent_at ? esc_html($sent_at) : '&mdash;') . '<br>';
             }
-            echo '</small></td>';
-
-            echo '<td>';
-            if (apd_site_email_optout($row)) {
-                echo '<span class="apd-badge">Reminders off</span>';
+            if (function_exists('apd_site_email_optout') && apd_site_email_optout($row)) {
+                echo '<span class="apd-badge">Reminders off</span> ';
             }
-            if (apd_site_email_is_test($row)) {
+            if (function_exists('apd_site_email_is_test') && apd_site_email_is_test($row)) {
                 echo '<span class="apd-badge">Test</span>';
             }
+            echo '</small></td>';
+            $dom = isset($row['custom_domain']) ? (string) $row['custom_domain'] : '';
+            $dst = isset($row['custom_domain_status']) ? (string) $row['custom_domain_status'] : '';
+            $pln = isset($row['plan']) ? (string) $row['plan'] : '';
+            echo '<td>';
+            if ('' !== $dom) {
+                echo esc_html($dom);
+                if ('' !== $dst) {
+                    echo ' <small>(' . esc_html($dst) . ')</small>';
+                }
+            } else {
+                echo '&mdash;';
+            }
+            if ('' !== $pln) {
+                echo '<br><small>plan: ' . esc_html($pln) . '</small>';
+            }
             echo '</td>';
-
             echo '<td>' . esc_html((string) $row['updated']) . '</td>';
             echo '<td><a href="' . esc_url($preview) . '">Preview</a>';
             if ('' !== $live) {
@@ -326,17 +421,33 @@ if (!function_exists('apd_sites_admin_page')) {
             echo '<input type="hidden" name="site_id" value="' . esc_attr($site_id) . '">';
             echo '<button class="button button-primary" name="apd_sites_action" value="approve">Approve</button> ';
             echo '<button class="button" name="apd_sites_action" value="review">Back to review</button> ';
-            if ('paid' !== $plan) {
-                echo '<button class="button" name="apd_sites_action" value="mark_paid">Mark as paid</button> ';
-            }
             echo '<input type="text" name="reason" placeholder="Reject reason" value="">';
             echo '<button class="button" name="apd_sites_action" value="reject">Reject</button>';
+            echo '<input type="text" name="custom_domain" placeholder="example.com" value="' . esc_attr($dom) . '" style="min-width:140px">';
+            echo '<select name="custom_domain_status">';
+            foreach (array('' => 'Domain status', 'requested' => 'Requested', 'pending' => 'Pending DNS', 'active' => 'Active', 'rejected' => 'Rejected') as $val => $label) {
+                echo '<option value="' . esc_attr($val) . '"' . selected($dst, $val, false) . '>' . esc_html($label) . '</option>';
+            }
+            echo '</select>';
+            echo '<button class="button" name="apd_sites_action" value="save_domain">Save domain</button>';
+            echo '<button class="button" name="apd_sites_action" value="mark_yearly">Mark yearly paid</button>';
+            echo '<button class="button" name="apd_sites_action" value="mark_monthly">Mark monthly paid</button>';
+            echo '<button class="button" name="apd_sites_action" value="clear_paid">Clear paid</button>';
             echo '</form>';
             echo '</td>';
             echo '</tr>';
         }
 
         echo '</tbody></table>';
+
+        echo '<h2>Featured listing add-on</h2>';
+        echo '<p>Use this for a directory listing that does not need a website. The 12-month Featured period is applied to the live directory only when billing is on. Near me results stay sorted by distance.</p>';
+        echo '<form method="post" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 24px">';
+        wp_nonce_field('apd_sites_admin');
+        echo '<input type="number" name="featured_listing_id" min="1" placeholder="Listing ID" style="width:10em">';
+        echo '<button class="button" name="apd_sites_action" value="grant_featured_addon">Grant featured add-on (12 months)</button>';
+        echo '<button class="button" name="apd_sites_action" value="revoke_featured_addon">Revoke featured add-on</button>';
+        echo '</form>';
 
         // Optional AI usage.
         $cap = apd_sites_ai_daily_cap();

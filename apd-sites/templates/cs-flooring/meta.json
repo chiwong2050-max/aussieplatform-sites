@@ -1,0 +1,184 @@
+{
+    "id": "cs-flooring",
+    "name": "Flooring Installation (ClickSites)",
+    "example": false,
+    "family": "",
+    "trades": [
+        "*"
+    ],
+    "thumbnail": "images/modern_living_room_with_beauti_9b2605bd110814351157cfcbf41e0.webp",
+    "fonts": [
+        "Montserrat:wght@400;600;700"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#0b6bcb",
+        "accent2": "#084d92",
+        "muted": "#5a6b78",
+        "font": "system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/modern_living_room_with_beauti_9b2605bd110814351157cfcbf41e0.webp",
+        "about_image": "images/professional_flooring_team_wor_848a2ea928030e3719ff90c65feed.webp",
+        "gallery": [
+            {
+                "image": "images/1795793952926_09d876db.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795793953321_9fb81daa.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795793953795_e33f0fce.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795793953970_a3edab2d.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795793952841_aa1a0f8c.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Custom Flooring Installation",
+                "text": "From hardwood and laminate to luxury vinyl plank, we install floors that match your style and perform under daily life. We handle everything from removal of old flooring to final trim for a seamless result.",
+                "image": "images/installer_laying_hardwood_plan_9668d6c9ddf0a10c9ee8b9adae4d4.webp"
+            },
+            {
+                "title": "Timber Sanding & Polishing",
+                "text": "Revive worn-out timber floors with our dustless sanding and premium finishes. We remove scratches and stains, then apply durable coatings that protect and beautify for years.",
+                "image": "images/close_up_of_floor_sanding_mach_9d5e915cc12907339b1855b621911.webp"
+            },
+            {
+                "title": "Floor Repair & Restoration",
+                "text": "Water damage, gaps, and squeaks are no match for our repair team. We replace damaged boards, reinforce subfloors, and restore your floor's structural integrity and appearance.",
+                "image": "images/bamboo_flooring_installation_i_0dc02eeb90a6825533b23ea6c0a27.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Choose the Right Material",
+                "text": "Hardwood offers timeless beauty and can be refinished multiple times. Laminate provides scratch-resistant durability at a lower cost. Vinyl excels in moisture-prone areas like kitchens and baths. Consider traffic, style, and budget to select the perfect fit for your lifestyle.",
+                "image": ""
+            },
+            {
+                "title": "Prepare Your Subfloor Properly",
+                "text": "A smooth, dry, level subfloor prevents squeaks, uneven wear, and premature failure. We inspect for moisture, repair cracks, and install underlayment to ensure your new floor stays stable and quiet for decades.",
+                "image": ""
+            },
+            {
+                "title": "Professional Installation Techniques",
+                "text": "Acclimating materials, using correct expansion gaps, and precise cutting around doorways and vents are critical. Our installers follow manufacturer guidelines and industry best practices to deliver a flawless finish that lasts.",
+                "image": "images/installer_cutting_flooring_pla_0de6a5305fbd99a1439455be7219d.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "flooring",
+    "category": "Flooring Installation",
+    "placed_app": "aussieplatform"
+}

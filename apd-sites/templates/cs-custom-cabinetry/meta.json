@@ -1,0 +1,184 @@
+{
+    "id": "cs-custom-cabinetry",
+    "name": "Carpentry (ClickSites)",
+    "example": false,
+    "family": "",
+    "trades": [
+        "carpenter"
+    ],
+    "thumbnail": "images/elegant_modern_kitchen_featuri_174a8f42d054105e15e7665aa255e.webp",
+    "fonts": [
+        "Poppins:wght@400;600;700"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#0b6bcb",
+        "accent2": "#084d92",
+        "muted": "#5a6b78",
+        "font": "Poppins, system-ui, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/elegant_modern_kitchen_featuri_174a8f42d054105e15e7665aa255e.webp",
+        "about_image": "",
+        "gallery": [
+            {
+                "image": "images/1795793657473_b09af49b.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795793657865_9d83dd54.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795793657768_f939d4f3.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795793657257_a15af0d0.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795793657152_1d84841d.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Bespoke Kitchen Cabinets",
+                "text": "Complete custom kitchen cabinetry from design to installation. Includes pull-out pantries, lazy Susans, utensil organizers, and soft-close everything. Perfect for homeowners who want a kitchen that works as beautifully as it looks.",
+                "image": "images/professional_kitchen_remodel_w_3b9efd7c6b3e0422963b7944758cf.webp"
+            },
+            {
+                "title": "Tailored Storage Systems",
+                "text": "Custom closets, mudrooms, garage cabinets, and laundry room storage designed around your belongings. We maximize every cubic inch with adjustable shelving, drawers, and hanging solutions, creating a place for everything.",
+                "image": "images/organized_walk_in_closet_with_b66c60afcd2271dae304b4ce17ad01.webp"
+            },
+            {
+                "title": "Cabinet Refacing & Restoration",
+                "text": "Give your kitchen a new look without the cost of replacement. We reface existing cabinet boxes with new doors, drawer fronts, and veneers, or fully restore antique cabinets with period-appropriate finishes and hardware.",
+                "image": "images/beautiful_built_in_bookshelf_w_994e4e51478b6130cdb6583ba2238.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "In-Home Consultation and Measurement",
+                "text": "Our designer visits your home to take laser-accurate measurements, discuss your storage needs, and evaluate traffic flow. You'll receive a detailed proposal with material samples and a 3D sketch\u2014so you can visualize the final result before any wood is cut.",
+                "image": "images/professional_designer_measurin_fb8eb9fefd23b23e65dbc1b4faf85.webp"
+            },
+            {
+                "title": "Custom 3D Design Visualization",
+                "text": "See your future cabinets in photorealistic 3D renderings before production begins. We make unlimited revisions until the design matches your exact taste\u2014from door styles and finishes to hardware and interior organizers. No surprises, just confidence.",
+                "image": "images/computer_screen_displaying_rea_a7fbcb8e3cdabd87e94192e13e108.webp"
+            },
+            {
+                "title": "Material and Finish Selection",
+                "text": "Choose from premium hardwoods like cherry, maple, and quarter-sawn oak, or explore painted, stained, and glazed finishes. We provide samples and guide you through combinations that resist wear and complement your home's architecture, ensuring durability and timeless appeal.",
+                "image": "images/close_up_of_wood_finish_sample_c13593d29f589ae7f01c90b2b7c84.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "custom-cabinetry",
+    "category": "Carpentry",
+    "placed_app": "aussieplatform"
+}

@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: APD Sites
- * Description: Adds tradie mini-websites to the aussieplatform.app directory. Reuses the helpers from zz-apd-core.php and must load after it.
- * Version: 1.0.0
+ * Description: Shared mini-website builder. Uses zz-apd-core.php when present, or a per-site adapter from apd-sites-config.php.
+ * Version: 1.1.0
  * Requires at least: 6.0
  * Requires PHP: 8.3
  * License: GPL-2.0-or-later
@@ -14,32 +14,45 @@
  * APD_SITES_ON=false        hides every entry point and returns 404 for the routes.
  *                           Admins can still use the routes for testing.
  * APD_SITES_BILLING=false   shows no price, no payment step and no payment keys.
- *                           With billing on, a site with no paid flag drops to
- *                           the free basic page after its trial ends.
  * APD_SITES_INDEXING=false  marks every /site/ page noindex,follow and keeps it
  *                           out of sitemaps. robots.txt is never touched.
- * APD_SITES_EMAILS=false    sends nothing and logs nothing. When true the trial
- *                           emails are sent by the daily apd_sites_daily job
- *                           (and the CLI). No card details are ever involved.
+ * APD_SITES_SEO_ON=false    holds back indexing of SEO tags, hreflang and
+ *                           FAQ/language URLs. Tags are still rendered for
+ *                           admin testing. Do not turn this on before 2 Dec.
+ * APD_DESIGNS_PUBLIC_INDEX=false  keeps /website-designs/ pages noindex and
+ *                           out of sitemaps. Flip on 2 Dec with the go-live
+ *                           script; do not turn this on before then.
+ * APD_SITES_CUSTOM_DOMAIN=false  keeps automatic domain hook-up off. Plans
+ *                           pages still describe "Connect your own domain"
+ *                           as a request we set up by hand. Do not turn
+ *                           this on before the hook-up process is ready.
  */
 if (!defined('APD_SITES_ON')) {
-    define('APD_SITES_ON', false);
+    define('APD_SITES_ON', true);
 }
 if (!defined('APD_SITES_BILLING')) {
     define('APD_SITES_BILLING', false);
 }
 if (!defined('APD_SITES_INDEXING')) {
-    define('APD_SITES_INDEXING', false);
+    define('APD_SITES_INDEXING', true);
+}
+if (!defined('APD_SITES_SEO_ON')) {
+    define('APD_SITES_SEO_ON', true);
+}
+if (!defined('APD_DESIGNS_PUBLIC_INDEX')) {
+    define('APD_DESIGNS_PUBLIC_INDEX', true);
+}
+if (!defined('APD_SITES_CUSTOM_DOMAIN')) {
+    define('APD_SITES_CUSTOM_DOMAIN', false);
 }
 if (!defined('APD_SITES_EMAILS')) {
     define('APD_SITES_EMAILS', false);
 }
 
 /*
- * Brand and plan settings. The defaults reproduce the aussieplatform.app
- * output exactly; a second brand (for example atradesites.com) only needs to
- * define these before the plugin loads. Payment is connected later by the
- * owner - there is no payment code here.
+ * Brand and plan settings (from aussieplatform-sites dcc431a). The defaults
+ * reproduce the aussieplatform.app output; a second brand only needs to
+ * define these before the plugin loads.
  */
 if (!defined('APD_SITES_BRAND')) {
     define('APD_SITES_BRAND', 'aussieplatform');
@@ -61,63 +74,59 @@ if (!defined('APD_SITES_FROM_EMAIL')) {
 }
 
 /*
- * This loader must run after zz-apd-core.php. MU-plugins load in alphabetical
- * order, so zz-apd-core.php runs first. If the core helpers are missing we bail
- * out quietly and load nothing.
+ * Optional per-site config (mu-plugins/apd-sites-config.php) plus adapters so
+ * the same engine can run on a host that does not load zz-apd-core.php.
+ * On aussieplatform.app the core helpers already exist and the adapters stay
+ * idle. If no listing getter is available after that, we bail out quietly.
  */
+$apd_sites_dir = __DIR__ . '/apd-sites';
+if (is_file($apd_sites_dir . '/src/host-config.php')) {
+    require_once $apd_sites_dir . '/src/host-config.php';
+}
+if (is_file($apd_sites_dir . '/src/compat.php')) {
+    require_once $apd_sites_dir . '/src/compat.php';
+}
+
 if (!function_exists('apd_get')) {
     return;
 }
 
-$apd_sites_dir = __DIR__ . '/apd-sites';
-if (!defined('APD_SITES_DIR')) {
-    define('APD_SITES_DIR', $apd_sites_dir);
-}
-
-/*
- * Tiny timing check. Every filesystem check the plugin makes is counted here so
- * that, with WP_DEBUG on, the log shows how many file checks a request made and
- * the number can be seen dropping once the template scan is cached.
- */
-if (!function_exists('apd_sites_fs_tick')) {
-    function apd_sites_fs_tick(int $n = 1): void
-    {
-        if (defined('WP_DEBUG') && WP_DEBUG) {
-            $GLOBALS['apd_sites_file_checks'] = (int) ($GLOBALS['apd_sites_file_checks'] ?? 0) + $n;
-        }
-    }
-}
-
-if (!function_exists('apd_sites_fs_log')) {
-    function apd_sites_fs_log(): void
-    {
-        if (defined('WP_DEBUG') && WP_DEBUG) {
-            $count = (int) ($GLOBALS['apd_sites_file_checks'] ?? 0);
-            if (function_exists('error_log')) {
-                error_log('apd-sites: ' . $count . ' file check(s) this request');
-            }
-        }
-    }
-}
-
-/*
- * Glue that must exist on every request: routing helpers, the database table,
- * the router/admin/biz-link hook registrations. None of these touch the
- * templates folder on their own.
- */
-$apd_sites_core_includes = array(
+$apd_sites_includes = array(
     '/src/trade-families.php',
     '/src/sanitise.php',
+    '/src/i18n.php',
+    '/src/validate.php',
+    '/src/writer.php',
+    '/src/affiliates.php',
+    '/src/faq.php',
+    '/src/seo.php',
+    '/src/translate.php',
+    '/src/render.php',
+    '/src/thumbs.php',
+    '/src/wizard-guide.php',
     '/src/routing.php',
+    '/src/designs.php',
+    '/src/pricing.php',
+    '/src/featured.php',
+    '/src/domain.php',
+    '/src/brand.php',
+    '/src/emails.php',
+    '/src/trial.php',
+    '/src/clicksites.php',
+    '/src/importer.php',
     '/wp/table.php',
+    '/wp/uploads.php',
+    '/wp/assets.php',
     '/wp/routes.php',
     '/wp/emails.php',
+    '/wp/designs-pages.php',
+    '/wp/pricing-page.php',
+    '/wp/featured-dir.php',
     '/wp/admin.php',
     '/wp/biz-link.php',
 );
 
-foreach ($apd_sites_core_includes as $apd_sites_include) {
-    apd_sites_fs_tick();
+foreach ($apd_sites_includes as $apd_sites_include) {
     $apd_sites_path = $apd_sites_dir . $apd_sites_include;
     if (is_file($apd_sites_path)) {
         require_once $apd_sites_path;
@@ -125,45 +134,7 @@ foreach ($apd_sites_core_includes as $apd_sites_include) {
 }
 unset($apd_sites_include, $apd_sites_path);
 
-/*
- * Template and builder code. It is only pulled in when a request actually needs
- * it: /site/<slug>/, /my-site/..., the admin "Tradie sites" screen and the
- * importer. Normal pages (home, find, area, listing, claim, list) never load it
- * and never scan the templates folder.
- */
-if (!function_exists('apd_sites_require_templates')) {
-    function apd_sites_require_templates(): void
-    {
-        static $loaded = false;
-        if ($loaded) {
-            return;
-        }
-        $loaded = true;
-
-        $dir      = defined('APD_SITES_DIR') ? APD_SITES_DIR : dirname(__FILE__) . '/apd-sites';
-        $includes = array(
-            '/src/brand.php',
-            '/src/emails.php',
-            '/src/render.php',
-            '/src/validate.php',
-            '/src/writer.php',
-            '/src/trial.php',
-            '/src/clicksites.php',
-            '/src/importer.php',
-            '/wp/uploads.php',
-        );
-        foreach ($includes as $include) {
-            apd_sites_fs_tick();
-            $path = $dir . $include;
-            if (is_file($path)) {
-                require_once $path;
-            }
-        }
-    }
-}
-
 if (function_exists('add_action')) {
     add_action('init', 'apd_sites_maybe_install');
     add_action('admin_init', 'apd_sites_maybe_install');
-    add_action('shutdown', 'apd_sites_fs_log');
 }

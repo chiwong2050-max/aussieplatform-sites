@@ -1,0 +1,182 @@
+{
+    "id": "cs-gasfitter",
+    "name": "gasfitter",
+    "example": false,
+    "family": "",
+    "trades": [
+        "*"
+    ],
+    "thumbnail": "images/1795791337649_8ff27bd8.webp",
+    "fonts": [],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#121845",
+        "accent2": "#0d1132",
+        "muted": "#5a6b78",
+        "font": "system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/carbon_monoxide_detector_mount_c61a2493b47c09e95c9740532a115.webp",
+        "about_image": "images/friendly_professional_gasfitte_44843b9743614c61281abdc596c6c.webp",
+        "gallery": [
+            {
+                "image": "images/1795791337649_8ff27bd8.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795791337773_fe0b2e1d.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795791337043_8131a8a6.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795791337273_84b44780.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795791337313_7acaaa40.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Gas Line Installation & Repair",
+                "text": "We install new gas lines for stoves, fireplaces, BBQs, and heaters, and repair existing lines with durable materials. Each job includes pressure testing and safety certification, giving you complete confidence.",
+                "image": "images/licensed_gasfitter_installing_e6f82be161074874b66011aaa24311.webp"
+            },
+            {
+                "title": "Appliance Installation & Conversion",
+                "text": "From natural gas to propane conversions to new appliance hookups, we ensure correct connections, leak-free seals, and compliance with manufacturer specs. Perfect for kitchens, laundry, and outdoor living.",
+                "image": "images/professional_connecting_gas_ho_3a146f324058bbf58680f8b55c357.webp"
+            },
+            {
+                "title": "Emergency Leak Detection & Repair",
+                "text": "Available 24/7 for gas leaks, we use electronic detectors and soap tests to pinpoint issues quickly, then repair them on the spot. Your safety is our priority.",
+                "image": "images/emergency_gasfitter_van_with_f_6f2741621dc7fdb91be710edd69d7.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Verify Licensing",
+                "text": "Hiring a gasfitter ensures work meets safety codes and regulations. Unlicensed work can lead to dangerous gas leaks or carbon monoxide issues. Always ask for credentials.",
+                "image": ""
+            },
+            {
+                "title": "Understand Common Gasfitting Jobs",
+                "text": "From installing new gas lines to converting appliances, we handle complex piping, fittings, and pressure tests. They also provide compliance certificates for insurance and resale.",
+                "image": "images/gasfitter_installing_copper_ga_26bbf5fd01d2e9097df43331b4dc4.webp"
+            },
+            {
+                "title": "Know When to Call a Pro",
+                "text": "Signs like a rotten egg smell, hissing near pipes, or yellow burner flames signal danger. Never attempt DIY gas repairs\u2014turn off the gas and call a technician immediately.",
+                "image": "images/emergency_gas_leak_detection_w_5c2097faa1e6c485b12b7d540e243.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "gasfitter",
+    "category": "General",
+    "placed_app": "aussieplatform"
+}

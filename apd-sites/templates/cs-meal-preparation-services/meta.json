@@ -1,0 +1,174 @@
+{
+    "id": "cs-meal-preparation-services",
+    "name": "meal_preparation_services (ClickSites)",
+    "example": false,
+    "family": "",
+    "trades": [
+        "*"
+    ],
+    "thumbnail": "images/modern_meal_prep_containers_fi_ba708bda85ee19ed371798de781f5.webp",
+    "fonts": [],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#f19ef2",
+        "accent2": "#ae72ae",
+        "muted": "#5a6b78",
+        "font": "system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/modern_meal_prep_containers_fi_ba708bda85ee19ed371798de781f5.webp",
+        "about_image": "images/professional_team_of_chefs_and_e0f886103578acccad0b9174517e3.webp",
+        "gallery": [
+            {
+                "image": "images/1795844564245_ccf85557.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795844563783_0febf9fe.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795844564054_5bd52abe.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Healthy Meal Delivery",
+                "text": "Enjoy a weekly rotating menu of fresh, chef-prepared meals delivered to your door. Choose from breakfast, lunch, and dinner options that are ready in minutes and tailored to your taste and health goals.",
+                "image": "images/delivery_person_handing_a_bran_ec6fd024d658ced16b8ff8ed310dd.webp"
+            },
+            {
+                "title": "Customised Nutrition Plans",
+                "text": "Work with our in-house dietitians to build a personalized meal plan based on your dietary restrictions, fitness goals, and preferences. We adjust calories, macros, and ingredients to support your unique journey.",
+                "image": "images/nutritionist_consulting_with_a_2259f3d8bd429f88a92505bd71354.webp"
+            },
+            {
+                "title": "Corporate Wellness Meals",
+                "text": "Fuel your team with healthy catered lunches or individual meal subscriptions. Our corporate programs boost productivity, reduce absenteeism, and show employees you care about their well-being.",
+                "image": "images/modern_office_break_room_with_1da2f40fc95778c33c174ca7838bb5.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Chef-Crafted Recipes Every Week",
+                "text": "Our culinary team creates a rotating menu of globally inspired dishes, from Mediterranean bowls to Asian stir-fries. Each recipe is tested for flavor and balanced for macros, so you never get bored and always stay on track with your goals.",
+                "image": ""
+            },
+            {
+                "title": "Fresh Ingredients, No Preservatives",
+                "text": "We partner with local farms to bring you produce harvested at peak ripeness. Meals are cooked in small batches and delivered chilled, never frozen, so you enjoy restaurant-quality freshness without any artificial additives or hidden junk.",
+                "image": "images/fresh_organic_vegetables_and_h_fcedf3d39e01d6fe8f49a80514069.webp"
+            },
+            {
+                "title": "Portion-Controlled for Your Goals",
+                "text": "Every meal is carefully portioned with calorie and macro counts clearly labeled, helping you manage weight, build muscle, or simply maintain a balanced diet. No measuring, no guesswork\u2014just the right amount to keep you satisfied.",
+                "image": ""
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "meal-preparation-services",
+    "category": "meal_preparation_services",
+    "placed_app": "aussieplatform"
+}

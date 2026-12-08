@@ -1,0 +1,163 @@
+{
+    "id": "cs-carpentry-woodwork-services",
+    "name": "Carpentry (ClickSites)",
+    "example": false,
+    "family": "",
+    "trades": [
+        "carpenter"
+    ],
+    "thumbnail": "images/beautifully_crafted_built_in_b_496998d23bc5eaf7c92108e02480a.webp",
+    "fonts": [
+        "Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#c8a138",
+        "accent2": "#907428",
+        "muted": "#5a6b78",
+        "font": "Poppins, sans-serif, system-ui, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/beautifully_crafted_built_in_b_496998d23bc5eaf7c92108e02480a.webp",
+        "about_image": "images/professional_portrait_of_a_mas_f5318e1c1bf638ee59dc59af6ecce.webp",
+        "gallery": [],
+        "services": [
+            {
+                "title": "Custom Furniture Design",
+                "text": "From concept to completion, we create one-of-a-kind tables, beds, and shelving tailored to your space and style. You get a piece that fits perfectly and reflects your personality.",
+                "image": "images/contemporary_living_room_featu_91e90a0e065b1fdf8f5240cf9b025.webp"
+            },
+            {
+                "title": "Kitchen and Bath Remodeling",
+                "text": "Transform the heart of your home with custom cabinetry, countertops, and wood accents. ",
+                "image": "images/renovated_kitchen_with_custom_c7b746a58f1461439d24aa81182f1d.webp"
+            },
+            {
+                "title": "Repair and Restoration",
+                "text": "Don't replace\u2014restore. We fix squeaky floors, damaged furniture, rotted wood, and more. ",
+                "image": "images/carpenter_s_hands_repairing_a_adfdd81252def0f4fa8c3e8761608f.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Choose the Right Wood Species",
+                "text": "Understanding wood types is crucial for durability and aesthetics. Hardwoods like oak and maple offer strength for furniture, while softwoods like pine are ideal for framing. ",
+                "image": "images/close_up_of_various_wood_sampl_0c75ed9b7ba5bfb6d171daae5bd98.webp"
+            },
+            {
+                "title": "Mastering Joinery Techniques",
+                "text": "The strength of a piece lies in its joints. From dovetails to mortise-and-tenon, we use time-tested methods that ensure your furniture won't wobble or crack. ",
+                "image": "images/detailed_macro_shot_of_a_dovet_5288e14b831d99f3e5d5772898738.webp"
+            },
+            {
+                "title": "Finishing for Longevity",
+                "text": "A quality finish protects wood from moisture, UV rays, and daily wear. We apply stains, oils, and lacquers that enhance the natural grain while providing a durable surface. ",
+                "image": "images/artisan_applying_wood_finish_w_8ead5d901ed8ba8928d59197f365f.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "carpentry-woodwork-services",
+    "category": "Carpentry",
+    "placed_app": "aussieplatform"
+}

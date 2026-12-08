@@ -1,0 +1,192 @@
+{
+    "id": "cs-plastering-drywall-repair",
+    "name": "Plastering (ClickSites)",
+    "example": false,
+    "family": "",
+    "trades": [
+        "*"
+    ],
+    "thumbnail": "images/ai-3A86k-editRvJJp05.webp",
+    "fonts": [
+        "Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#c8a138",
+        "accent2": "#907428",
+        "muted": "#5a6b78",
+        "font": "Poppins, sans-serif, system-ui, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/ai-3A86k-editRvJJp05.webp",
+        "about_image": "",
+        "gallery": [
+            {
+                "image": "images/ai-3DyrB-editYuuh5W8.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/ai-4643D-editBX7oTCS.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/ai-tX8fm.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/before_and_after_comparison_of_73109b4b3f88536a23b536597b4e1.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/close_up_of_drywall_crack_repa_0f120392562c5dc4b846d59477b4a.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/construction_team_installing_d_ffa23a722bb3a6713e857d03a7400.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/cozy_living_room_with_freshly_332cbf200d51fee671e0f838b2d355.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Seamless Drywall Repair",
+                "text": "From small holes to large water damage, we deliver invisible repairs that match your existing texture and paint. We handle the mess, protect your home, and leave walls smooth and ready for painting.",
+                "image": "images/professional_drywall_repair_te_f78bfc693927d40f46827ae3edb57.webp"
+            },
+            {
+                "title": "Custom Plaster Finishes",
+                "text": "Create a unique look with Venetian plaster, lime wash, or textured finishes. Our skilled artisans craft durable, beautiful surfaces that add depth and luxury to any room, from feature walls to full interiors.",
+                "image": "images/variety_of_plaster_finish_samp_cdad5a857066145b8cd74c67f118e.webp"
+            },
+            {
+                "title": "Full Drywall Installation",
+                "text": "For new construction or renovations, we install and finish drywall to the highest standard. We manage framing, insulation, hanging, taping, and sanding\u2014delivering ready-to-paint walls and ceilings on schedule.",
+                "image": "images/large_drywall_installation_pro_c53f25b101056be589b33bc25fb12.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Traditional Lime Plaster Restoration",
+                "text": "Restore the character of older homes with traditional lime plaster techniques. We match existing textures and materials, ensuring breathable, durable walls that preserve historic integrity while preventing future cracking and moisture issues.",
+                "image": "images/close_up_of_artisan_hands_appl_20ee44e2aa75e38cd9ccacf5e0ae7.webp"
+            },
+            {
+                "title": "Modern Venetian Plaster Finishes",
+                "text": "Elevate interiors with polished Venetian plaster\u2014a luxurious, marble-like finish achieved through multiple thin layers and burnishing. Perfect for feature walls, columns, and high-end spaces, this durable finish adds depth and elegance.",
+                "image": "images/elegant_interior_wall_with_pol_fbec031f50f93f56cda62bb4009fc.webp"
+            },
+            {
+                "title": "Skim Coating for Smooth Perfection",
+                "text": "Hide imperfections and outdated textures with a professional skim coat. We apply thin layers of joint compound to create a perfectly smooth surface ready for paint or wallpaper, transforming rough or damaged walls into flawless canvases.",
+                "image": ""
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "plastering-drywall-repair",
+    "category": "Plastering",
+    "placed_app": "aussieplatform"
+}

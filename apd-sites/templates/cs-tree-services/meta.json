@@ -1,0 +1,188 @@
+{
+    "id": "cs-tree-services",
+    "name": "Tree Services (ClickSites)",
+    "example": false,
+    "family": "",
+    "trades": [
+        "*"
+    ],
+    "thumbnail": "images/professional_arborist_in_safet_8058ca220caacbe00b3e057da2ee4.webp",
+    "fonts": [
+        "Poppins:wght@400;600;700"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#0b6bcb",
+        "accent2": "#084d92",
+        "muted": "#5a6b78",
+        "font": "system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/professional_arborist_in_safet_8058ca220caacbe00b3e057da2ee4.webp",
+        "about_image": "images/professional_team_of_three_arb_8145fdfe4c89d667156ce952ff357.webp",
+        "gallery": [
+            {
+                "image": "images/1795795504111_78e99538.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795795504368_66c01f8c.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795795503495_1a89413f.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795795503644_f91ebe5b.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795795504643_3ea8d9bd.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795795503910_2bef0a4f.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Tree Removal & Stump Grinding",
+                "text": "Safe, efficient removal of hazardous or unwanted trees, including emergency storm damage. Our crew handles all sizes and locations, and grinds stumps to leave your property clean and ready for new use.",
+                "image": "images/tree_removal_crew_with_crane_a_c9e84aed9beca74c406886e017214.webp"
+            },
+            {
+                "title": "Tree Pruning & Trimming",
+                "text": "Precision pruning to improve health, safety, and appearance. We remove deadwood, thin canopies, elevate low branches, and shape trees to enhance your landscape and prevent property damage.",
+                "image": "images/arborist_pruning_a_tree_with_p_41965be882f11b0973a15b588e7fe.webp"
+            },
+            {
+                "title": "Tree Health & Disease Management",
+                "text": "Comprehensive care including soil analysis, fertilization, pest control, and disease treatment. We diagnose issues early and implement effective, eco-friendly solutions to keep your trees thriving for years.",
+                "image": "images/arborist_injecting_treatment_i_a05421fd099644949edef9385f01a.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Disease Diagnosis and Treatment",
+                "text": "Early detection of common tree diseases like oak wilt, Dutch elm disease, and root rot can save your tree. Our arborists perform thorough inspections and develop targeted treatment plans using safe, effective methods to restore health and prevent spread.",
+                "image": ""
+            },
+            {
+                "title": "Soil and Root Care",
+                "text": "Healthy trees start with healthy soil. We analyze soil composition, improve aeration, and apply organic amendments to enhance nutrient uptake. Proper root zone management prevents compaction and encourages deep, stable root systems.",
+                "image": "images/close_up_of_hands_in_work_glov_6487839bb8736e230739d34259045.webp"
+            },
+            {
+                "title": "Insect and Pest Management",
+                "text": "Protect your trees from destructive pests like emerald ash borer, aphids, and spider mites. We use integrated pest management strategies\u2014combining biological controls, horticultural oils, and targeted treatments\u2014to eliminate infestations without harming beneficial insects.",
+                "image": "images/arborist_spraying_organic_pest_cab4e76c227ee89685eb17fcd6ad9.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "tree-services",
+    "category": "Tree Services",
+    "placed_app": "aussieplatform"
+}

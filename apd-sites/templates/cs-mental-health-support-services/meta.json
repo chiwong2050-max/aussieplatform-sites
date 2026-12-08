@@ -1,0 +1,192 @@
+{
+    "id": "cs-mental-health-support-services",
+    "name": "Mental Health Support Services (ClickSites)",
+    "example": false,
+    "family": "",
+    "trades": [
+        "*"
+    ],
+    "thumbnail": "images/a_warm_supportive_scene_of_a_b2391bf7c0fbf94b5fd5f934cb1c81e.webp",
+    "fonts": [
+        "Montserrat:wght@400;600;700"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#0b6bcb",
+        "accent2": "#084d92",
+        "muted": "#5a6b78",
+        "font": "Montserrat, system-ui, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/a_warm_supportive_scene_of_a_b2391bf7c0fbf94b5fd5f934cb1c81e.webp",
+        "about_image": "images/professional_team_of_mental_he_179d704ceb5f279327c7e44d4b061.webp",
+        "gallery": [
+            {
+                "image": "images/client_and_support_worker_cook_cc9bbcb9d1b2a262cc5c56b38f703.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/friendly_coordinator_conductin_d39616768da28ceb92b0b88d91220.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/img-010.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/img-055.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/img-075.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/supervisor_having_a_supportive_87c021520898a8299265705c63e01.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/support_worker_assisting_clien_368615736ccd22955d96f1be1f7a7.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Personalized In-Home Support",
+                "text": "One-on-one assistance with daily routines, emotional support, and safety monitoring, tailored to your mental health needs. Perfect for those transitioning from hospital or needing ongoing companionship and structure at home.",
+                "image": "images/support_worker_helping_client_292696d3cbd1afc8f8baac2cdd60de.webp"
+            },
+            {
+                "title": "Community Integration Programs",
+                "text": "Structured activities and supported outings to help you reconnect with society, rebuild social skills, and rediscover hobbies. Our workers provide encouragement and practical assistance every step of the way.",
+                "image": "images/client_and_support_worker_atte_a6ff77bb5641375ec5f16ffc32c07.webp"
+            },
+            {
+                "title": "Respite Care for Families",
+                "text": "Give your family peace of mind with professional short-term care. We provide reliable, compassionate coverage so you can rest, knowing your loved one is in capable hands and engaged in meaningful activities.",
+                "image": "images/family_member_handing_over_car_12e643c53232af48b600e55301da6.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Compassionate, Qualified Professionals",
+                "text": "Our support workers undergo rigorous training in mental health first aid, de-escalation techniques, and person-centred care. They bring empathy, patience, and practical skills to every visit, ensuring you feel safe and understood. Many hold certifications in counseling or social work, and all are background-checked and supervised by licensed clinicians.",
+                "image": "images/close_up_of_a_supportive_careg_cb1ce1fa91a46fcea3143bb05b8f3.webp"
+            },
+            {
+                "title": "Consistent and Reliable Care",
+                "text": "We match you with a dedicated support worker who visits on a schedule that works for you, building a trusting relationship over time. No more rotating strangers; you get familiar faces who know your story, preferences, and goals, providing stability that is crucial for mental health recovery.",
+                "image": "images/a_friendly_support_worker_and_51825cad4aa0b7358190c1326bf47e.webp"
+            },
+            {
+                "title": "Culturally Sensitive Support",
+                "text": "Our team reflects the diversity of our community, and we honour your cultural background, language, and values. We carefully match you with a worker who understands your lived experience, ensuring communication is clear and care is respectful of your traditions and beliefs.",
+                "image": "images/diverse_group_of_mental_health_c03966f013f10b209e8623bb15430.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "mental-health-support-services",
+    "category": "Mental Health Support Services",
+    "placed_app": "aussieplatform"
+}

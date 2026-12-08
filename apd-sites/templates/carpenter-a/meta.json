@@ -1,0 +1,184 @@
+{
+    "id": "carpenter-a",
+    "name": "Carpenter Workshop",
+    "example": false,
+    "family": "",
+    "trades": [
+        "carpenter"
+    ],
+    "thumbnail": "images/modern_carpenter_workshop_with_b584afff40ebc307ba60b0827846c.webp",
+    "fonts": [
+        "Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900"
+    ],
+    "colors": {
+        "bg": "#eeeee6",
+        "accent": "#c8a138",
+        "accent2": "#907428",
+        "muted": "#5a6b78",
+        "font": "Poppins, sans-serif, system-ui, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/modern_carpenter_workshop_with_b584afff40ebc307ba60b0827846c.webp",
+        "about_image": "images/professional_team_of_carpenter_6e5910af9e8c898c77539c4128151.webp",
+        "gallery": [
+            {
+                "image": "images/1795707029820_68c9e42c.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795707029264_c44da577.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795707029742_5498f0b5.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795707029511_026480d8.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795707029360_7c434146.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795707029975_721e0ec5.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Custom Furniture Design",
+                "text": "Create a statement piece that fits your space perfectly. We collaborate with you from sketch to final installation, ensuring every detail\u2014from wood species to hardware\u2014reflects your taste. Our furniture is built to last a lifetime and become a family heirloom.",
+                "image": "images/beautiful_custom_built_in_book_8f90b4447293c558f852e4469f2fa.webp"
+            },
+            {
+                "title": "Home Renovation Carpentry",
+                "text": "Transform your entire home with new trim, doors, built-ins, and structural work. We manage the carpentry aspects of your renovation with clean job sites, on-time scheduling, and transparent communication, so your project stays on track and on budget.",
+                "image": "images/carpenter_building_a_wooden_de_86be3a88ffd4f3d321de87967d3a6.webp"
+            },
+            {
+                "title": "Custom Closets and Storage",
+                "text": "Say goodbye to clutter with custom storage solutions designed around your lifestyle. We build walk-in closets, pantry systems, and garage organizers that maximize space and accessibility. Our designs blend seamlessly with your home's architecture.",
+                "image": "images/walk_in_closet_with_custom_woo_69cef3e73ece828818872d4f6c7e6.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Precision Trim and Molding Installation",
+                "text": "Enhance your home's character with custom trim, crown molding, and baseboards. Our carpenters ensure seamless joints and flawless finishes that add elegance and value. We work with a variety of wood species and profiles to match your existing decor or create a whole new look.",
+                "image": "images/1795707029264_c44da577.webp"
+            },
+            {
+                "title": "Custom Cabinetry and Built-Ins",
+                "text": "Maximize space and style with custom-built cabinets, bookcases, and entertainment centres. We design and build pieces that fit your exact dimensions and storage needs, using quality hardware and soft-close hinges for a premium feel that lasts for decades.",
+                "image": "images/beautiful_custom_built_in_book_8f90b4447293c558f852e4469f2fa.webp"
+            },
+            {
+                "title": "Deck and Outdoor Structures",
+                "text": "Extend your living space outdoors with custom decks, pergolas, and sheds. We use pressure-treated and composite materials that withstand the elements, ensuring safety, durability, and curb appeal. From initial design to final stain, we handle every step.",
+                "image": "images/carpenter_building_a_wooden_de_86be3a88ffd4f3d321de87967d3a6.webp"
+            }
+        ]
+    }
+}

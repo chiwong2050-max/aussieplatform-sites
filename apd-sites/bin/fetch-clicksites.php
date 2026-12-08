@@ -210,14 +210,3 @@ if ($fail) {
         echo "    - {$f}\n";
     }
 }
-
-// The fetched files are raw input for bin/import-clicksites.php, which is what
-// actually adds a template. Clearing here keeps the cached template scan honest
-// if a design is added by hand from the fetched files.
-$render = dirname(__DIR__) . '/src/render.php';
-if (is_file($render)) {
-    require_once $render;
-    if (function_exists('apd_site_clear_templates_cache')) {
-        apd_site_clear_templates_cache();
-    }
-}

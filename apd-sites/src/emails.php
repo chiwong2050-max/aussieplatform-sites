@@ -102,6 +102,16 @@ if (!function_exists('apd_site_email_due')) {
             return '';
         }
 
+        // Production records paid plans in the existing `plan` column: never
+        // send trial reminders to a site that is already paid.
+        if ((int) ($site['paid'] ?? 0) > 0) {
+            return '';
+        }
+        $pv = strtolower(trim((string) ($site['plan'] ?? '')));
+        if ('' !== $pv && (function_exists('apd_site_plan_is_paid') ? apd_site_plan_is_paid($pv) : in_array($pv, array('paid', 'yearly', 'monthly'), true))) {
+            return '';
+        }
+
         $status = strtolower(trim((string) ($site['status'] ?? '')));
         $slug   = trim((string) ($site['slug'] ?? '')) ;
         if (('pending' !== $status && 'live' !== $status) || '' === $slug) {

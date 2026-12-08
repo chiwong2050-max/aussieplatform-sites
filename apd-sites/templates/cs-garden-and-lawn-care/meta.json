@@ -1,0 +1,188 @@
+{
+    "id": "cs-garden-and-lawn-care",
+    "name": "garden and lawn care",
+    "example": false,
+    "family": "",
+    "trades": [
+        "*"
+    ],
+    "thumbnail": "images/beautifully_manicured_backyard_caabbff701f2d9ba909b6bd81659f.webp",
+    "fonts": [
+        "Poppins:wght@400;600;700"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#0b6bcb",
+        "accent2": "#084d92",
+        "muted": "#5a6b78",
+        "font": "system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/beautifully_manicured_backyard_caabbff701f2d9ba909b6bd81659f.webp",
+        "about_image": "images/professional_team_of_landscape_c5be884d0cc0ff47855ea68bc7e9a.webp",
+        "gallery": [
+            {
+                "image": "images/1796030743151_05dd1098.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796030743646_31fd3b44.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796030743449_a874fc20.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796030744201_5af143e1.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796030744434_ebe15439.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1796030743810_386395c3.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Lawn Health & Maintenance",
+                "text": "Comprehensive lawn care including mowing, fertilization, weed control, aeration, and pest management. We create a customised plan to achieve a thick, green lawn that boosts curb appeal and withstands seasonal stress.",
+                "image": "images/professional_landscaper_mowing_e0c634de66ac7319717e0aee713c3.webp"
+            },
+            {
+                "title": "Custom Garden Design",
+                "text": "From concept to installation, we design and plant beautiful gardens tailored to your style, soil, and sunlight. Includes plant selection, bed preparation, mulching, and hardscape elements for a cohesive outdoor space.",
+                "image": "images/landscape_designer_showing_gar_6840aa1c9208d3b20846def12ebd5.webp"
+            },
+            {
+                "title": "Seasonal Cleanup & Prep",
+                "text": "Spring and fall cleanup services that remove debris, prune, mulch, and prepare your landscape for changing weather. Includes leaf removal, gutter cleaning, and winterization to protect your investment year-round.",
+                "image": "images/worker_in_gloves_collecting_fa_05a2dc0781fd6f5442283a8cadfa2.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Master the Art of Mowing",
+                "text": "Mowing height and frequency dramatically affect lawn health. Keep cool-season grasses at 3\u20134 inches and never remove more than one-third of the blade at once. Alternate mowing patterns to prevent soil compaction and leave clippings as natural fertilizer.",
+                "image": "images/close_up_of_a_lawn_mower_cutti_b0210012f9064d9a7c92ad58575fa.webp"
+            },
+            {
+                "title": "Feed Your Lawn Right",
+                "text": "A balanced fertilization schedule in early spring and late fall provides essential nutrients without overloading the soil. Perform a soil test to match fertilizer type to your lawn's needs, and choose slow-release organic options for steady growth and fewer burn risks.",
+                "image": "images/hand_in_gardening_glove_spread_d590dd282921cd7b66616bd382abb.webp"
+            },
+            {
+                "title": "Water Deeply, Not Daily",
+                "text": "Deep, infrequent watering encourages deep root growth and drought resistance. Most lawns need about 1 inch of water per week, including rainfall. Water early morning to reduce evaporation and fungal diseases, and adjust based on season and soil type.",
+                "image": "images/sprinkler_system_watering_a_lu_6f014cfd7cbbdb565bc8d11306124.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "garden-and-lawn-care",
+    "category": "General",
+    "placed_app": "aussieplatform"
+}

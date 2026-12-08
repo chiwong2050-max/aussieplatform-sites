@@ -1,0 +1,172 @@
+{
+    "id": "cs-ndis-support-providers",
+    "name": "Home care (ClickSites)",
+    "example": false,
+    "family": "",
+    "trades": [
+        "carer"
+    ],
+    "thumbnail": "images/warm_and_inclusive_scene_showi_cd92cc0d32503ab9920878ea980a7.webp",
+    "fonts": [
+        "Poppins:wght@400;600;700"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#0b6bcb",
+        "accent2": "#084d92",
+        "muted": "#5a6b78",
+        "font": "Poppins, system-ui, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/warm_and_inclusive_scene_showi_cd92cc0d32503ab9920878ea980a7.webp",
+        "about_image": "",
+        "gallery": [
+            {
+                "image": "images/1795841092028_434ac723.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795841091792_4d4438dd.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Personalised In-Home Support",
+                "text": "Our trained support workers assist with daily tasks like personal care, meal preparation, and housekeeping, enabling you to live independently in the comfort of your own home. We respect your routines and promote your dignity at every step.",
+                "image": "images/support_worker_assisting_with_5cda1f07aa1ae1c90eeb8601cc1d82.webp"
+            },
+            {
+                "title": "Community Access & Social Inclusion",
+                "text": "We help you engage with your community through social outings, appointments, and recreational activities. Our team supports you to build friendships, learn new skills, and participate fully in the activities you enjoy.",
+                "image": "images/support_worker_and_participant_58736f12c5ded092da786b07ba0a9.webp"
+            },
+            {
+                "title": "NDIS Plan Management & Coordination",
+                "text": "Navigating the NDIS can be complex. Our experienced coordinators help you understand your plan, connect with services, and manage your funding effectively, so you can focus on achieving your goals without administrative stress.",
+                "image": "images/diverse_team_of_disability_sup_cc90df206a860172730104e122798.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Personalised Support Plans",
+                "text": "NDIS support providers work with you to design a plan that reflects your individual needs, preferences, and goals. They help you identify the right services and supports, ensuring every dollar of your NDIS funding is used effectively to maximise your independence and quality of life.",
+                "image": ""
+            },
+            {
+                "title": "Daily Living Assistance",
+                "text": "From personal care to household tasks, providers offer practical help that enables you to live safely and comfortably at home. Services are delivered by trained, respectful staff who support your dignity and encourage your autonomy in everyday routines.",
+                "image": "images/support_worker_assisting_indiv_d58c9be0154d06e53d03f55a98137.webp"
+            },
+            {
+                "title": "Community Engagement",
+                "text": "Providers help you participate in social, recreational, and educational activities. Whether it's attending appointments, joining a club, or learning new skills, they facilitate meaningful community connections that reduce isolation and build confidence.",
+                "image": "images/support_worker_and_participant_ce1194ce2491660f56996d80b476b.webp"
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "ndis-support-providers",
+    "category": "Home care",
+    "placed_app": "aussieplatform"
+}

@@ -1,0 +1,184 @@
+{
+    "id": "cs-local-lawn-care",
+    "name": "local lawn care",
+    "example": false,
+    "family": "",
+    "trades": [
+        "*"
+    ],
+    "thumbnail": "images/beautifully_manicured_green_la_b5667f7a5d023eb21d845f7eeeca7.webp",
+    "fonts": [
+        "Oswald:wght@400;600;700"
+    ],
+    "colors": {
+        "bg": "#ffffff",
+        "accent": "#0b6bcb",
+        "accent2": "#084d92",
+        "muted": "#5a6b78",
+        "font": "Oswald, sans-serif, system-ui, sans-serif"
+    },
+    "fields": [
+        {
+            "key": "business_name",
+            "label": "Business name",
+            "type": "text",
+            "required": true,
+            "max": 80
+        },
+        {
+            "key": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "max": 32
+        },
+        {
+            "key": "email",
+            "label": "Email",
+            "type": "email",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "suburb",
+            "label": "Suburb",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "state",
+            "label": "State",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "service_area",
+            "label": "Service area",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "abn",
+            "label": "ABN",
+            "type": "text",
+            "required": false,
+            "max": 20
+        },
+        {
+            "key": "licence",
+            "label": "Licence",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "logo",
+            "label": "Logo URL",
+            "type": "url",
+            "required": false,
+            "max": 240
+        },
+        {
+            "key": "hero_heading",
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "max": 120
+        },
+        {
+            "key": "hero_sub",
+            "label": "Sub-heading",
+            "type": "text",
+            "required": false,
+            "max": 200
+        },
+        {
+            "key": "about",
+            "label": "About",
+            "type": "textarea",
+            "required": false,
+            "max": 1200
+        },
+        {
+            "key": "cta_text",
+            "label": "Call to action",
+            "type": "text",
+            "required": false,
+            "max": 60
+        },
+        {
+            "key": "hours",
+            "label": "Hours",
+            "type": "text",
+            "required": false,
+            "max": 120
+        }
+    ],
+    "stock": {
+        "hero_image": "images/beautifully_manicured_green_la_b5667f7a5d023eb21d845f7eeeca7.webp",
+        "about_image": "",
+        "gallery": [
+            {
+                "image": "images/1795794738817_7c1b3042.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795794739485_08fdf072.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795794738901_15ec72c3.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795794739074_19d831c2.webp",
+                "caption": ""
+            },
+            {
+                "image": "images/1795794738676_1da05dab.webp",
+                "caption": ""
+            }
+        ],
+        "services": [
+            {
+                "title": "Premium Lawn Mowing",
+                "text": "Weekly or bi-weekly mowing with precise height adjustment, edging, and cleanup. We leave your lawn looking neat, healthy, and professionally maintained.",
+                "image": "images/professional_lawn_mowing_servi_ce01b7cd54266c7c791fa85fac16d.webp"
+            },
+            {
+                "title": "Lawn Fertilization Program",
+                "text": "Customised fertilization and weed control treatments that promote thick, green turf. Includes soil testing to target deficiencies and annual plan options.",
+                "image": "images/before_and_after_lawn_improvem_6a85b4664951bd08da0986f563092.webp"
+            },
+            {
+                "title": "Seasonal Cleanup & Aeration",
+                "text": "Spring and fall cleanups, core aeration, and overseeding to revitalize your lawn. We remove debris, dethatch, and prepare your grass for vigorous growth.",
+                "image": "images/team_of_landscapers_raking_lea_3ad4407b2a431ac2f94617e60a3a0.webp"
+            }
+        ],
+        "why_us": [
+            {
+                "title": "Perfect Cut Every Time",
+                "text": "Our mowing crews follow a strict pattern and height schedule to promote thick, weed-resistant grass. We adjust our blades and cutting height based on season and grass type, ensuring a clean, precise cut without scalping.",
+                "image": "images/close_up_of_a_professional_law_f54bf2f9c7968f18dc88a31d42329.webp"
+            },
+            {
+                "title": "Edging & Trimming",
+                "text": "We detail every edge along driveways, sidewalks, and flower beds, creating crisp lines that define your landscape. Our string trimmers and edgers deliver a finished look that stands out.",
+                "image": "images/landscaper_using_a_string_trim_451db2f149e92853f9ff7b6b878c8.webp"
+            },
+            {
+                "title": "Seasonal Mowing Schedules",
+                "text": "We adapt mowing frequency to grass growth rates, offering weekly or bi-weekly plans during peak season. This prevents overgrowth and keeps your lawn looking neat without stress.",
+                "image": ""
+            }
+        ]
+    },
+    "source": "cs-check",
+    "cs_slug": "local-lawn-care",
+    "category": "General",
+    "placed_app": "aussieplatform"
+}

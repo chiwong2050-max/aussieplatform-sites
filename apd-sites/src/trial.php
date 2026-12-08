@@ -4,8 +4,9 @@
  * dependency, so the decisions can be unit tested.
  *
  * With APD_SITES_BILLING off, publishing a site simply starts a free trial and
- * sends it to the review queue. When the trial runs out the site stays live and
- * the owner only sees a friendly banner.
+ * sends it to the review queue. When the trial runs out and billing is still
+ * off, the site stays live and the owner only sees a friendly banner. When
+ * billing is on, an unpaid site becomes a free basic page with the host brand.
  */
 
 if (!function_exists('apd_sites_brand')) {
@@ -28,15 +29,15 @@ if (!function_exists('apd_site_trial_days')) {
 
 if (!function_exists('apd_site_plan_text')) {
     /**
-     * The plan shown on the publish step. Built from the brand settings so the
-     * same wording works for a second brand. The defaults reproduce the
-     * aussieplatform.app string exactly.
+     * The plan shown on the publish step.
      */
     function apd_site_plan_text(): string
     {
-        return 'Free ' . apd_site_trial_days() . '-day trial, then '
-            . apd_sites_currency() . apd_sites_price_month() . '/month or '
-            . apd_sites_currency() . apd_sites_price_year() . '/year (GST included)';
+        if (function_exists('apd_sites_pricing_offer')) {
+            $offer = apd_sites_pricing_offer();
+            return (string) ($offer['plan_text'] ?? '');
+        }
+        return '14-day free trial, then A$49 a year or A$9 a month (GST included)';
     }
 }
 
@@ -82,7 +83,7 @@ if (!function_exists('apd_site_trial_state')) {
      * @param bool   $billing     Whether billing is switched on.
      * @return string draft|review|trial|live|expired|rejected
      */
-    function apd_site_trial_state(string $status, string $trial_start, int $now, bool $billing): string
+    function apd_site_trial_state(string $status, string $trial_start, int $now, bool $billing, string $plan = ''): string
     {
         $status = strtolower(trim($status));
         if ('draft' === $status) {
@@ -104,7 +105,10 @@ if (!function_exists('apd_site_trial_state')) {
         if ($now <= $end) {
             return 'trial';
         }
-        return $billing ? 'live' : 'expired';
+        if ($billing && function_exists('apd_site_plan_is_paid') && apd_site_plan_is_paid($plan)) {
+            return 'live';
+        }
+        return 'expired';
     }
 }
 
@@ -130,6 +134,14 @@ if (!function_exists('apd_site_plan_state')) {
 
         $status = strtolower(trim((string) ($site['status'] ?? 'draft')));
         $paid   = (int) ($site['paid'] ?? 0) > 0;
+        // Production records paid plans in the existing `plan` column
+        // (yearly / monthly / paid, set by the admin plan buttons).
+        if (!$paid && '' !== trim((string) ($site['plan'] ?? ''))) {
+            $pv = strtolower(trim((string) $site['plan']));
+            $paid = function_exists('apd_site_plan_is_paid')
+                ? apd_site_plan_is_paid($pv)
+                : in_array($pv, array('paid', 'yearly', 'monthly'), true);
+        }
 
         if ('draft' === $status) {
             return 'draft';
