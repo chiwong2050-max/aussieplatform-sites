@@ -61,6 +61,14 @@ if (!defined('APD_SITES_FROM_EMAIL')) {
 }
 
 /*
+ * WordPress 7.2 sitemap route fix for the apd-designs / apd-pricing sitemaps.
+ * Loaded before the apd_get() check below so it works on every site with this plugin.
+ */
+if (is_file(__DIR__ . '/apd-sites/wp/sitemap-route.php')) {
+    require_once __DIR__ . '/apd-sites/wp/sitemap-route.php';
+}
+
+/*
  * This loader must run after zz-apd-core.php. MU-plugins load in alphabetical
  * order, so zz-apd-core.php runs first. If the core helpers are missing we bail
  * out quietly and load nothing.
