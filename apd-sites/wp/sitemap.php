@@ -38,7 +38,7 @@ if (!function_exists('apd_sites_sitemap_trade_state_url')) {
 if (!function_exists('apd_sites_sitemap_trade_area_url')) {
     function apd_sites_sitemap_trade_area_url(string $slug, string $state, string $name, $postcode): string
     {
-        return '/trade/' . $slug . '/' . strtolower($state) . '/' . apd_slug($name) . '-' . (int) $postcode . '/';
+        return '/trade/' . $slug . '/' . strtolower($state) . '/' . apd_slug($name) . '-' . preg_replace('/[^0-9A-Za-z]/', '', (string) $postcode) . '/';
     }
 }
 
@@ -79,6 +79,42 @@ if (!function_exists('apd_sites_sitemap_site_indexable')) {
     }
 }
 
+if (!function_exists('apd_sites_sitemap_supported')) {
+    /**
+     * The shared sitemap is built from the aussieplatform directory core
+     * (listings + suburbs tables, trades). Sites whose directory is a
+     * different engine do not have these helpers; there the plugin leaves
+     * /sitemap.xml alone so the site's own sitemap keeps working.
+     * A site can force it off with define('APD_SITES_SITEMAP', false).
+     */
+    function apd_sites_sitemap_supported(): bool
+    {
+        if (defined('APD_SITES_SITEMAP') && !APD_SITES_SITEMAP) {
+            return false;
+        }
+        foreach (array('apd_tb', 'apd_subt', 'apd_live_sql', 'apd_trades', 'apd_slug', 'apd_url', 'apd_area_url') as $fn) {
+            if (!function_exists($fn)) {
+                return false;
+            }
+        }
+        global $wpdb;
+        if (!isset($wpdb)) {
+            return false;
+        }
+        static $tables_ok = null;
+        if (null === $tables_ok) {
+            $prev = $wpdb->suppress_errors(true);
+            $l    = (string) apd_tb('listings');
+            $s    = (string) apd_subt();
+            $tables_ok = ('' !== $l && '' !== $s
+                && $wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $l)) === $l
+                && $wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $s)) === $s);
+            $wpdb->suppress_errors($prev);
+        }
+        return (bool) $tables_ok;
+    }
+}
+
 if (!function_exists('apd_sites_sitemap_collect')) {
     /**
      * Build every indexable URL with its real last-changed date.
@@ -92,7 +128,7 @@ if (!function_exists('apd_sites_sitemap_collect')) {
     function apd_sites_sitemap_collect(): array
     {
         global $wpdb;
-        if (!isset($wpdb) || !function_exists('home_url') || !function_exists('apd_tb')) {
+        if (!isset($wpdb) || !function_exists('home_url') || !apd_sites_sitemap_supported()) {
             return array();
         }
 
@@ -192,7 +228,7 @@ if (!function_exists('apd_sites_sitemap_collect')) {
         // The home and the fixed pages follow the newest listing change.
         $siteLatest = apd_site_sitemap_latest($allDates);
         $entries[]  = apd_site_sitemap_entry(home_url('/'), $siteLatest, 'daily', '1.0');
-        foreach (array('/trades/', '/about/', '/contact/', '/privacy/', '/terms/', '/rules/') as $path) {
+        foreach (array('/trades/', '/about/', '/contact/', '/privacy/', '/terms/', '/rules/', '/faq/') as $path) {
             $entries[] = apd_site_sitemap_entry(home_url($path), $siteLatest, 'monthly', '0.5');
         }
 
@@ -351,7 +387,7 @@ if (!function_exists('apd_sites_sitemap_build')) {
      */
     function apd_sites_sitemap_build(): int
     {
-        if (!defined('ABSPATH') || !function_exists('home_url')) {
+        if (!defined('ABSPATH') || !function_exists('home_url') || !apd_sites_sitemap_supported()) {
             return 0;
         }
         $entries = apd_sites_sitemap_entries();
@@ -410,6 +446,10 @@ if (!function_exists('apd_sites_sitemap_serve')) {
         $path = function_exists('apd_site_request_path')
             ? apd_site_request_path((string) ($_SERVER['REQUEST_URI'] ?? ''))
             : (string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH);
+
+        if (!apd_sites_sitemap_supported()) {
+            return; // site has its own sitemap: leave it alone.
+        }
 
         $file = '';
         if (preg_match('#^/sitemap\.xml/?$#', $path)) {
