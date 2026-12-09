@@ -279,6 +279,46 @@ marker**. A **state filter** narrows the list. A note at the top says whether th
 trial emails are on (`APD_SITES_EMAILS`). The same screen shows the AI usage log
 (calls per day) and the current daily cap.
 
+## AI search (sitemap and IndexNow)
+
+Everything that helps ChatGPT, Perplexity, Claude and the other AI search
+tools find, read and recommend these pages lives in the **shared plugin code**,
+so every site running the plugin gets it. It is served by the plugin itself, on
+`template_redirect` at priority 3, so it wins over any older sitemap handler.
+
+**Sitemap.** The plugin serves `/sitemap.xml` (a sitemap index) and its child
+files `/sitemap-<n>.xml`:
+
+- **A real per-page `<lastmod>`.** Each `<loc>` carries the date that page last
+  changed — the database `updated` column — never one shared date for every
+  page. A page with no usable date has **no** `<lastmod>` at all (it is never
+  stamped with today's date). Trade, trade+state, trade+suburb and area pages
+  are dated from the newest change among the listings they actually show.
+- **A sitemap index, at most 50,000 URLs per file.** The URL list is split into
+  files of at most 50,000 (the sitemaps.org limit) and `/sitemap.xml` lists
+  them, each with its own latest date.
+- **Only indexable pages are listed.** Listing pages need a contact **and** an
+  address; mini-websites need indexing switched on, a `live` status, a slug and
+  a business name. `noindex` and thin pages are kept out.
+- **Fast.** The URL list costs **two** queries and is cached in a transient
+  (6 hours); the XML is cached on disk (6 hours). Ordinary page requests pay
+  nothing for it. Creating or changing a page drops the cached list so the next
+  sitemap request rebuilds it.
+
+**IndexNow.** When a page is created, or its content or state changes, the
+plugin queues its URL and sends it to IndexNow (`api.indexnow.org`) so Bing,
+Yandex and the AI crawlers that read the same feed pick the change up quickly:
+
+- The key is read from the **`INDEXNOW_KEY` environment variable** only (never
+  from the repo). The key file is served by the server; the plugin never creates
+  it. No key means nothing is ever sent.
+- URLs are **batched, at most 100 per call and at most one call a minute**, and
+  posted **non-blocking on `shutdown`**, so a visitor is never made to wait.
+- Failures are **ignored (logged only)**; `noindex` and thin pages are never
+  pinged.
+
+Nothing here changes AdSense, `robots.txt` or any existing `noindex` choice.
+
 ## Safety
 
 - Every text field runs through `apd_family_ok()`; a failure holds the page for
@@ -309,7 +349,10 @@ publish, **every plan state**, the **free basic page** (keeps the content, hides
 the paid parts, owner-only Upgrade link), the **brand-setting defaults** (output
 stays byte-identical), the **trial email decisions** (never twice, opt-out,
 test and owner-less sites skipped, switch off sends nothing) and the **dry-run
-plan** (carries no address), and runs `php -l` on every file.
+plan** (carries no address), the **sitemap `<lastmod>`** (real dates, no shared
+today, an index over 50,000 URLs, per-url dates in the XML) and the **IndexNow
+helpers** (absolute and unique URLs, at most 100 per call, noindex pages never
+pinged, the documented endpoint), and runs `php -l` on every file.
 
 ## Layout
 
@@ -319,9 +362,11 @@ apd-sites/
   src/                      pure PHP: renderer, sanitiser, validator, trade
                             mapper, router gate, importer, clicksites parser,
                             writer (no-AI + AI), trial helpers, brand settings,
-                            trial email decisions and wording
+                            trial email decisions and wording, sitemap and
+                            IndexNow helpers
   wp/                       routes, DB table, uploads, admin screen, biz link,
-                            trial email sending (wp_mail + cron)
+                            trial email sending (wp_mail + cron), shared
+                            sitemap (index + per-page lastmod) and IndexNow
   templates/                <id>/{template.html, style.css, meta.json, thumb}
   bin/                      fetch-clicksites.php, import-clicksites.php,
                             send-trial-emails.php

@@ -117,11 +117,15 @@ $apd_sites_core_includes = array(
     '/src/trade-families.php',
     '/src/sanitise.php',
     '/src/routing.php',
+    '/src/sitemap.php',
+    '/src/indexnow.php',
     '/wp/table.php',
     '/wp/routes.php',
     '/wp/emails.php',
     '/wp/admin.php',
     '/wp/biz-link.php',
+    '/wp/sitemap.php',
+    '/wp/indexnow.php',
 );
 
 foreach ($apd_sites_core_includes as $apd_sites_include) {

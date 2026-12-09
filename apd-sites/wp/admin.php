@@ -26,6 +26,13 @@ if (!function_exists('apd_sites_set_status')) {
             $formats[]      = '%s';
         }
         $wpdb->update(apd_sites_table(), $fields, array('id' => $site_id), $formats, array('%d'));
+
+        // Approving (live) or rejecting a site changes whether the page is
+        // indexable: refresh the sitemap and queue the page for IndexNow.
+        if (function_exists('apd_sites_page_changed')) {
+            apd_sites_page_changed(0, $site_id);
+        }
+
         return true;
     }
 }

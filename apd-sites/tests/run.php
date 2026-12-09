@@ -62,6 +62,8 @@ require_once $src_dir . '/emails.php';
 require_once $src_dir . '/clicksites.php';
 require_once $src_dir . '/writer.php';
 require_once $src_dir . '/importer.php';
+require_once $src_dir . '/sitemap.php';
+require_once $src_dir . '/indexnow.php';
 require_once $repo_root . '/reference/zz-apd-core.php';
 
 $GLOBALS['apd_pass'] = 0;
@@ -635,7 +637,90 @@ $capped = apd_sites_email_plan(
 t_eq(2, count($capped), 'the plan never exceeds the per-run cap');
 
 /* ------------------------------------------------------------------ *
- * 17. php -l on every file
+ * 17. Sitemap <lastmod> and IndexNow
+ * ------------------------------------------------------------------ */
+echo "\nSitemap lastmod and IndexNow\n";
+
+// A real per-page date is used as-is, never replaced by one shared today.
+t_eq('2026-03-04', apd_site_sitemap_norm_date('2026-03-04 09:30:00'), 'a MySQL datetime becomes a plain date');
+t_eq('2026-03-04', apd_site_sitemap_norm_date('2026-03-04'), 'a plain date is kept as-is');
+t_eq('', apd_site_sitemap_norm_date(''), 'an empty date stays empty (no fake today)');
+t_eq('', apd_site_sitemap_norm_date('0000-00-00 00:00:00'), 'a zero MySQL date stays empty');
+t_eq('2026-03-04', apd_site_sitemap_norm_date((string) strtotime('2026-03-04 12:00:00')), 'a unix timestamp becomes a plain date');
+
+t_eq('2026-03-04', apd_site_sitemap_latest(array('2026-01-01', '2026-03-04', '2025-12-31')), 'latest picks the newest real date');
+t_eq('', apd_site_sitemap_latest(array('', '0000-00-00')), 'latest ignores empty dates');
+
+// Every URL keeps its own lastmod.
+$e_a  = apd_site_sitemap_entry('https://example.com/a/', '2026-01-02', 'weekly', '0.6');
+$e_b  = apd_site_sitemap_entry('https://example.com/b/', '2026-05-06', 'weekly', '0.6');
+t_eq('2026-01-02', $e_a['lastmod'], 'an entry keeps its own lastmod');
+t_ok($e_a['lastmod'] !== $e_b['lastmod'], 'two pages can carry different lastmod dates');
+
+$e_none = apd_site_sitemap_entry('https://example.com/c/', '');
+t_ok(!isset($e_none['lastmod']), 'an entry with no real date has no lastmod at all');
+
+// Chunking keeps each file under the 50,000 URL limit (sitemap index).
+$many = array();
+for ($i = 0; $i < 50010; $i++) {
+    $many[] = apd_site_sitemap_entry('https://example.com/p/' . $i . '/', '');
+}
+$chunks = apd_site_sitemap_chunk($many);
+t_eq(2, count($chunks), 'a list over 50,000 URLs splits into a two-file sitemap index');
+t_eq(50000, count($chunks[0]), 'the first file holds exactly 50,000 URLs');
+t_eq(10, count($chunks[1]), 'the remainder goes into the second file');
+
+// The XML is valid and each <url> carries its own date.
+$xml = apd_site_sitemap_urlset_xml(array($e_a, $e_b));
+t_ok(false !== strpos($xml, '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'), 'the file is a valid sitemap urlset');
+t_ok(false !== strpos($xml, '<loc>https://example.com/a/</loc><lastmod>2026-01-02</lastmod>'), 'each url carries its own lastmod');
+t_ok(false === strpos($xml, gmdate('Y-m-d')), 'no page is stamped with the current date');
+t_ok(false === strpos($xml, '<lastmod></lastmod>'), 'a page with no date gets no empty lastmod tag');
+
+$index_xml = apd_site_sitemap_index_xml(array(array('loc' => 'https://example.com/sitemap-1.xml', 'lastmod' => '2026-05-06')));
+t_ok(false !== strpos($index_xml, '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'), 'the index is a valid sitemapindex');
+t_ok(false !== strpos($index_xml, '<loc>https://example.com/sitemap-1.xml</loc>'), 'the index points at the child file');
+
+// IndexNow batching: absolute, unique, at most 100 per call.
+$batches = apd_site_indexnow_batch(array(
+    'https://example.com/a/',
+    'https://example.com/a/',
+    'not-a-url',
+    '',
+    'https://example.com/b/',
+), 100);
+t_eq(1, count($batches), 'the cleaned URL list fits in one call');
+t_eq(2, count($batches[0]), 'duplicates and non-absolute URLs are dropped');
+
+$big = array();
+for ($i = 0; $i < 250; $i++) {
+    $big[] = 'https://example.com/n/' . $i . '/';
+}
+$big_batches = apd_site_indexnow_batch($big, 100);
+t_eq(3, count($big_batches), '250 URLs split into three batches');
+t_eq(100, count($big_batches[0]), 'no batch carries more than 100 URLs');
+t_eq(50, count($big_batches[2]), 'the last batch carries the remainder');
+
+// IndexNow payload shape and host.
+$payload = apd_site_indexnow_payload('example.com', 'abc12345abc12345', 'https://example.com/abc12345abc12345.txt', array('https://example.com/a/'));
+t_eq(array('host', 'key', 'keyLocation', 'urlList'), array_keys($payload), 'the payload has exactly the four IndexNow keys');
+t_eq('example.com', apd_site_indexnow_host('https://www.example.com/a/'), 'the host drops the www prefix');
+t_eq('', apd_site_indexnow_host('not-a-url'), 'a bad URL yields no host');
+
+// Key format and eligibility.
+t_ok(apd_site_indexnow_key_ok('abc12345abc12345'), 'a normal IndexNow key is accepted');
+t_ok(!apd_site_indexnow_key_ok('short'), 'a too-short key is rejected');
+t_ok(!apd_site_indexnow_key_ok('has spaces here'), 'a key with spaces is rejected');
+t_ok(!apd_site_indexnow_eligible('https://example.com/a/', false), 'a noindex page is never pinged');
+t_ok(apd_site_indexnow_eligible('https://example.com/a/', true), 'an indexable absolute URL is pinged');
+t_ok(!apd_site_indexnow_eligible('/relative/', true), 'a relative URL is never pinged');
+
+// The documented endpoint, and the 100-URL cap.
+t_eq('https://api.indexnow.org/indexnow', apd_site_indexnow_endpoint(), 'the IndexNow endpoint is the documented one');
+t_eq(100, apd_site_indexnow_max_urls(), 'at most 100 URLs are sent per call');
+
+/* ------------------------------------------------------------------ *
+ * 18. php -l on every file
  * ------------------------------------------------------------------ */
 echo "\nphp -l\n";
 $php_files = array($repo_root . '/zz-apd-sites.php');
