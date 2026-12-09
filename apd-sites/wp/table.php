@@ -224,16 +224,24 @@ if (!function_exists('apd_sites_save_site')) {
 
         if ($existing) {
             $wpdb->update($table, $fields, array('id' => (int) $existing['id']), $formats, array('%d'));
-            return (int) $existing['id'];
+            $site_id = (int) $existing['id'];
+        } else {
+            $fields['listing_id'] = $listing_id;
+            $fields['created']    = $now;
+            $formats[]            = '%d';
+            $formats[]            = '%s';
+
+            $wpdb->insert($table, $fields, $formats);
+            $site_id = (int) $wpdb->insert_id;
         }
 
-        $fields['listing_id'] = $listing_id;
-        $fields['created']    = $now;
-        $formats[]            = '%d';
-        $formats[]            = '%s';
+        // The page was created or its content changed: drop the cached sitemap
+        // and queue the page for IndexNow (sent later, never blocks this call).
+        if (function_exists('apd_sites_page_changed')) {
+            apd_sites_page_changed($listing_id, $site_id);
+        }
 
-        $wpdb->insert($table, $fields, $formats);
-        return (int) $wpdb->insert_id;
+        return $site_id;
     }
 }
 

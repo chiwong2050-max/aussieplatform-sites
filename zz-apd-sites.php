@@ -122,6 +122,8 @@ $apd_sites_includes = array(
     '/src/trial.php',
     '/src/clicksites.php',
     '/src/importer.php',
+    '/src/sitemap.php',
+    '/src/indexnow.php',
     '/wp/table.php',
     '/wp/uploads.php',
     '/wp/assets.php',
@@ -132,6 +134,8 @@ $apd_sites_includes = array(
     '/wp/featured-dir.php',
     '/wp/admin.php',
     '/wp/biz-link.php',
+    '/wp/sitemap.php',
+    '/wp/indexnow.php',
 );
 
 foreach ($apd_sites_includes as $apd_sites_include) {
