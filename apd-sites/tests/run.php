@@ -65,7 +65,9 @@ require_once $src_dir . '/writer.php';
 require_once $src_dir . '/importer.php';
 require_once $src_dir . '/sitemap.php';
 require_once $src_dir . '/indexnow.php';
+require_once $src_dir . '/privacy.php';
 require_once $repo_root . '/reference/zz-apd-core.php';
+require_once $apd_sites . '/wp/privacy.php';
 
 $GLOBALS['apd_pass'] = 0;
 $GLOBALS['apd_fail'] = 0;
@@ -795,7 +797,73 @@ t_eq('https://api.indexnow.org/indexnow', apd_site_indexnow_endpoint(), 'the Ind
 t_eq(100, apd_site_indexnow_max_urls(), 'at most 100 URLs are sent per call');
 
 /* ------------------------------------------------------------------ *
- * 19. php -l on every file
+ * 19. Privacy policy (advertising and cookies)
+ * ------------------------------------------------------------------ */
+echo "\nPrivacy policy\n";
+
+t_eq('support@aussieplatform.app', apd_site_privacy_support_email(), 'the support address follows the brand domain');
+t_eq('13 December 2026', apd_site_privacy_last_updated(), 'the last-updated date is set');
+
+$priv_contact  = 'https://example.com/contact/';
+$priv_email    = 'support@example.com';
+$priv_sections = apd_site_privacy_sections($priv_email, $priv_contact);
+
+// Build the visible text the way a crawler that ignores scripts sees it.
+$priv_text = apd_site_privacy_intro() . ' ' . apd_site_privacy_last_updated();
+$priv_headings = array();
+foreach ($priv_sections as $sec) {
+    $priv_headings[] = $sec['heading'];
+    $priv_text .= ' ' . $sec['heading'] . ' ' . $sec['html'];
+}
+$priv_visible = trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags($priv_text), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+$priv_words   = array_values(array_filter(explode(' ', $priv_visible), static function ($w) {
+    return '' !== $w;
+}));
+
+// The AdSense wording the policy must carry.
+t_ok(in_array('Advertising and cookies', $priv_headings, true), 'the policy has an "Advertising and cookies" section');
+foreach (array('Google', 'AdSense', 'cookies', 'third-party vendors', 'Ads Settings', 'aboutads.info') as $needle) {
+    t_ok(false !== strpos($priv_text, $needle), 'the policy mentions ' . $needle);
+}
+t_ok(false !== strpos($priv_text, 'https://adssettings.google.com/'), 'the opt-out link points at Google Ads Settings');
+t_ok(false !== strpos($priv_text, 'https://www.aboutads.info/choices/'), 'the opt-out link points at aboutads.info');
+t_ok(false !== strpos($priv_text, 'https://policies.google.com/technologies/partner-sites'), 'it links "How Google uses information"');
+t_ok(false !== strpos($priv_text, 'block or delete cookies'), 'it says people can block or delete cookies');
+
+// The extra sections asked for.
+t_ok(in_array('Cookies and similar technologies', $priv_headings, true), 'the policy lists cookies and similar technologies');
+t_ok(in_array('Visitors in the EEA, the UK and Switzerland', $priv_headings, true), 'the policy covers the EEA, the UK and Switzerland');
+t_ok(false !== strpos($priv_text, $priv_email) && false !== strpos($priv_text, $priv_contact), 'the Contact line carries the support address and a Contact-page link');
+
+// It keeps the true existing statements.
+foreach (array('Australian Privacy Principles', 'hashed password', 'Google account', 'shown publicly', 'Analytics') as $keep) {
+    t_ok(false !== strpos($priv_text, $keep), 'the policy still says ' . $keep);
+}
+
+// No false claims or invented numbers were added.
+t_ok(false === stripos($priv_text, 'never shown'), 'no false "ads are never shown" claim');
+t_ok(0 === preg_match('/\b\d{2,}\s+(?:reviews|customers|businesses|members|users|tradies)\b/i', $priv_visible), 'no invented counts');
+
+// Visible words once the HTML is stripped. The full page adds the site header
+// and footer on top of this.
+t_ok(count($priv_words) >= 450, 'the policy text is at least 450 words (' . count($priv_words) . ')');
+
+// The WordPress layer builds the page from the same text.
+t_ok(apd_sites_privacy_is_request('/privacy/'), '/privacy/ is matched');
+t_ok(apd_sites_privacy_is_request('/privacy'), '/privacy with no trailing slash is matched');
+t_ok(!apd_sites_privacy_is_request('/privacy/extra/'), 'a deeper /privacy/ path is not matched');
+t_ok(!apd_sites_privacy_is_request('/'), 'the home page is not the privacy page');
+
+$priv_body = apd_sites_privacy_body();
+t_ok(false !== strpos($priv_body, '<h1>Privacy policy</h1>'), 'the page body has the Privacy policy heading');
+t_ok(false !== strpos($priv_body, 'Last updated ' . apd_site_privacy_last_updated()), 'the body shows the last-updated date');
+t_ok(false !== strpos($priv_body, '<h2>Advertising and cookies</h2>'), 'the body has the Advertising and cookies heading');
+t_ok(false !== strpos($priv_body, 'support@aussieplatform.app'), 'the body shows the support address');
+t_ok(false !== strpos($priv_body, 'href="/contact/"'), 'the body links the Contact page');
+t_ok(false !== strpos($priv_body, 'adssettings.google.com'), 'the body carries the opt-out link');
+
+/* ------------------------------------------------------------------ *
+ * 20. php -l on every file
  * ------------------------------------------------------------------ */
 echo "\nphp -l\n";
 $php_files = array($repo_root . '/zz-apd-sites.php');

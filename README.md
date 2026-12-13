@@ -319,6 +319,34 @@ Yandex and the AI crawlers that read the same feed pick the change up quickly:
 
 Nothing here changes AdSense, `robots.txt` or any existing `noindex` choice.
 
+## Privacy and advertising
+
+The policy text lives in the **shared plugin code** (`src/privacy.php`), so every
+site running the plugin serves the same page. It is served by the plugin at
+`/privacy/`, on `template_redirect` at priority 2, so it wins over the directory
+core's older `/privacy/` page. The page is **server-rendered** (readable without
+JavaScript) and indexable.
+
+It keeps every true statement from the existing policy (accounts, hashed
+passwords, Google sign-in, listings, reports, cookie-free analytics and the
+Australian Privacy Principles) and adds a clearly headed **"Advertising and
+cookies"** section explaining that:
+
+- the site shows advertising served by Google AdSense (and clearly labelled
+  Amazon affiliate links);
+- third-party vendors, including Google, use cookies to serve ads based on a
+  person's prior visits to this or other sites;
+- Google's advertising cookies let it and its partners serve ads based on those
+  visits, with links to opt out at Google Ads Settings and aboutads.info, and to
+  "How Google uses information from sites or apps that use our services";
+- people can block or delete cookies in their browser, and some features may
+  then work less well.
+
+There are also short sections listing **cookies and similar technologies**, a
+note for **visitors in the EEA, the UK and Switzerland**, a **contact** line and
+a **last updated** date. Nothing here changes AdSense, ad slots, `ads.txt`,
+analytics or any cookie the site sets.
+
 ## Safety
 
 - Every text field runs through `apd_family_ok()`; a failure holds the page for
@@ -352,7 +380,10 @@ test and owner-less sites skipped, switch off sends nothing) and the **dry-run
 plan** (carries no address), the **sitemap `<lastmod>`** (real dates, no shared
 today, an index over 50,000 URLs, per-url dates in the XML) and the **IndexNow
 helpers** (absolute and unique URLs, at most 100 per call, noindex pages never
-pinged, the documented endpoint), and runs `php -l` on every file.
+pinged, the documented endpoint), the **privacy policy** (an "Advertising and
+cookies" section with the AdSense, opt-out, EEA/UK/Switzerland, cookie and
+contact wording, and no invented claims or counts), and runs `php -l` on every
+file.
 
 ## Layout
 
@@ -363,10 +394,11 @@ apd-sites/
                             mapper, router gate, importer, clicksites parser,
                             writer (no-AI + AI), trial helpers, brand settings,
                             trial email decisions and wording, sitemap and
-                            IndexNow helpers
+                            IndexNow helpers, privacy-policy text
   wp/                       routes, DB table, uploads, admin screen, biz link,
                             trial email sending (wp_mail + cron), shared
-                            sitemap (index + per-page lastmod) and IndexNow
+                            sitemap (index + per-page lastmod), IndexNow and
+                            the shared /privacy/ page
   templates/                <id>/{template.html, style.css, meta.json, thumb}
   bin/                      fetch-clicksites.php, import-clicksites.php,
                             send-trial-emails.php

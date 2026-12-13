@@ -124,6 +124,7 @@ $apd_sites_includes = array(
     '/src/importer.php',
     '/src/sitemap.php',
     '/src/indexnow.php',
+    '/src/privacy.php',
     '/wp/table.php',
     '/wp/uploads.php',
     '/wp/assets.php',
@@ -136,6 +137,7 @@ $apd_sites_includes = array(
     '/wp/biz-link.php',
     '/wp/sitemap.php',
     '/wp/indexnow.php',
+    '/wp/privacy.php',
 );
 
 foreach ($apd_sites_includes as $apd_sites_include) {
