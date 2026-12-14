@@ -46,6 +46,7 @@ Set these at the top of `zz-apd-sites.php` (the first three default to `false`):
 | `APD_SITES_AI_KEY_FILE` | *(empty)* | Absolute path to a file holding the OpenRouter API key. The key is read on demand and never logged or stored. |
 | `APD_SITES_AI_MODEL` | `openai/gpt-4o-mini` | OpenRouter model id used for the one-off copy call. |
 | `APD_SITES_EMAILS` | `false` | `true` sends the trial emails (welcome, reminders, the one-off offer). With it `false` nothing is sent and nothing is logged as sent. |
+| `APD_QUOTETOOL_ON` | `false` | `true` switches the tradie quote tool on (shortcode, block, REST routes, custom tables, settings). With it `false` the module registers nothing at all. |
 
 The daily AI cap is a WP option, `apd_sites_ai_daily_cap` (default `50`).
 
@@ -347,6 +348,35 @@ note for **visitors in the EEA, the UK and Switzerland**, a **contact** line and
 a **last updated** date. Nothing here changes AdSense, ad slots, `ads.txt`,
 analytics or any cookie the site sets.
 
+## Tradie quote tool
+
+An **optional module** of the same plugin, **off by default**
+(`APD_QUOTETOOL_ON`). It lets an Australian tradie build a written quote from a
+job template and share it as a link. Nothing is registered — no hooks, no
+tables, no screens — while the switch is off. It is switched on as one line in
+`zz-apd-sites.php`; the rest of the site's look and rules are untouched.
+
+- **Screens.** A `[tradie_quote_tool trade="plumber"]` shortcode and a
+  `tradie-quotetool/quote-tool` block render the same light estimate embed
+  (one main **Get estimate** button, no heavy libraries). A **Settings → Quote
+  tool** screen holds the fallback hourly rate, call-out fee, materials markup,
+  GST percent, terms note, rate limit and the rude-word filter.
+- **Public quote page** at **`/q/<code>/`**. It is **server-rendered** (readable
+  without JavaScript) and always **`noindex`** (`meta` plus `X-Robots-Tag`). It
+  shows only what the tradie chose to share — no private notes, no customer
+  contact details — with **Accept** / **Not this time** buttons.
+- **Money.** Australian dollars (`A$`). **GST is plain information**, added only
+  when the tradie marks the business as registered (default 10%). Every quote
+  carries the line *"Estimate only. Final price may change after inspection."*
+- **REST routes** live under the **`tqt/v1`** namespace. Public routes are open
+  (with a honeypot and a gentle per-IP daily rate limit), tradie routes need a
+  signed-in WordPress user, and every `/admin/…` route needs `manage_options`.
+  **There is no separate sign-in** — a tradie is just a WordPress user.
+- **Tables** are created with `dbDelta` (six `tqt_*` tables), tracked by the
+  `apd_tqt_db_version` option.
+- **No payments.** Nothing here touches Stripe or any payment code.
+- Admin screens stay **`noindex`**.
+
 ## Safety
 
 - Every text field runs through `apd_family_ok()`; a failure holds the page for
@@ -382,8 +412,12 @@ today, an index over 50,000 URLs, per-url dates in the XML) and the **IndexNow
 helpers** (absolute and unique URLs, at most 100 per call, noindex pages never
 pinged, the documented endpoint), the **privacy policy** (an "Advertising and
 cookies" section with the AdSense, opt-out, EEA/UK/Switzerland, cookie and
-contact wording, and no invented claims or counts), and runs `php -l` on every
-file.
+contact wording, and no invented claims or counts), the **tradie quote tool**
+(23 templates with every trade covered, the money maths to the cent — markup,
+call-out fee, minimum charge, discounts, GST on and off — the input helpers, the
+rate limit, honeypot and rude-word filter, the six tables and the `tqt/v1` route
+permissions, the `/q/<code>/` page, and the shortcode and block output), and
+runs `php -l` on every file.
 
 ## Layout
 
@@ -394,11 +428,14 @@ apd-sites/
                             mapper, router gate, importer, clicksites parser,
                             writer (no-AI + AI), trial helpers, brand settings,
                             trial email decisions and wording, sitemap and
-                            IndexNow helpers, privacy-policy text
+                            IndexNow helpers, privacy-policy text, quote-tool
+                            job templates/pricing and validation
   wp/                       routes, DB table, uploads, admin screen, biz link,
                             trial email sending (wp_mail + cron), shared
-                            sitemap (index + per-page lastmod), IndexNow and
-                            the shared /privacy/ page
+                            sitemap (index + per-page lastmod), IndexNow, the
+                            shared /privacy/ page, and the quote tool (REST
+                            routes, tables, settings screen, /q/<code>/ page)
+  assets/quotetool/         front.js, front.css, admin.css, block.js
   templates/                <id>/{template.html, style.css, meta.json, thumb}
   bin/                      fetch-clicksites.php, import-clicksites.php,
                             send-trial-emails.php

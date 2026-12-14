@@ -26,6 +26,10 @@
  *                           pages still describe "Connect your own domain"
  *                           as a request we set up by hand. Do not turn
  *                           this on before the hook-up process is ready.
+ * APD_QUOTETOOL_ON=false    keeps the tradie quote tool (shortcode, block,
+ *                           REST routes, tables, settings) completely off.
+ *                           Nothing is registered and no table is created
+ *                           until the owner turns it on.
  */
 if (!defined('APD_SITES_ON')) {
     define('APD_SITES_ON', true);
@@ -47,6 +51,9 @@ if (!defined('APD_SITES_CUSTOM_DOMAIN')) {
 }
 if (!defined('APD_SITES_EMAILS')) {
     define('APD_SITES_EMAILS', false);
+}
+if (!defined('APD_QUOTETOOL_ON')) {
+    define('APD_QUOTETOOL_ON', false);
 }
 
 /*
@@ -125,6 +132,8 @@ $apd_sites_includes = array(
     '/src/sitemap.php',
     '/src/indexnow.php',
     '/src/privacy.php',
+    '/src/quotetool-pricing.php',
+    '/src/quotetool-validate.php',
     '/wp/table.php',
     '/wp/uploads.php',
     '/wp/assets.php',
@@ -138,6 +147,9 @@ $apd_sites_includes = array(
     '/wp/sitemap.php',
     '/wp/indexnow.php',
     '/wp/privacy.php',
+    '/wp/quotetool.php',
+    '/wp/quotetool-rest.php',
+    '/wp/quotetool-pages.php',
 );
 
 foreach ($apd_sites_includes as $apd_sites_include) {

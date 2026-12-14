@@ -1,0 +1,54 @@
+/* Tradie quote tool — front styles. Small, self-contained, no images. */
+
+.tqt-embed {
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 14px;
+  background: #fff;
+  color: #1f2937;
+}
+
+.tqt-embed .tqt-field { margin: 10px 0; }
+.tqt-embed label { display: block; font-weight: 600; margin-bottom: 4px; }
+.tqt-embed select,
+.tqt-embed input[type="number"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font: inherit;
+  background: #fff;
+}
+
+.tqt-embed .tqt-inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 4px 12px;
+}
+
+.tqt-embed .tqt-error { color: #b91c1c; }
+
+.tqt-lines { margin: 12px 0; }
+.tqt-lines dt { font-weight: 600; margin-top: 8px; }
+.tqt-lines dd { margin: 0; }
+
+.tqt-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 10px 0;
+  background: #f9fafb;
+}
+.tqt-total strong { font-size: 1.25rem; }
+
+.tqt-respond { margin-top: 14px; }
+.tqt-respond .mut { min-height: 1.2em; }
+
+@media print {
+  .tqt-embed form,
+  .tqt-respond { display: none; }
+}

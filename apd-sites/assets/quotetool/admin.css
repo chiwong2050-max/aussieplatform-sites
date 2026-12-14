@@ -1,0 +1,5 @@
+/* Tradie quote tool — a few small touches for the admin Settings screen.
+   The screen itself uses the normal WordPress form-table styles. */
+
+.tqt-admin .description { max-width: 46em; }
+.tqt-admin textarea { width: 100%; max-width: 46em; }
