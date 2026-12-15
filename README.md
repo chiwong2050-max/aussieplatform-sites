@@ -358,20 +358,31 @@ tables, no screens — while the switch is off. It is switched on as one line in
 
 - **Screens.** A `[tradie_quote_tool trade="plumber"]` shortcode and a
   `tradie-quotetool/quote-tool` block render the same light estimate embed
-  (one main **Get estimate** button, no heavy libraries). A **Settings → Quote
-  tool** screen holds the fallback hourly rate, call-out fee, materials markup,
-  GST percent, terms note, rate limit and the rude-word filter.
+  (one main **Get estimate** button, no heavy libraries). The estimate tool is
+  also added **once** to a tradie's own listing page (`/biz/<id>-<slug>/`, when
+  the listing's owner has a saved profile). A **Settings → Quote tool** screen
+  holds the fallback hourly rate, call-out fee, materials markup, GST percent,
+  terms note, rate limit and the rude-word filter.
+- **Bundles.** `front.js`, `front.css`, `block.js` and `admin.css` are published
+  to **`wp-content/apd-sites-assets/quotetool/`** (mu-plugins is not
+  web-readable on this server).
+- **Tradie links.** A unique `page_slug` is built from the business name when a
+  profile is first saved, so `/public/job-request/<slug>` and
+  `/public/tradie/<slug>` always resolve.
 - **Public quote page** at **`/q/<code>/`**. It is **server-rendered** (readable
   without JavaScript) and always **`noindex`** (`meta` plus `X-Robots-Tag`). It
   shows only what the tradie chose to share — no private notes, no customer
-  contact details — with **Accept** / **Not this time** buttons.
+  contact details — with **Accept** / **Not this time** buttons. A response is
+  **final**: the first answer is kept.
 - **Money.** Australian dollars (`A$`). **GST is plain information**, added only
   when the tradie marks the business as registered (default 10%). Every quote
   carries the line *"Estimate only. Final price may change after inspection."*
 - **REST routes** live under the **`tqt/v1`** namespace. Public routes are open
   (with a honeypot and a gentle per-IP daily rate limit), tradie routes need a
   signed-in WordPress user, and every `/admin/…` route needs `manage_options`.
-  **There is no separate sign-in** — a tradie is just a WordPress user.
+  **There is no separate sign-in** — a tradie is just a WordPress user. The
+  no-storage calculator has its own higher cap (120 a day per IP) than the five
+  a day for form submissions.
 - **Tables** are created with `dbDelta` (six `tqt_*` tables), tracked by the
   `apd_tqt_db_version` option.
 - **No payments.** Nothing here touches Stripe or any payment code.
@@ -416,8 +427,10 @@ contact wording, and no invented claims or counts), the **tradie quote tool**
 (23 templates with every trade covered, the money maths to the cent — markup,
 call-out fee, minimum charge, discounts, GST on and off — the input helpers, the
 rate limit, honeypot and rude-word filter, the six tables and the `tqt/v1` route
-permissions, the `/q/<code>/` page, and the shortcode and block output), and
-runs `php -l` on every file.
+permissions, the `/q/<code>/` page, the shortcode and block output, the public
+bundle URL and its public-folder sync, the slug built from the business name,
+the calculator's own daily cap, the final quote response, and the listing-page
+path), and runs `php -l` on every file.
 
 ## Layout
 
@@ -434,7 +447,8 @@ apd-sites/
                             trial email sending (wp_mail + cron), shared
                             sitemap (index + per-page lastmod), IndexNow, the
                             shared /privacy/ page, and the quote tool (REST
-                            routes, tables, settings screen, /q/<code>/ page)
+                            routes, tables, settings screen, /q/<code>/ page,
+                            listing-page embed)
   assets/quotetool/         front.js, front.css, admin.css, block.js
   templates/                <id>/{template.html, style.css, meta.json, thumb}
   bin/                      fetch-clicksites.php, import-clicksites.php,

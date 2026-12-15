@@ -150,6 +150,7 @@ $apd_sites_includes = array(
     '/wp/quotetool.php',
     '/wp/quotetool-rest.php',
     '/wp/quotetool-pages.php',
+    '/wp/quotetool-embed.php',
 );
 
 foreach ($apd_sites_includes as $apd_sites_include) {

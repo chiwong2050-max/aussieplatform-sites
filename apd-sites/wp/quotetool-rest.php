@@ -212,15 +212,19 @@ if (!function_exists('apd_tqt_client_ip')) {
 
 if (!function_exists('apd_tqt_public_rate_ok')) {
     /**
-     * Gentle per-IP daily cap for the public forms. Uses the site setting.
+     * Gentle per-IP daily cap for the public forms. Uses the site setting,
+     * unless a higher cap is passed in (the no-storage calculator).
      */
-    function apd_tqt_public_rate_ok(string $bucket): bool
+    function apd_tqt_public_rate_ok(string $bucket, ?int $limit = null): bool
     {
         if (!function_exists('get_transient')) {
             return true;
         }
-        $settings = apd_tqt_settings();
-        $limit = max(1, (int) $settings['tqt_rate_limit_per_day']);
+        if (null === $limit) {
+            $settings = apd_tqt_settings();
+            $limit = (int) $settings['tqt_rate_limit_per_day'];
+        }
+        $limit = max(1, $limit);
         $key = 'apd_tqt_rl_' . md5($bucket . '|' . apd_tqt_client_ip() . '|' . gmdate('Ymd'));
         $count = (int) get_transient($key);
         if ($count >= $limit) {
@@ -228,6 +232,27 @@ if (!function_exists('apd_tqt_public_rate_ok')) {
         }
         set_transient($key, $count + 1, defined('DAY_IN_SECONDS') ? DAY_IN_SECONDS : 86400);
         return true;
+    }
+}
+
+if (!function_exists('apd_tqt_quote_response')) {
+    /**
+     * What a customer's accept/decline should do to a quote. A response is
+     * final: the first answer is kept. Sending the same choice again is fine;
+     * a different choice is refused.
+     *
+     * @return array{ok:bool,status:string,error:string,changed:bool}
+     */
+    function apd_tqt_quote_response(string $current, string $choice): array
+    {
+        $target = 'accept' === $choice ? 'accepted' : 'declined';
+        if (in_array($current, array('accepted', 'declined'), true)) {
+            if ($current === $target) {
+                return array('ok' => true, 'status' => $current, 'error' => '', 'changed' => false);
+            }
+            return array('ok' => false, 'status' => $current, 'error' => 'already_responded', 'changed' => false);
+        }
+        return array('ok' => true, 'status' => $target, 'error' => '', 'changed' => true);
     }
 }
 
@@ -298,6 +323,19 @@ if (!function_exists('apd_tqt_rest_me_save')) {
         );
 
         $existing = apd_tqt_tradie_by_user($user_id);
+
+        // A public slug so job requests and the tradie page can be reached.
+        // Set it from the business name on first save; a tradie may change it.
+        $requested = apd_tqt_clean_str($in['page_slug'] ?? '', 191);
+        if (null !== $requested && '' !== $requested) {
+            $wanted = substr(apd_tqt_slugify($requested), 0, 60);
+            if ('' !== $wanted) {
+                $row['page_slug'] = apd_tqt_unique_page_slug($wanted, $existing ? (int) $existing['id'] : 0);
+            }
+        } elseif (!$existing || '' === (string) ($existing['page_slug'] ?? '')) {
+            $row['page_slug'] = apd_tqt_unique_page_slug((string) $row['business_name'], $existing ? (int) $existing['id'] : 0);
+        }
+
         if ($existing) {
             $db->update($t['tradies'], $row, array('id' => (int) $existing['id']));
             $id = (int) $existing['id'];
@@ -627,19 +665,25 @@ if (!function_exists('apd_tqt_rest_public_quote_respond')) {
         }
         $t = apd_tqt_table_names();
         $code = apd_tqt_slugify((string) $request->get_param('code'));
-        $row = $db->get_row($db->prepare("SELECT id FROM {$t['quotes']} WHERE share_code = %s AND archived = 0 LIMIT 1", $code), ARRAY_A);
+        $row = $db->get_row($db->prepare("SELECT id, status FROM {$t['quotes']} WHERE share_code = %s AND archived = 0 LIMIT 1", $code), ARRAY_A);
         if (!$row) {
             return apd_tqt_rest_ok(array('error' => 'not_found'), 404);
         }
-        $message = apd_tqt_clean_str($in['message'] ?? '', 1000);
-        $db->update($t['quotes'], array(
-            'status'            => 'accept' === $choice ? 'accepted' : 'declined',
-            'customer_response' => $message,
-            'responded_at'      => current_time('mysql'),
-            'updated_at'        => current_time('mysql'),
-        ), array('id' => (int) $row['id']));
-        apd_tqt_audit('quote_' . $choice, 'quote', (string) $row['id']);
-        return apd_tqt_rest_ok(array('ok' => true, 'status' => 'accept' === $choice ? 'accepted' : 'declined'));
+        $decision = apd_tqt_quote_response((string) ($row['status'] ?? ''), $choice);
+        if (!$decision['ok']) {
+            return apd_tqt_rest_ok(array('error' => $decision['error'], 'status' => $decision['status']), 409);
+        }
+        if ($decision['changed']) {
+            $message = apd_tqt_clean_str($in['message'] ?? '', 1000);
+            $db->update($t['quotes'], array(
+                'status'            => $decision['status'],
+                'customer_response' => $message,
+                'responded_at'      => current_time('mysql'),
+                'updated_at'        => current_time('mysql'),
+            ), array('id' => (int) $row['id']));
+            apd_tqt_audit('quote_' . $choice, 'quote', (string) $row['id']);
+        }
+        return apd_tqt_rest_ok(array('ok' => true, 'status' => $decision['status']));
     }
 }
 
@@ -744,7 +788,7 @@ if (!function_exists('apd_tqt_rest_public_estimate')) {
      */
     function apd_tqt_rest_public_estimate($request)
     {
-        if (!apd_tqt_public_rate_ok('estimate')) {
+        if (!apd_tqt_public_rate_ok('estimate', apd_tqt_estimate_rate_limit())) {
             return apd_tqt_rest_ok(array('error' => 'too_many'), 429);
         }
         $in = (array) $request->get_json_params();

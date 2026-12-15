@@ -1,5 +1,8 @@
 /* Tradie quote tool — front styles. Small, self-contained, no images. */
 
+.tqt-listing { margin: 18px 0; }
+.tqt-listing h2 { margin: 0 0 10px; }
+
 .tqt-embed {
   border: 1px solid #e5e7eb;
   border-radius: 14px;

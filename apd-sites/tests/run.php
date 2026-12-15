@@ -13,6 +13,12 @@ $templates  = $apd_sites . '/templates';
 $fixtures   = $apd_sites . '/tests/fixtures';
 $work_dir   = $apd_sites . '/tests/tmp';
 
+// The quote tool publishes its bundles under wp-content/apd-sites-assets/.
+// Point that at a scratch folder so the asset sync can be exercised safely.
+if (!defined('WP_CONTENT_DIR')) {
+    define('WP_CONTENT_DIR', $work_dir . '/wp-content');
+}
+
 /*
  * Minimal WordPress stubs so the real reference core (reference/zz-apd-core.php)
  * can be loaded without WordPress. Only the symbols it touches at include time
@@ -97,6 +103,33 @@ if (!function_exists('wp_enqueue_style')) {
         return true;
     }
 }
+if (!function_exists('wp_register_script')) {
+    function wp_register_script(...$args)
+    {
+        return true;
+    }
+}
+if (!function_exists('wp_register_style')) {
+    function wp_register_style(...$args)
+    {
+        return true;
+    }
+}
+if (!function_exists('content_url')) {
+    function content_url($path = '')
+    {
+        return 'http://example.com/wp-content/' . ltrim((string) $path, '/');
+    }
+}
+if (!function_exists('set_url_scheme')) {
+    function set_url_scheme($url, $scheme = null)
+    {
+        if ('https' === $scheme) {
+            return (string) preg_replace('#^http://#', 'https://', (string) $url);
+        }
+        return (string) $url;
+    }
+}
 if (!function_exists('rest_url')) {
     function rest_url($path = '')
     {
@@ -131,6 +164,7 @@ require_once $apd_sites . '/wp/privacy.php';
 require_once $apd_sites . '/wp/quotetool.php';
 require_once $apd_sites . '/wp/quotetool-rest.php';
 require_once $apd_sites . '/wp/quotetool-pages.php';
+require_once $apd_sites . '/wp/quotetool-embed.php';
 
 $GLOBALS['apd_pass'] = 0;
 $GLOBALS['apd_fail'] = 0;
@@ -1174,6 +1208,53 @@ t_ok(false !== strpos($tqt_short, '<noscript>'), 'the embed has a no-JavaScript 
 t_ok(false !== strpos($tqt_short, 'min-height:600px'), 'the shortcode honours the height');
 t_ok(false !== strpos(apd_tqt_render_tool(array('trade' => 'wizard')), 'data-trade=""'), 'an unknown trade is dropped');
 t_ok(false !== strpos(apd_tqt_render_block(array('trade' => 'electrician', 'height' => 700)), 'data-trade="electrician"'), 'the block renders the same embed');
+
+// The bundles are served from a public folder, never from mu-plugins.
+$tqt_asset = apd_tqt_assets_url('front.js');
+t_eq(
+    'https://example.com/wp-content/apd-sites-assets/quotetool/front.js',
+    $tqt_asset,
+    'the front bundle is served from wp-content/apd-sites-assets/quotetool/'
+);
+t_ok(false === strpos($tqt_asset, 'mu-plugins'), 'the bundle URL never points at mu-plugins');
+t_ok(false === strpos($tqt_asset, '/apd-sites/apd-sites/'), 'the bundle URL is not doubled');
+t_eq(
+    'https://example.com/wp-content/apd-sites-assets/quotetool/front.css',
+    apd_tqt_assets_url('front.css'),
+    'the stylesheet is served from the public folder too'
+);
+
+rrmdir(apd_tqt_public_assets_dir());
+t_eq(4, apd_tqt_sync_public_assets(), 'the sync copies the four bundles');
+t_ok(is_file(apd_tqt_public_assets_dir() . '/front.js'), 'front.js is published to the public folder');
+t_ok(is_file(apd_tqt_public_assets_dir() . '/block.js'), 'block.js is published to the public folder');
+t_ok(is_file(apd_tqt_public_assets_dir() . '/admin.css'), 'admin.css is published to the public folder');
+t_ok(is_file(apd_tqt_public_assets_dir() . '/.htaccess'), 'the public folder denies PHP execution');
+
+// A public page slug is generated from the business name.
+t_eq('ace-plumbing', apd_tqt_unique_page_slug('Ace Plumbing'), 'a slug is built from the business name');
+t_eq('bob-sons-plumbing', apd_tqt_unique_page_slug('Bob & Sons Plumbing!'), 'punctuation is dropped from the slug');
+t_ok(0 === strpos(apd_tqt_unique_page_slug('!!!'), 'tradie-'), 'a name with no usable letters still gets a slug');
+t_ok(strlen(apd_tqt_unique_page_slug(str_repeat('long name ', 20))) <= 60, 'the slug never exceeds 60 characters');
+
+// The no-storage calculator has its own, higher daily cap.
+t_eq(120, apd_tqt_estimate_rate_limit(), 'the calculator has its own daily cap of 120');
+t_ok(apd_tqt_estimate_rate_limit() > $tqt_defaults['tqt_rate_limit_per_day'], 'the calculator cap is higher than the public form cap');
+
+// A quote response is final: the first answer is kept.
+$tqt_first = apd_tqt_quote_response('sent', 'accept');
+t_ok($tqt_first['ok'] && $tqt_first['changed'] && 'accepted' === $tqt_first['status'], 'a first accept is recorded as accepted');
+t_ok(!apd_tqt_quote_response('accepted', 'decline')['ok'], 'a quote that was accepted cannot later be declined');
+t_ok(apd_tqt_quote_response('accepted', 'accept')['ok'], 're-sending the same accept is fine');
+t_ok('accepted' === apd_tqt_quote_response('accepted', 'accept')['status'], 're-sending the same accept keeps the status');
+t_ok(!apd_tqt_quote_response('declined', 'accept')['changed'], 'a declined quote is not flipped to accepted');
+t_eq('declined', apd_tqt_quote_response('declined', 'decline')['status'], 're-sending the same decline keeps the status');
+t_eq('already_responded', apd_tqt_quote_response('declined', 'accept')['error'], 'a different choice is refused with a clear reason');
+
+// The estimate tool is attached to a tradie's own listing page.
+t_eq(12, apd_tqt_listing_id_from_path('/biz/12-bob-plumbing/'), 'a listing id is read from the /biz/ path');
+t_eq(12, apd_tqt_listing_id_from_path('/biz/12-bob-plumbing/?x=1'), 'the listing path is matched with a query string');
+t_eq(0, apd_tqt_listing_id_from_path('/find/'), 'a non-listing path has no listing id');
 
 /* ------------------------------------------------------------------ *
  * 21. php -l on every file

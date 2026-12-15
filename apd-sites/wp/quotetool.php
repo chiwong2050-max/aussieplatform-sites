@@ -414,11 +414,102 @@ if (!function_exists('apd_tqt_perm_admin')) {
     }
 }
 
+if (!function_exists('apd_tqt_assets_dir')) {
+    /**
+     * Where the bundles live inside the plugin (never served from here).
+     */
+    function apd_tqt_assets_dir(): string
+    {
+        return dirname(__DIR__) . '/assets/quotetool';
+    }
+}
+
+if (!function_exists('apd_tqt_public_assets_dir')) {
+    /**
+     * The web-readable copy of the bundles. MU-plugins is not web-readable on
+     * this server (403), so front.js, front.css, block.js and admin.css are
+     * published next to the template images under wp-content/apd-sites-assets/.
+     */
+    function apd_tqt_public_assets_dir(): string
+    {
+        if (defined('WP_CONTENT_DIR')) {
+            return rtrim((string) WP_CONTENT_DIR, '/\\') . '/apd-sites-assets/quotetool';
+        }
+        return dirname(__DIR__, 2) . '/apd-sites-assets/quotetool';
+    }
+}
+
+if (!function_exists('apd_tqt_public_assets_url')) {
+    function apd_tqt_public_assets_url(): string
+    {
+        if (!function_exists('content_url')) {
+            return '';
+        }
+        $url = rtrim((string) content_url('apd-sites-assets/quotetool'), '/');
+        // The site is served on HTTPS (Cloudflare / force-SSL). content_url()
+        // can still return http behind the proxy, which browsers then block.
+        if (function_exists('set_url_scheme')) {
+            $url = set_url_scheme($url, 'https');
+        } elseif (0 === strpos($url, 'http://')) {
+            $url = 'https://' . substr($url, 7);
+        }
+        return $url;
+    }
+}
+
 if (!function_exists('apd_tqt_assets_url')) {
+    /**
+     * The public URL for one bundle. Never points at mu-plugins.
+     */
     function apd_tqt_assets_url(string $file = ''): string
     {
-        $base = function_exists('plugins_url') ? plugins_url('apd-sites/assets/quotetool/', dirname(__DIR__) . '/zz-apd-sites.php') : '';
-        return $base . ltrim($file, '/');
+        $base = apd_tqt_public_assets_url();
+        return '' === $base ? '' : $base . '/' . ltrim($file, '/');
+    }
+}
+
+if (!function_exists('apd_tqt_sync_public_assets')) {
+    /**
+     * Copy the bundles into the public assets folder. Safe to run often; only
+     * changed files are re-copied. Missing folders are created when the
+     * process can write.
+     *
+     * @return int Number of files copied or refreshed.
+     */
+    function apd_tqt_sync_public_assets(): int
+    {
+        $src = apd_tqt_assets_dir();
+        $dest = apd_tqt_public_assets_dir();
+        if (!is_dir($src)) {
+            return 0;
+        }
+        if (!is_dir($dest) && !@mkdir($dest, 0755, true) && !is_dir($dest)) {
+            return 0;
+        }
+        // Deny PHP execution if Apache serves this folder.
+        $ht = $dest . '/.htaccess';
+        if (!is_file($ht)) {
+            @file_put_contents(
+                $ht,
+                "Options -Indexes\n<FilesMatch \"\\.(?i:php|phtml|phar|pl|py|exe)$\">\nRequire all denied\n</FilesMatch>\n"
+            );
+        }
+        $copied = 0;
+        foreach (array('front.js', 'front.css', 'block.js', 'admin.css') as $file) {
+            $from = $src . '/' . $file;
+            $to   = $dest . '/' . $file;
+            if (!is_file($from)) {
+                continue;
+            }
+            if (is_file($to) && filemtime($to) >= filemtime($from) && filesize($to) === filesize($from)) {
+                continue;
+            }
+            if (@copy($from, $to)) {
+                @chmod($to, 0644);
+                $copied++;
+            }
+        }
+        return $copied;
     }
 }
 
@@ -429,10 +520,60 @@ if (!function_exists('apd_tqt_register_assets')) {
      */
     function apd_tqt_register_assets(): void
     {
+        if (!function_exists('wp_register_script')) {
+            return;
+        }
         $v = apd_tqt_version();
         wp_register_script('tqt-front', apd_tqt_assets_url('front.js'), array(), $v, true);
         wp_register_style('tqt-front', apd_tqt_assets_url('front.css'), array(), $v);
         wp_register_style('tqt-admin', apd_tqt_assets_url('admin.css'), array(), $v);
+    }
+}
+
+if (!function_exists('apd_tqt_estimate_rate_limit')) {
+    /**
+     * The no-storage calculator is cheap and a visitor may use it several
+     * times, so it gets its own higher cap than the public forms.
+     */
+    function apd_tqt_estimate_rate_limit(): int
+    {
+        return 120;
+    }
+}
+
+if (!function_exists('apd_tqt_unique_page_slug')) {
+    /**
+     * A unique page_slug built from the business name (used for the public
+     * job-request and tradie links). Numbers are added when the name is taken.
+     * $ignore_id lets a tradie keep its own slug when re-saving.
+     */
+    function apd_tqt_unique_page_slug(string $business_name, int $ignore_id = 0): string
+    {
+        $base = apd_tqt_slugify($business_name);
+        if ('' === $base) {
+            $base = 'tradie-' . apd_tqt_random_code(6);
+        }
+        $base = substr($base, 0, 60);
+
+        $db = (isset($GLOBALS['wpdb']) && is_object($GLOBALS['wpdb'])) ? $GLOBALS['wpdb'] : null;
+        if (!$db) {
+            return $base;
+        }
+        $t = apd_tqt_table_names();
+        $slug = $base;
+        $n = 2;
+        while ($n < 200) {
+            $sql = $ignore_id > 0
+                ? $db->prepare("SELECT id FROM {$t['tradies']} WHERE page_slug = %s AND id <> %d LIMIT 1", $slug, $ignore_id)
+                : $db->prepare("SELECT id FROM {$t['tradies']} WHERE page_slug = %s LIMIT 1", $slug);
+            if (!$db->get_var($sql)) {
+                return $slug;
+            }
+            $suffix = '-' . $n;
+            $slug = substr($base, 0, 60 - strlen($suffix)) . $suffix;
+            $n++;
+        }
+        return substr($base, 0, 52) . '-' . apd_tqt_random_code(6);
     }
 }
 
@@ -639,6 +780,7 @@ if (!function_exists('apd_tqt_boot')) {
     {
         add_action('init', 'apd_tqt_maybe_install');
         add_action('admin_init', 'apd_tqt_maybe_install');
+        add_action('init', 'apd_tqt_sync_public_assets', 20);
         add_action('init', 'apd_tqt_register_assets');
         add_action('init', 'apd_tqt_register_block');
         add_action('admin_init', 'apd_tqt_register_settings');
